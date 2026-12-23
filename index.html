@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>호구방지 (@hogu_stop) — 공식몰 보다 싸게 사자</title>
+<meta name="description" content="더 싼 데가 공식몰이면 공식몰이라고 적어요. 가전·육아·캠핑·IT·차량까지 배송비 포함 실가격 비교. 주제별 블로그 10곳 모음.">
+<meta name="theme-color" content="#E11D48">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="호구방지 (@hogu_stop) — 공식몰 보다 싸게 사자">
+<meta property="og:description" content="가전·육아·캠핑·IT·차량까지 배송비 포함 실가격 비교. 주제별 블로그 10곳 모음.">
+<meta property="og:url" content="https://bydooo141-sudo.github.io/hogu-stop/">
+<meta property="og:image" content="https://bydooo141-sudo.github.io/hogu-stop/pfp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="pfp-sm.png">
+<link rel="apple-touch-icon" href="pfp.png">
+<style>
+  :root{
+    --red:#E11D48;
+    --red-dark:#BE123C;
+    --red-soft:#FFF1F3;
+    --red-line:#FFD5DC;
+    --ink:#18181B;
+    --ink-2:#3F3F46;
+    --gray:#6B7280;
+    --gray-2:#9CA3AF;
+    --line:#ECEEF2;
+    --card:#FFFFFF;
+    --bg:#FFFFFF;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Pretendard Variable","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:14px}
+
+  .top-line{height:4px;background:linear-gradient(90deg,var(--red) 0%,#FB7185 55%,var(--red) 100%)}
+
+  .wrap{max-width:440px;margin:0 auto;padding:26px 16px calc(36px + env(safe-area-inset-bottom))}
+
+  /* ── Header ── */
+  header{text-align:center;padding:6px 4px 22px}
+  .avatar{
+    width:104px;height:104px;display:block;margin:0 auto 14px;
+    border-radius:26px;background:#fff;
+    border:1px solid #F3E1E4;
+    box-shadow:0 10px 26px rgba(225,29,72,.14),0 2px 6px rgba(24,24,27,.05);
+  }
+  .avatar img{width:100%;height:100%;display:block;border-radius:26px;object-fit:cover}
+  h1{font-size:29px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+  .handle{
+    display:inline-block;margin-left:6px;font-size:14px;font-weight:600;
+    color:var(--red);vertical-align:3px;letter-spacing:0;
+  }
+  .tagline{margin-top:10px;font-size:14.5px;color:var(--ink-2);line-height:1.62;font-weight:500}
+  .tagline span{display:block}
+  .tagline .dim{color:var(--gray);font-weight:450}
+  .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+  .badge{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#F4F4F5;color:var(--ink-2)}
+  .badge.hot{background:var(--red-soft);color:var(--red-dark);border:1px solid var(--red-line)}
+
+  /* ── Section ── */
+  section{margin-top:26px}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding:0 2px}
+  .sec-head h2{font-size:17.5px;font-weight:800;letter-spacing:-.015em}
+  .sec-badge{font-size:11.5px;font-weight:700;color:#fff;background:var(--red);padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .sec-sub{margin:-6px 2px 12px;font-size:12.5px;color:var(--gray)}
+
+  /* ── Highlight cards ── */
+  .hl-stack{display:flex;flex-direction:column;gap:10px}
+  .hl{
+    display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 14px 13px;box-shadow:0 1px 2px rgba(24,24,27,.04),0 6px 16px rgba(24,24,27,.035);
+    transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease;
+  }
+  .hl:active{transform:scale(.99)}
+  .hl-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+  .chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--red-dark);background:var(--red-soft);border:1px solid var(--red-line);padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .hl-top .go{font-size:11.5px;font-weight:600;color:var(--gray-2);white-space:nowrap}
+  .hl h3{font-size:16px;font-weight:750;line-height:1.35;letter-spacing:-.01em}
+  .hl .sub{font-size:12px;color:var(--gray);margin-top:2px}
+  .prices{display:flex;align-items:stretch;gap:6px;margin-top:11px}
+  .price{flex:1;min-width:0;background:#FAFAFA;border:1px solid var(--line);border-radius:12px;padding:8px 9px}
+  .price .shop{display:block;font-size:10.5px;font-weight:600;color:var(--gray);margin-bottom:1px}
+  .price .val{display:block;font-size:14.5px;font-weight:750;letter-spacing:-.02em;white-space:nowrap}
+  .price.win{background:var(--red-soft);border-color:var(--red-line)}
+  .price.win .shop{color:var(--red-dark)}
+  .price.win .val{color:var(--red);font-weight:800}
+  .between{display:flex;align-items:center;color:var(--gray-2);font-size:14px;font-weight:700;flex:none}
+  .save{display:inline-flex;align-items:center;gap:4px;margin-top:9px;font-size:12px;font-weight:700;color:var(--red-dark)}
+  .save b{font-weight:800}
+  .footnote{margin-top:10px;padding:0 4px;font-size:11px;color:var(--gray-2);line-height:1.5}
+
+  /* ── Blog list ── */
+  .blog-list{display:flex;flex-direction:column;gap:8px}
+  .blog{
+    display:flex;align-items:center;gap:12px;background:var(--card);
+    border:1px solid var(--line);border-radius:16px;padding:11px 12px;
+    box-shadow:0 1px 2px rgba(24,24,27,.035);
+    transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  }
+  .blog:active{transform:scale(.99);background:#FAFAFA}
+  .ico{
+    flex:none;width:44px;height:44px;border-radius:13px;background:#F6F6F7;
+    display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;
+    border:1px solid #EFEFF1;
+  }
+  .blog .txt{flex:1;min-width:0}
+  .blog .topic{display:block;font-size:11px;font-weight:700;color:var(--red);letter-spacing:.01em;margin-bottom:1px}
+  .blog .name{display:block;font-size:15.5px;font-weight:750;letter-spacing:-.01em;line-height:1.3}
+  .blog .desc{display:block;font-size:12px;color:var(--gray);margin-top:2px;line-height:1.4}
+  .blog .chev{flex:none;color:#C4C4CA;font-size:20px;font-weight:500;line-height:1;padding-left:2px}
+
+  /* ── Footer ── */
+  footer{margin-top:30px}
+  .sns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .sns a{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    height:48px;border-radius:14px;background:#fff;border:1.5px solid #E7E7EB;
+    font-size:13.5px;font-weight:700;color:var(--ink);
+    transition:transform .12s ease,background .12s ease;
+  }
+  .sns a:active{transform:scale(.985);background:#FAFAFA}
+  .sns .ig svg{color:var(--red)}
+  .sns .th svg{color:var(--ink)}
+  .sns small{font-size:11.5px;font-weight:500;color:var(--gray)}
+  .disclosure{
+    margin-top:16px;background:#FAFAFA;border:1px solid var(--line);border-radius:13px;
+    padding:11px 12px;font-size:11px;color:var(--gray);line-height:1.6;
+  }
+  .copy{margin-top:14px;text-align:center;font-size:11px;color:var(--gray-2);letter-spacing:.01em}
+
+  @media (min-width:420px){
+    h1{font-size:31px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="top-line" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header>
+    <span class="avatar">
+      <picture>
+        <source srcset="pfp-sm.webp" type="image/webp">
+        <img src="pfp-sm.png" width="104" height="104" alt="호구방지 프로필 이미지 — 더 싼 데 찾기 @hogu_stop">
+      </picture>
+    </span>
+    <h1>호구방지<span class="handle">@hogu_stop</span></h1>
+    <p class="tagline">
+      <span>더 싼 데가 공식몰이면 공식몰이라고 적어요.</span>
+      <span class="dim">가전·육아·캠핑·IT·차량까지 배송비 포함 실가격 비교.</span>
+    </p>
+    <div class="badges">
+      <span class="badge hot">공식몰 vs 쿠팡 실가격 비교</span>
+      <span class="badge">매일 10개 주제 새 글</span>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="today-title">
+      <div class="sec-head">
+        <h2 id="today-title">🔥 오늘의 비교표</h2>
+        <span class="sec-badge">12/23 최신 발행</span>
+      </div>
+      <p class="sec-sub">눈에 띄는 가격 차이만 골라봤어요. 카드를 누르면 전체 비교글로 이동해요.</p>
+
+      <div class="hl-stack">
+        <a class="hl" href="https://creator44578.tistory.com/7">
+          <div class="hl-top">
+            <span class="chip">🏠 가전</span>
+            <span class="go">전체 비교글 보기 ›</span>
+          </div>
+          <h3>삼성 비스포크 AI 스팀 울트라</h3>
+          <p class="sub">VR90F01SAG · 자동 급배수 스팀 로봇청소기</p>
+          <div class="prices">
+            <div class="price">
+              <span class="shop">삼성닷컴 혜택가</span>
+              <span class="val">2,087,000원</span>
+            </div>
+            <span class="between" aria-hidden="true">→</span>
+            <div class="price win">
+              <span class="shop">쿠팡</span>
+              <span class="val">1,700,000원</span>
+            </div>
+          </div>
+          <span class="save">▼ <b>387,000원</b> 절약 (18.5%)</span>
+        </a>
+
+        <a class="hl" href="https://camplog-kr.tistory.com/6">
+          <div class="hl-top">
+            <span class="chip">⛺ 캠핑</span>
+            <span class="go">전체 비교글 보기 ›</span>
+          </div>
+          <h3>카즈미 써클 딜라이트 MX 화로대</h3>
+          <p class="sub">K21T3G02 · Ø38cm 불멍 화로대</p>
+          <div class="prices">
+            <div class="price">
+              <span class="shop">카즈미몰 공식몰</span>
+              <span class="val">159,000원</span>
+            </div>
+            <span class="between" aria-hidden="true">→</span>
+            <div class="price win">
+              <span class="shop">쿠팡</span>
+              <span class="val">117,000원</span>
+            </div>
+          </div>
+          <span class="save">▼ <b>42,000원</b> 절약 (26.4%)</span>
+        </a>
+
+        <a class="hl" href="https://yukanote.tistory.com/6">
+          <div class="hl-top">
+            <span class="chip">👶 육아</span>
+            <span class="go">전체 비교글 보기 ›</span>
+          </div>
+          <h3>허그파파 다이얼핏 PRO 아기띠</h3>
+          <p class="sub">쓰리인원 힙시트 아기띠 · KC 인증</p>
+          <div class="prices">
+            <div class="price">
+              <span class="shop">허그파파 공식몰</span>
+              <span class="val">339,000원</span>
+            </div>
+            <span class="between" aria-hidden="true">→</span>
+            <div class="price win">
+              <span class="shop">쿠팡</span>
+              <span class="val">316,000원</span>
+            </div>
+          </div>
+          <span class="save">▼ <b>23,000원</b> 절약 (6.8%) · 회원가 기준 6,050원 차이</span>
+        </a>
+      </div>
+      <p class="footnote">가격은 2026년 12월 23일 조회 기준이며, 배송비·쿠폰·옵션에 따라 달라질 수 있어요. 결제 전에 최종 금액을 꼭 확인하세요.</p>
+    </section>
+
+    <section aria-labelledby="blogs-title">
+      <div class="sec-head">
+        <h2 id="blogs-title">📚 주제별 블로그 10곳</h2>
+        <span class="sec-badge" style="background:#18181B">전체 모음</span>
+      </div>
+      <p class="sec-sub">주제마다 전문 블로그가 따로 있어요. 궁금한 주제를 눌러 보세요.</p>
+
+      <div class="blog-list">
+        <a class="blog" href="https://creator44578.tistory.com">
+          <span class="ico" aria-hidden="true">🏠</span>
+          <span class="txt">
+            <span class="topic">가전</span>
+            <span class="name">바른 가전 노트</span>
+            <span class="desc">공식몰 vs 쿠팡 가격, 스펙·사용법까지 정리</span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="blog" href="https://yukanote.tistory.com">
+          <span class="ico" aria-hidden="true">👶</span>
+          <span class="txt">
+            <span class="topic">육아</span>
+            <span class="name">바른 육아템 노트</span>
+            <span class="desc">국산·KC 인증 육아템, 안전성과 가격을 따져요</span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="blog" href="https://climbgear.tistory.com">
+          <span class="ico" aria-hidden="true">🥾</span>
+          <span class="txt">
+            <span class="topic">등산</span>
+            <span class="name">오르막 등산기어</span>
+            <span class="desc">등산화부터 배낭까지 실속 장비 비교</span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="blog" href="https://fishernote.tistory.com">
+          <span class="ico" aria-hidden="true">🎣</span>
+          <span class="txt">
+            <span class="topic">낚시</span>
+            <span class="name">물가 낚시노트</span>
+            <span class="desc">릴·로드·채비, 물가에서 바로 쓰는 낚시 장비</span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="blog" href="https://tablepick.tistory.com">
+          <span class="ico" aria-hidden="true">🍽</span>
+          <span class="txt">
+            <span class="topic">식품</span>
+            <span class="name">오늘의 식탁픽</span>
+            <span class="desc">국산 식재료부터 간편식까지 오늘의 식탁 추천</span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="blog" href="https://editor98710.tistory.com">
+          <span class="ico" aria-hidden="true">🐾</span>
+          <span class="txt">
+            <span class="topic">반려동물</span>
+            <span class="name">멍냥 살림노트</span>
+            <span class="desc">강아지·고양이 용품, 스펙과 관리법 비교</span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="blog" href="https://camplog-kr.tistory.com">
+          <span class="ico" aria-hidden="true">⛺</span>
+          <span class="txt">
+            <span class="topic">캠핑·차박</span>
+            <span class="name">차박 캠핑로그</span>
+            <span class="desc">화로대·랜턴·매트, 차박 장비 실가격 비교</span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="blog" href="https://deskset-kr.tistory.com">
+          <span class="ico" aria-hidden="true">💻</span>
+          <span class="txt">
+            <span class="topic">IT·데스크</span>
+            <span class="name">데스크 셋업노트</span>
+            <span class="desc">모니터암·사운드바·데스크테리어 비교</span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="blog" href="https://carpick-kr.tistory.com">
+          <span class="ico" aria-hidden="true">🚗</span>
+          <span class="txt">
+            <span class="topic">차량·세차</span>
+            <span class="name">차량 관리노트</span>
+            <span class="desc">와이퍼·워셔액·세차용품 실가격 비교</span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="blog" href="https://fitgolf-kr.tistory.com">
+          <span class="ico" aria-hidden="true">⛳</span>
+          <span class="txt">
+            <span class="topic">홈트·골프</span>
+            <span class="name">홈트 골프노트</span>
+            <span class="desc">홈트 장비·골프용품을 실속 있게 비교</span>
+          </span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="sns">
+      <a class="ig" href="https://www.instagram.com/hogu_stop/" aria-label="인스타그램 @hogu_stop">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5.2"/>
+          <circle cx="12" cy="12" r="4.1"/>
+          <circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>Instagram</span>
+      </a>
+      <a class="th" href="https://www.threads.com/@hogu_stop" aria-label="스레드 @hogu_stop">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+          <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256l.028.001c3.07.019 4.893 1.901 5.041 5.017.098.056.196.114.293.173 1.106.665 1.93 1.585 2.45 2.736.71 1.58.757 4.146-1.23 6.09-1.77 1.713-4.006 2.488-7.108 2.512z"/>
+        </svg>
+        <span>Threads</span>
+      </a>
+    </div>
+
+    <p class="disclosure">일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="copy">© 2026 호구방지 · @hogu_stop</p>
+  </footer>
+
+</div>
+</body>
+</html>
