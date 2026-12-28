@@ -63,7 +63,7 @@
   .sum-chip.conf{background:var(--red-soft);color:var(--red-dark);border:1px solid var(--red-line)}
   .sum-chip.est{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
   .legend{margin-top:10px;background:var(--warm);border:1px solid #EFE9E2;border-radius:14px;padding:10px 12px;font-size:11.5px;color:var(--ink-2);line-height:1.7}
-  .legend span{display:block}
+  .legend > span{display:block}
   .badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:.01em;padding:2px 7px;border-radius:999px;white-space:nowrap;line-height:1.5;vertical-align:1px}
   .badge.conf{background:var(--red);color:#fff}
   .badge.est{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
@@ -194,7 +194,7 @@
       <button id="qclear" type="button" aria-label="검색어 지우기" hidden>✕</button>
     </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="분야 선택"></div>
-    <div class="subtabs" id="subtabs" role="tablist" aria-label="육아 세부 분야" hidden></div>
+    <div class="subtabs" id="subtabs" role="tablist" aria-label="세부 분야" hidden></div>
   </div>
 
   <div id="empty" class="empty" hidden>조건에 맞는 일정이 없어요. 검색어나 분야를 바꿔 보세요.</div>
@@ -1287,6 +1287,7 @@ function buildSubs(){
   const def = SUBS_BY_CAT[state.cat];
   if(!def){ subsEl.hidden = true; subsEl.innerHTML = ''; return; }
   subsEl.hidden = false;
+  subsEl.setAttribute('aria-label', state.cat === 'travel' ? '여행 세부 분야' : '육아 세부 분야');
   subsEl.innerHTML = def.map(s =>
     '<button type="button" class="subtab" role="tab" data-sub="'+s.k+'" aria-selected="'+(s.k===state.sub)+'">'+s.label+'</button>'
   ).join('');
