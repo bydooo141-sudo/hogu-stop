@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>📅 분야별 핫딜 캘린더 — 호구방지 (@hogu_stop)</title>
+<meta name="description" content="육아·가전·침대·자동차·식품·패션·여행 핫딜은 언제 열리나. 2027년 베이비페어 일정과 쿠팡·네이버·G마켓·11번가·SSG·무신사·유니클로·제주항공·진에어·아고다·야놀자·하나투어 등 플랫폼·브랜드별 할인 주기를 확정/예상 구분해 정리한 호구방지 핫딜 캘린더.">
+<meta name="theme-color" content="#E11D48">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="📅 분야별 핫딜 캘린더 — 호구방지 (@hogu_stop)">
+<meta property="og:description" content="언제 사야 제일 싼가 — 2027 분야별·품목별·여행 핫딜 일정표 (확정/예상 주기 구분).">
+<meta property="og:url" content="https://bydooo141-sudo.github.io/hogu-stop/calendar.html">
+<meta property="og:image" content="https://bydooo141-sudo.github.io/hogu-stop/pfp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="pfp-sm.png">
+<link rel="apple-touch-icon" href="pfp.png">
+<style>
+  :root{
+    --red:#E11D48;
+    --red-dark:#BE123C;
+    --red-soft:#FFF1F3;
+    --red-line:#FFD5DC;
+    --ink:#18181B;
+    --ink-2:#3F3F46;
+    --gray:#6B7280;
+    --gray-2:#9CA3AF;
+    --line:#ECEEF2;
+    --card:#FFFFFF;
+    --bg:#FFFFFF;
+    --warm:#FAF7F4;
+    --amber:#B45309;
+    --amber-soft:#FFF7E6;
+    --amber-line:#FDE3B0;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Pretendard Variable","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:10px}
+  button{font-family:inherit;cursor:pointer}
+  .top-line{height:4px;background:linear-gradient(90deg,var(--red) 0%,#FB7185 55%,var(--red) 100%)}
+  .wrap{max-width:440px;margin:0 auto;padding:14px 16px calc(36px + env(safe-area-inset-bottom))}
+
+  /* ── Nav & Header ── */
+  .back{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:var(--gray);padding:6px 2px}
+  .page-head{padding:6px 2px 4px;text-align:left}
+  .kicker{inline-size:fit-content;font-size:11.5px;font-weight:700;color:var(--red);letter-spacing:.02em;background:var(--red-soft);border:1px solid var(--red-line);border-radius:999px;padding:3px 9px}
+  .page-head h1{margin-top:9px;font-size:27px;line-height:1.2;font-weight:800;letter-spacing:-.025em}
+  .tagline{margin-top:8px;font-size:14px;color:var(--ink-2);line-height:1.6}
+  .tagline b{color:var(--red-dark);font-weight:700}
+  .summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .sum-chip{font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;background:#F4F4F5;color:var(--ink-2)}
+  .sum-chip.conf{background:var(--red-soft);color:var(--red-dark);border:1px solid var(--red-line)}
+  .sum-chip.est{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
+  .legend{margin-top:10px;background:var(--warm);border:1px solid #EFE9E2;border-radius:14px;padding:10px 12px;font-size:11.5px;color:var(--ink-2);line-height:1.7}
+  .legend span{display:block}
+  .badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:.01em;padding:2px 7px;border-radius:999px;white-space:nowrap;line-height:1.5;vertical-align:1px}
+  .badge.conf{background:var(--red);color:#fff}
+  .badge.est{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
+
+  /* ── Section head ── */
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:0 2px}
+  .sec-head h2{font-size:17px;font-weight:800;letter-spacing:-.015em}
+  .sec-badge{font-size:11px;font-weight:700;color:#fff;background:var(--red);padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .sec-sub{margin:-4px 2px 12px;font-size:12px;color:var(--gray)}
+
+  /* ── Upcoming ── */
+  .upcoming-sec{margin-top:20px}
+  .up-list{display:flex;flex-direction:column;gap:8px}
+  .up{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:10px 12px;box-shadow:0 1px 2px rgba(24,24,27,.04)}
+  .up:active{transform:scale(.995)}
+  .up .dd{flex:none;min-width:54px;text-align:center;font-size:12px;font-weight:800;color:var(--red);background:var(--red-soft);border:1px solid var(--red-line);border-radius:10px;padding:5px 6px;line-height:1.3}
+  .up .dd small{display:block;font-size:10px;font-weight:600;color:var(--red-dark)}
+  .up .ut{flex:1;min-width:0}
+  .up .ut b{display:block;font-size:13.5px;font-weight:750;letter-spacing:-.01em;line-height:1.35}
+  .up .ut span{display:block;font-size:11.5px;color:var(--gray);margin-top:1px}
+
+  /* ── Filter bar ── */
+  .filterbar{position:sticky;top:0;z-index:20;margin:18px -16px 0;padding:10px 16px 8px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .search-wrap{position:relative;display:flex;align-items:center}
+  .search-ico{position:absolute;left:12px;font-size:13px;pointer-events:none;opacity:.7}
+  #q{width:100%;height:40px;border:1.5px solid #E4E4E7;border-radius:12px;background:#FAFAFA;padding:0 36px 0 34px;font-size:14px;font-family:inherit;color:var(--ink)}
+  #q:focus{border-color:var(--red);background:#fff;outline:none}
+  #q::-webkit-search-cancel-button{display:none}
+  #qclear{position:absolute;right:6px;width:28px;height:28px;border:0;border-radius:50%;background:#EFEFF1;color:var(--gray);font-size:12px;line-height:1}
+  .tabs{display:flex;gap:6px;overflow-x:auto;margin:9px -16px 0;padding:0 16px 2px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar,.subtabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid #E4E4E7;background:#fff;font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+  .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .subtabs{display:flex;gap:5px;overflow-x:auto;margin:7px -16px 0;padding:0 16px 2px;scrollbar-width:none}
+  .subtab{flex:none;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--red-line);background:var(--red-soft);font-size:11.5px;font-weight:700;color:var(--red-dark);white-space:nowrap}
+  .subtab[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
+
+  /* ── Month & Event cards ── */
+  main{margin-top:4px}
+  .month{margin-top:20px;scroll-margin-top:140px}
+  .month-head{display:flex;align-items:baseline;gap:8px;padding:0 2px 8px;border-bottom:2px solid var(--ink)}
+  .month-head .mnum{font-size:22px;font-weight:850;letter-spacing:-.03em}
+  .month-head .myear{font-size:11px;font-weight:700;color:var(--gray-2)}
+  .month-head .mcount{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--gray)}
+  .month-head .mnow{font-size:10.5px;font-weight:800;color:#fff;background:var(--red);padding:2px 8px;border-radius:999px}
+  .month.is-past .month-head{border-bottom-color:#D4D4D8}
+  .month.is-past .mnum{color:var(--gray)}
+  .ev-list{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+  .ev{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 11px 11px 10px;box-shadow:0 1px 2px rgba(24,24,27,.04),0 5px 14px rgba(24,24,27,.03);scroll-margin-top:150px}
+  .ev.conf{border-color:#FFD5DC;background:linear-gradient(180deg,#FFF8F9 0%,#fff 46%)}
+  .ev-date{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;border-radius:11px;padding:7px 3px 6px;background:#F6F6F7;border:1px solid #EFEFF1;font-size:11px;font-weight:800;line-height:1.35;letter-spacing:-.02em;color:var(--ink-2);height:fit-content;word-break:keep-all}
+  .ev.conf .ev-date{background:var(--red);border-color:var(--red);color:#fff}
+  .ev-date .y{display:block;font-size:9.5px;font-weight:700;opacity:.75;letter-spacing:0}
+  .ev-body{min-width:0}
+  .ev-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:4px}
+  .cat-chip{font-size:10.5px;font-weight:700;color:var(--ink-2);background:#F4F4F5;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .sub-chip{font-size:10.5px;font-weight:700;color:var(--red-dark);background:#fff;border:1px solid var(--red-line);border-radius:999px;padding:1px 7px;white-space:nowrap}
+  .ev h3{font-size:14.5px;font-weight:780;line-height:1.38;letter-spacing:-.012em}
+  .ev-desc{margin-top:4px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+  .ev-meta{display:flex;gap:4px;margin-top:6px;font-size:11.5px;color:var(--gray);line-height:1.5}
+  .ev-meta b{font-weight:700;color:var(--ink-2);flex:none}
+  .ev-tip{margin-top:6px;background:var(--warm);border:1px solid #EFE9E2;border-radius:10px;padding:7px 9px;font-size:11.5px;color:var(--ink-2);line-height:1.55}
+  .ev-last{margin-top:6px;font-size:11px;color:var(--gray);line-height:1.5}
+  .ev-last b{font-weight:700;color:var(--ink-2)}
+  .ev-src{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:6px;font-size:10.5px;color:var(--gray-2);line-height:1.5}
+  .ev-src a,.ev-src span{color:var(--gray);text-decoration:underline;text-decoration-color:#D4D4D8;text-underline-offset:2px}
+  .ev-src a:after{content:" ↗"}
+
+  .empty{margin:26px 0;padding:18px;text-align:center;font-size:13px;color:var(--gray);background:#FAFAFA;border:1px dashed #D4D4D8;border-radius:14px}
+
+  /* ── Guides ── */
+  .guide-sec{margin-top:34px}
+  .guide-list{display:flex;flex-direction:column;gap:9px}
+  .gd{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 12px 11px;box-shadow:0 1px 2px rgba(24,24,27,.04)}
+  .gd-head{display:flex;align-items:flex-start;gap:9px}
+  .gd-emoji{flex:none;width:36px;height:36px;border-radius:11px;background:#F6F6F7;border:1px solid #EFEFF1;display:flex;align-items:center;justify-content:center;font-size:18px}
+  .gd-title{flex:1;min-width:0}
+  .gd-title h3{font-size:14.5px;font-weight:780;letter-spacing:-.012em;line-height:1.35}
+  .gd-title h3 small{display:block;font-size:11px;font-weight:600;color:var(--gray);letter-spacing:0;margin-top:1px}
+  .gd dl{margin-top:9px;display:flex;flex-direction:column;gap:6px}
+  .gd dl div{display:flex;gap:7px;font-size:12px;line-height:1.55}
+  .gd dt{flex:none;width:86px;font-weight:750;color:var(--red-dark);font-size:11px;padding-top:1px}
+  .gd dd{flex:1;min-width:0;color:var(--ink-2)}
+  .gd-note{margin-top:8px;font-size:10.5px;color:var(--gray-2);line-height:1.5}
+  .g-blog{display:inline-flex;align-items:center;margin-top:9px;font-size:11.5px;font-weight:700;color:var(--red-dark);background:var(--red-soft);border:1px solid var(--red-line);border-radius:999px;padding:4px 10px}
+
+  /* ── Blogs & footer ── */
+  .blog-sec{margin-top:34px}
+  .blog-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .bl{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 11px 10px;box-shadow:0 1px 2px rgba(24,24,27,.035)}
+  .bl .t{font-size:10.5px;font-weight:700;color:var(--red)}
+  .bl .n{font-size:13.5px;font-weight:750;letter-spacing:-.01em}
+  .bl .d{font-size:11px;color:var(--gray);line-height:1.4}
+  footer{margin-top:28px}
+  .disclosure{margin-top:8px;background:#FAFAFA;border:1px solid var(--line);border-radius:13px;padding:11px 12px;font-size:11px;color:var(--gray);line-height:1.6}
+  .copy{margin-top:14px;text-align:center;font-size:11px;color:var(--gray-2);letter-spacing:.01em}
+  @media (min-width:420px){ .page-head h1{font-size:29px} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;scroll-behavior:auto !important} }
+</style>
+</head>
+<body>
+<div class="top-line" aria-hidden="true"></div>
+<div class="wrap">
+
+  <a class="back" href="index.html">← 호구방지 홈</a>
+
+  <header class="page-head">
+    <p class="kicker">@hogu_stop · 2027 핫딜 일정표</p>
+    <h1>📅 분야별 핫딜 캘린더</h1>
+    <p class="tagline">육아·가전·침대·자동차·식품·패션·여행 — <b>언제 사야 제일 싼지</b> 한눈에.</p>
+    <div class="summary" id="summary"></div>
+    <div class="legend">
+      <span><span class="badge conf">확정</span> 공식 발표·보도자료·공식 사이트로 확인된 날짜</span>
+      <span><span class="badge est">예상 주기</span> 전년 실제 일정으로 본 패턴 — 올해 발표 전이라 날짜가 달라질 수 있어요</span>
+      <span>기준일 2026.12.28 · 지난 회차는 2026년에 실제로 확인된 날짜예요.</span>
+    </div>
+  </header>
+
+  <section class="upcoming-sec" aria-labelledby="up-title">
+    <div class="sec-head"><h2 id="up-title">⏰ 다가오는 확정 핫딜</h2><span class="sec-badge" style="background:#18181B">D-DAY</span></div>
+    <div id="upcoming" class="up-list"></div>
+  </section>
+
+  <div class="filterbar" id="filterbar">
+    <div class="search-wrap">
+      <span class="search-ico" aria-hidden="true">🔍</span>
+      <input id="q" type="search" placeholder="품목·브랜드 검색 (예: 기저귀, 브레짜, 로보락)" autocomplete="off" aria-label="핫딜 검색">
+      <button id="qclear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="분야 선택"></div>
+    <div class="subtabs" id="subtabs" role="tablist" aria-label="육아 세부 분야" hidden></div>
+  </div>
+
+  <div id="empty" class="empty" hidden>조건에 맞는 일정이 없어요. 검색어나 분야를 바꿔 보세요.</div>
+
+  <main id="timeline" aria-live="polite"></main>
+
+  <section class="guide-sec" aria-labelledby="guide-title">
+    <div class="sec-head"><h2 id="guide-title">🛒 품목별 꿀팁 가이드</h2><span class="sec-badge" id="guide-count" style="background:#18181B"></span></div>
+    <p class="sec-sub">보통 언제 가장 싼지 · 어디서 사야 하는지 · 꿀팁까지.</p>
+    <div id="guides" class="guide-list"></div>
+  </section>
+
+  <section class="blog-sec" aria-labelledby="blog-title">
+    <div class="sec-head"><h2 id="blog-title">📚 분야별 비교글 블로그</h2></div>
+    <div class="blog-grid">
+      <a class="bl" href="https://yukanote.tistory.com"><span class="t">👶 육아</span><span class="n">바른 육아템 노트</span><span class="d">기저귀·유모차·아기띠 실가격 비교</span></a>
+      <a class="bl" href="https://creator44578.tistory.com"><span class="t">🏠 가전</span><span class="n">바른 가전 노트</span><span class="d">공식몰 vs 쿠팡, 스펙·사용법</span></a>
+      <a class="bl" href="https://carpick-kr.tistory.com"><span class="t">🚗 차량</span><span class="n">차량 관리노트</span><span class="d">와이퍼·세차용품 실가격 비교</span></a>
+      <a class="bl" href="https://tablepick.tistory.com"><span class="t">🍽 식품</span><span class="n">오늘의 식탁픽</span><span class="d">식재료부터 간편식까지</span></a>
+      <a class="bl" href="https://deskset-kr.tistory.com"><span class="t">💻 IT·데스크</span><span class="n">데스크 셋업노트</span><span class="d">모니터암·책상·사운드바</span></a>
+      <a class="bl" href="https://camplog-kr.tistory.com"><span class="t">⛺ 캠핑</span><span class="n">차박 캠핑로그</span><span class="d">화로대·랜턴·매트 비교</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <p class="disclosure">이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 일정·혜택은 각 사 사정에 따라 바뀔 수 있으니 결제 전 공식 공지를 확인하세요.</p>
+    <p class="copy">© 2026 호구방지 · @hogu_stop</p>
+  </footer>
+
+</div>
+
+<script>
+/* ───────────── 데이터 ───────────── */
+const CATS = [
+  {k:'all', label:'전체', emoji:'✨'},
+  {k:'major', label:'대형행사', emoji:'🎪'},
+  {k:'baby', label:'육아', emoji:'👶'},
+  {k:'appliance', label:'가전·디지털', emoji:'🏠'},
+  {k:'furniture', label:'침대·가구', emoji:'🛏'},
+  {k:'auto', label:'자동차', emoji:'🚗'},
+  {k:'food', label:'식품', emoji:'🍽'},
+  {k:'fashion', label:'의류', emoji:'👕'},
+  {k:'travel', label:'여행·숙소', emoji:'✈️'}
+];
+const CAT_EMOJI = {major:'🎪', baby:'👶', appliance:'🏠', furniture:'🛏', auto:'🚗', food:'🍽', fashion:'👕', travel:'✈️'};
+const CAT_LABEL = {major:'대형행사', baby:'육아', appliance:'가전·디지털', furniture:'침대·가구', auto:'자동차', food:'식품·장보기', fashion:'의류·패션', travel:'여행·숙소·항공'};
+const SUBS_BY_CAT = {
+  baby: [
+    {k:'all', label:'육아 전체'},
+    {k:'fair', label:'베이비페어'},
+    {k:'diaper', label:'기저귀·간식'},
+    {k:'feeding', label:'수유·브레짜'},
+    {k:'gear', label:'꿈비·유모차·아기띠'},
+    {k:'clothes', label:'옷·신발·체온계'},
+    {k:'play', label:'교구·책·인형'}
+  ],
+  travel: [
+    {k:'all', label:'여행 전체'},
+    {k:'stay', label:'숙소·호캉스'},
+    {k:'flight', label:'항공권'},
+    {k:'free', label:'자유여행'},
+    {k:'package', label:'패키지·가이드'},
+    {k:'tour', label:'투어·티켓'},
+    {k:'family', label:'가족·아이와'}
+  ]
+};
+const SUB_LABEL = {fair:'베이비페어', diaper:'기저귀·간식', feeding:'수유·브레짜', gear:'꿈비·유모차·아기띠', clothes:'옷·신발·체온계', play:'교구·책·인형', stay:'숙소·호캉스', flight:'항공권', free:'자유여행', package:'패키지·가이드', tour:'투어·티켓', family:'가족·아이와'};
+const BLOG = {
+  baby:{name:'바른 육아템 노트', url:'https://yukanote.tistory.com'},
+  appliance:{name:'바른 가전 노트', url:'https://creator44578.tistory.com'},
+  furniture:{name:'바른 가전 노트', url:'https://creator44578.tistory.com'},
+  auto:{name:'차량 관리노트', url:'https://carpick-kr.tistory.com'},
+  food:{name:'오늘의 식탁픽', url:'https://tablepick.tistory.com'}
+};
+
+/* st: conf = 확정 / est = 예상 주기 */
+const EVENTS = [
+  /* ── 1월 ── */
+  {m:1,d:1,date:'12.17–1.27',st:'conf',cat:'food',title:'설 선물세트 사전예약 (이마트·롯데마트·SSG)',
+   desc:'2027년 설(2/7) 선물세트 사전예약. 1차(12/17~1/15)에 신세계상품권 최대 12%·행사카드 최대 50%로 혜택이 가장 커요.',
+   where:'이마트·롯데마트·SSG닷컴·트레이더스',
+   tip:'1월 15일 전에 사야 혜택 최대. 롯데마트 제타는 12/28~1/15 카드 최대 12%.',
+   src:[['신세계그룹 뉴스룸 2026.12.15','https://www.shinsegaegroupnewsroom.com/e-mart-pre-orders-for-lunar-new-year-gift-sets/'],['뉴시스 2026.12.15','https://www.newsis.com/view/NISX20261214_0003908616']],
+   start:'2026-12-17', end:'2027-01-27'},
+  {m:1,d:2,date:'1.1–1.31',st:'est',cat:'appliance',title:'삼성전자 세일 페스타 (삼세페)',
+   desc:'신년 최대 가전 할인전. TV·냉장고·세탁기 등 17개 품목 최대 50% 한정 특가 + 혼수·입주 클럽 포인트.',
+   where:'삼성닷컴·삼성스토어',
+   tip:'1월은 이사·혼수 수요가 몰려 설치가 밀려요. 설 전에 사려면 서둘러야 해요.',
+   last:'2026.01.01~01.31',
+   src:[['삼성전자 뉴스룸 2025.12.19','https://news.samsung.com/kr/삼성전자-고객-혜택-강화한-2026-삼성전자-세일-페스타']]},
+  {m:1,d:3,date:'1월 한 달',st:'est',cat:'appliance',title:'롯데하이마트 광세일 (새해 첫 할인전)',
+   desc:'대형가전·노트북 인터넷 최저가 수준 특가. 결혼·이사 최대 140만원 할인, 새학기 노트북 10만원 즉시할인.',
+   where:'롯데하이마트 310여 개 매장',
+   last:'2026.01월 한 달',
+   src:[['서울신문 2026.01.04','https://www.seoul.co.kr/news/economy/2026/01/04/20260104500082']]},
+  {m:1,d:4,date:'1월 초',st:'est',cat:'appliance',title:'LG전자 새해 새가전 맞이 라이브',
+   desc:'냉장고 10%·세탁기 8% 앱 전용 쿠폰, 상냉장 STEM 30만원 캐시백 등 새해 기념 할인.',
+   where:'LGE.COM 라이브',
+   last:'2026.01.05',
+   src:[['LG전자 라이브 2026.01.05','https://www.lge.co.kr/livecommerce/20260105-kitchen']]},
+  {m:1,d:5,date:'1.21–2.6',st:'conf',cat:'food',title:'설 명절 장보기 할인 (롯데마트 제타 등)',
+   desc:'사전예약 고객이 명절 장보기 상품을 5만원 이상 결제하면 10%, 최대 2만원 추가 할인.',
+   where:'롯데마트 제타',
+   src:[['뉴시스 2026.12.15','https://www.newsis.com/view/NISX20261214_0003908616']],
+   start:'2027-01-21', end:'2027-02-06'},
+  {m:1,d:6,date:'1.28–1.31',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 수원메쎄',
+   desc:'2027년 첫 베이비페어. 기저귀·분유·유모차·범퍼침대 등 현장 단독 특가와 사은품.',
+   where:'수원메쎄',
+   tip:'무료입장 사전등록은 행사 전까지. 첫날 오전이 신제품·한정수량이에요.',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-01-28', end:'2027-01-31'},
+  {m:1,d:7,date:'1월 말~2월 초',st:'est',cat:'appliance',title:'로보락 설 빅세일',
+   desc:'로봇청소기 S9·S10 시리즈 설 특가 + G라이브 사은품(액세서리 키트·상품권).',
+   where:'G마켓·옥션 G라이브, 네이버',
+   tip:'플래그십보다 한 세대 전 모델이 100만원대 초반으로 내려오는 타이밍.',
+   last:'2026.01.26~02.12',
+   src:[['G마켓 G라이브 2026.01.30','https://live.ecomm-data.com/report/labang/ced6ff0c93c5fb7a0c66549ae97c8bdf']]},
+  {m:1,d:8,date:'1월',st:'est',cat:'baby',sub:'gear',title:'꿈비 겨울 기획전 (범퍼침대·매트·베이비룸)',
+   desc:'연말 혜택이 끝나고 설 전까지 이어지는 겨울 기획전. 12%+13% 쿠폰 중복 + 신규 3,000원.',
+   where:'꿈비 공식몰 ggumbi.com',
+   tip:'쿠폰 최대 3개 중복. 범퍼침대 사면 교구장·수유등 사은품이 붙어요.',
+   last:'2026.12.14~12.31 연말 혜택 최대 25%',
+   src:[['꿈비 공식몰 2026.12','https://ggumbi.com/promotion/2026/12/261214_goodbye_2026_mat_intro.html']]},
+  {m:1,d:9,date:'1월',st:'est',cat:'baby',sub:'diaper',title:'설 전 기저귀·분유·물티슈 대용량 특가',
+   desc:'명절 전에 기저귀·물티슈·분유를 박스로 쟁이는 시기. 네이버 브랜드데이·톡딜·쿠팡 골드박스.',
+   where:'네이버 브랜드스토어, 카카오 톡딜, 쿠팡',
+   tip:'기저귀는 4팩·3박스 대용량의 장당 가격으로 비교. 신상이 나오면 구형 라인이 더 싸져요.',
+   last:'하기스 연말 결산 빅세일 2026.12.16~12.19',
+   src:[['하기스 톡딜 정리 2026.12.17','https://vxoo.tistory.com/26']]},
+  {m:1,d:10,date:'1월',st:'est',cat:'fashion',title:'겨울 시즌오프 (패딩·니트·부츠)',
+   desc:'겨울 끝물 의류 할인. 패딩·부츠는 인기 사이즈가 빨리 빠져요.',
+   where:'무신사·브랜드 공식몰·백화점',
+   tip:'1월 중순부터 50~70% 시즌오프. 내년 겨울옷은 2~3월이 가장 쌉니다.',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+  {m:1,d:11,date:'1~2월',st:'est',cat:'appliance',title:'신학기 노트북·태블릿 프로모션',
+   desc:'새학기 노트북·태블릿 카드 캐시백·학생 인증 할인. 하이마트는 노트북 10만원 즉시할인.',
+   where:'롯데하이마트, 삼성닷컴, 애플 교육할인',
+   last:'2026.01 하이마트 광세일',
+   src:[['서울신문 2026.01.04','https://www.seoul.co.kr/news/economy/2026/01/04/20260104500082']]},
+
+  /* ── 2월 ── */
+  {m:2,d:1,date:'2.6–2.9',st:'conf',cat:'major',title:'설 연휴 (설날 2.7 · 대체공휴일 2.9)',
+   desc:'연휴 전 1~2주가 택배 마감. 연휴 직전 주문은 연휴 후에나 도착해요.',
+   where:'전국',
+   tip:'2월 1일 전후로 주문을 마쳐야 설 전에 받아요.',
+   src:[['2027 월력요항 (아주경제 2026.12.24)','https://www.ajunews.com/view/20261223112635025']],
+   start:'2027-02-06', end:'2027-02-09'},
+  {m:2,d:2,date:'2.18–2.21',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 인천 송도',
+   desc:'송도컨벤시아에서 열리는 2027 인천 베이비페어.',
+   where:'송도컨벤시아',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-02-18', end:'2027-02-21'},
+  {m:2,d:3,date:'2.25–2.28',st:'conf',cat:'baby',sub:'fair',title:'맘앤베이비엑스포 (킨텍스) & 코베 대구',
+   desc:'제56회 맘앤베이비엑스포(일산 킨텍스)와 코베 대구 베이비&키즈페어(엑스코)가 같은 주에 열려요.',
+   where:'일산 킨텍스 / 대구 엑스코',
+   src:[['맘앤베이비엑스포 공식','https://www.momnbabyexpo.co.kr/introduce'],['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-02-25', end:'2027-02-28'},
+  {m:2,d:4,date:'2월',st:'est',cat:'appliance',title:'롯데하이마트 설·새학기 광세일',
+   desc:'주방·생활가전 + 새학기 IT가전 최저가 수준. 에코백스 로봇청소기·안마의자 등.',
+   where:'롯데하이마트',
+   last:'2026.02.08~02월 말',
+   src:[['전자신문 2026.02.08','https://www.etnews.com/20260208000005']]},
+  {m:2,d:5,date:'2월',st:'est',cat:'baby',sub:'diaper',title:'베이비페어 현장 기저귀·분유·간식 특가',
+   desc:'킨텍스·송도·엑스코 행사장에서 기저귀·분유·떡뻥 박스 단위 특가와 사은품.',
+   where:'킨텍스·송도컨벤시아·엑스코',
+   tip:'무료입장 사전등록하고 부스별 "장당 가격"을 비교하세요.',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+  {m:2,d:6,date:'2월',st:'est',cat:'furniture',title:'봄 이사 준비 가구·침대 프로모션',
+   desc:'이사 철을 앞두고 침대 패키지·소파 할인 시작.',
+   where:'한샘·시몬스·에이스·일룸',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+
+  /* ── 3월 ── */
+  {m:3,d:1,date:'3월 말',st:'est',cat:'auto',title:'한국타이어 네이버 브랜드데이',
+   desc:'하루 동안 한국타이어 브랜드스토어 특가 + 네이버페이 추가 10% 할인, 포인트 적립.',
+   where:'네이버 한국타이어 브랜드스토어',
+   tip:'4개 일괄 구매 시 최대 47% — 타이어는 4짝이 기본이에요.',
+   last:'2026.03.27 (최대 47% 할인)',
+   src:[['한국타이어 2026.03.27','https://www.hankooktire.com/kr/ko/company/media-list/media-detail.632976.html']]},
+  {m:3,d:2,date:'3~4월',st:'est',cat:'auto',title:'대한민국 올바른 타이어 페스티벌',
+   desc:'봄 타이어 교체 시즌 시작. 최대 8만원 상당 신세계·GS칼텍스 상품권 증정 + 안심서비스.',
+   where:'티스테이션·더타이어샵·티스테이션닷컴',
+   last:'2026.03.13~04.11',
+   src:[['한국타이어 2026.03.27','https://www.hankooktire.com/kr/ko/company/media-list/media-detail.632976.html']]},
+  {m:3,d:3,date:'3.25–3.28',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 청주 오스코',
+   desc:'충청권 베이비페어. 봄맞이 유아용품·교구 특가.',
+   where:'청주 오스코',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-03-25', end:'2027-03-28'},
+  {m:3,d:4,date:'3월',st:'est',cat:'baby',sub:'gear',title:'꿈비 봄 기획전',
+   desc:'봄 이사·신학기 시즌 범퍼침대·매트·베이비룸 할인 기획전.',
+   where:'꿈비 공식몰',
+   last:'2026.03.16 봄맞이 기획전',
+   src:[['꿈비 공식몰 2026.03','https://ggumbi.com/promotion/2026/03/260316_spring.html']]},
+  {m:3,d:5,date:'3월',st:'est',cat:'furniture',title:'이사·혼수 시즌 가구 할인',
+   desc:'봄 이사 철 가구·침대 패키지 할인. 한샘 매장은 침대 최대 20%, 매트리스 최대 70만원.',
+   where:'한샘·시몬스·에이스·일룸',
+   src:[['한샘몰 이달의 매장혜택','https://store.hanssem.com/plan/19929']]},
+
+  /* ── 4월 ── */
+  {m:4,d:1,date:'4.1–4.4',st:'conf',cat:'baby',sub:'fair',title:'제51회 베페 베이비페어 & 코베 수원',
+   desc:'베페 베이비페어(코엑스 Hall A)와 코베 베이비페어(수원메쎄)가 같은 주에 열려요.',
+   where:'서울 코엑스 Hall A / 수원메쎄',
+   tip:'베페는 국내 최대 규모 육아용품전 — 임산부·아기용품 브랜드가 가장 많이 모여요.',
+   src:[['베페 공식','https://www.befe.co.kr/'],['코엑스 제51회 베페','https://www.coex.co.kr/exhibitions/제51회-베페-베이비페어/']],
+   start:'2027-04-01', end:'2027-04-04'},
+  {m:4,d:2,date:'4.15–4.18',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 부산 벡스코',
+   desc:'부산·영남권 베이비페어.',
+   where:'부산 벡스코 제2전시장',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-04-15', end:'2027-04-18'},
+  {m:4,d:3,date:'4월 중하순',st:'est',cat:'auto',title:'한국타이어 봄격교체 프로모션',
+   desc:'봄 나들이 시즌 타이어 28% 할인 쿠폰 + 라이브 방송 5만원 추가 할인.',
+   where:'티스테이션닷컴',
+   last:'2026.04.20~04.22',
+   src:[['한국타이어 2026.04.20','https://www.hankooktire.com/kr/ko/company/media-list/media-detail.633104.html']]},
+  {m:4,d:4,date:'4.29–5.2',st:'conf',cat:'baby',sub:'fair',title:'대구 베이비&키즈페어 (봄)',
+   desc:'대구 엑스코 봄 베이비&키즈페어.',
+   where:'대구 엑스코',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-04-29', end:'2027-05-02'},
+  {m:4,d:5,date:'4~5월',st:'est',cat:'baby',sub:'gear',title:'부가부 상반기 프리미엄 베이비페어',
+   desc:'유모차·하이체어 연 2회(상·하반기) 브랜드 페어 — 온라인 10% 할인, 백화점 상품권 별도.',
+   where:'부가부 공식몰·백화점 직영점',
+   tip:'백화점 상품권 + 킨더유니버스 7% 쿠폰을 겹치면 온라인보다 더 싸요.',
+   last:'연 2회 · 2026 하반기 08.27~08.30',
+   src:[['키즈맘 2026.08.12','https://www.kizmom.com/news/articleView.html?idxno=112056']]},
+
+  /* ── 5월 ── */
+  {m:5,d:1,date:'5.6–5.9',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 서울 코엑스',
+   desc:'서울 코엑스에서 열리는 봄 최대 베이비페어.',
+   where:'서울 코엑스',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-05-06', end:'2027-05-09'},
+  {m:5,d:2,date:'5.13–5.16',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 일산 킨텍스',
+   desc:'킨텍스 제2전시장 10홀.',
+   where:'킨텍스 제2전시장',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-05-13', end:'2027-05-16'},
+  {m:5,d:3,date:'5월 중',st:'est',cat:'major',title:'G마켓·옥션 빅스마일데이 (상반기)',
+   desc:'상반기 최대 할인전. 할인쿠폰 비용을 G마켓이 전액 부담하고 특가딜을 확대해요.',
+   where:'G마켓·옥션',
+   tip:'연 2회(5월·11월). 셀러 3.1만·상품 1,500만 개가 풀린 2026년 5월 규모.',
+   last:'2026년 5월 진행 (2주간)',
+   src:[['연합뉴스 2026.10.19','https://www.yna.co.kr/view/AKR20261019031200030']]},
+  {m:5,d:4,date:'5.27–5.30',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 수원컨벤션',
+   desc:'수원컨벤션센터 베이비페어.',
+   where:'수원컨벤션센터',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-05-27', end:'2027-05-30'},
+  {m:5,d:5,date:'5월 말',st:'est',cat:'auto',title:'한국타이어 네이버 브랜드데이 (2차)',
+   desc:'봄 시즌 두 번째 브랜드데이.',
+   where:'네이버 브랜드스토어',
+   last:'2026.05.29',
+   src:[['한국타이어 프로모션','https://www.hankooktire.com/kr/ko/promotion.html']]},
+  {m:5,d:6,date:'5월',st:'est',cat:'food',title:'가정의 달 선물·식품 프로모션',
+   desc:'어버이날·어린이날 선물세트와 건강기능식품 할인.',
+   where:'쿠팡·네이버·백화점',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+  {m:5,d:7,date:'5월',st:'est',cat:'baby',sub:'gear',title:'꿈비 5월 가정의 달 기획전',
+   desc:'매트·베이비룸 중심의 5월 기획전.',
+   where:'꿈비 공식몰',
+   last:'2026.05.06',
+   src:[['꿈비 공식몰 2026.05','https://m.ggumbi.com/promotion/2026/05/260506_may_mat.html']]},
+
+  /* ── 6월 ── */
+  {m:6,d:1,date:'6월 중',st:'est',cat:'fashion',title:'무신사 무진장 여름 블랙프라이데이',
+   desc:'상반기 최대 패션·뷰티 축제. 최대 80% 할인 + 티징 선착순 쿠폰.',
+   where:'무신사 (온·오프라인)',
+   tip:'본 행사 전 "티징" 기간에 쿠폰이 먼저 풀려요.',
+   last:'2026.06.14~06.24',
+   src:[['이데일리 2026.06.12','https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02722406645481064']]},
+  {m:6,d:2,date:'6월 말~7월 초',st:'est',cat:'major',title:'네이버 넾다세일 (상반기)',
+   desc:'네이버플러스 스토어 최대 쇼핑 축제 2주. 매일 10%·7%·5% 선착순 쿠폰.',
+   where:'네이버플러스 스토어',
+   tip:'사전 혜택 기간(행사 2주 전)에 15% 쿠폰을 미리 받아둘 수 있어요.',
+   last:'2026.06.22~07.05',
+   src:[['네이버 보도자료 2026.06.19','https://navercorp.com/media/pressReleasesDetail?seq=10034407']]},
+  {m:6,d:3,date:'6.24–6.27',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 부산 & 헬시베이비페어',
+   desc:'벡스코에서 코베 베이비페어와 헬시베이비페어가 함께 열려요.',
+   where:'부산 벡스코',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-06-24', end:'2027-06-27'},
+  {m:6,d:4,date:'6월 말',st:'est',cat:'auto',title:'한국타이어 장마철 특가 LIVE',
+   desc:'장마 전 타이어·와이퍼 점검 특가 라이브.',
+   where:'네이버 쇼핑라이브',
+   last:'2026.06.29~07.01',
+   src:[['한국타이어 프로모션','https://www.hankooktire.com/kr/ko/promotion.html']]},
+  {m:6,d:5,date:'6월',st:'est',cat:'auto',title:'장마 대비 와이퍼·세차용품 할인',
+   desc:'와이퍼·발수코팅·김서림 방지 용품 시즌 특가.',
+   where:'쿠팡·차량용품몰',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+
+  /* ── 7월 ── */
+  {m:7,d:1,date:'7월 초',st:'est',cat:'major',title:'쿠팡 와우 멤버스데이 (와멤데)',
+   desc:'쿠팡 연중 최대 할인전 (연 2회: 7월·11월). 16개 카테고리 최대 70%, 매일 2회 선착순 쿠폰.',
+   where:'쿠팡 (와우회원)',
+   tip:'쿠폰은 오전 10시·오후 5시 선착순. 골드박스 특가는 매일 오전 7시 오픈.',
+   last:'2026.07.06~07.12',
+   src:[['쿠팡 뉴스룸 2026.07.01','https://news.coupang.com/archives/64020/']]},
+  {m:7,d:2,date:'7.8–7.11',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 대구',
+   desc:'대구 엑스코 여름 베이비&키즈페어.',
+   where:'대구 엑스코',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-07-08', end:'2027-07-11'},
+  {m:7,d:3,date:'7.22–7.25',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 수원메쎄',
+   desc:'수원메쎄 여름 베이비페어.',
+   where:'수원메쎄',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-07-22', end:'2027-07-25'},
+  {m:7,d:4,date:'7월',st:'est',cat:'fashion',title:'여름 시즌오프',
+   desc:'여름 의류·샌들·수영복 시즌오프, 최대 70%.',
+   where:'무신사·브랜드몰·백화점',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+  {m:7,d:5,date:'6~7월',st:'est',cat:'appliance',title:'여름 계절가전 (에어컨·제습기)',
+   desc:'와멤데·하이마트에서 에어컨·제습기 행사카드 추가 할인.',
+   where:'쿠팡·하이마트·삼성/LG',
+   last:'2026.07 와멤데 계절가전 최대 20% 할인',
+   src:[['쿠팡 뉴스룸 2026.07.06','https://news.coupang.com/archives/64159/']]},
+
+  /* ── 8월 ── */
+  {m:8,d:1,date:'8.13–8.16',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 일산 킨텍스',
+   desc:'킨텍스 여름 베이비페어.',
+   where:'킨텍스',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-08-13', end:'2027-08-16'},
+  {m:8,d:2,date:'8.19–8.22',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 서울 세텍',
+   desc:'서울 세텍에서 열리는 베이비페어.',
+   where:'서울 세텍',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-08-19', end:'2027-08-22'},
+  {m:8,d:3,date:'8월 말',st:'est',cat:'baby',sub:'gear',title:'부가부 하반기 프리미엄 베이비페어',
+   desc:'유모차·하이체어 연 2회 브랜드 페어. 온라인 10% 할인, 첫날 네이버 쇼핑라이브.',
+   where:'부가부 공식몰·백화점 직영점',
+   last:'2026.08.27~08.30',
+   src:[['키즈맘 2026.08.12','https://www.kizmom.com/news/articleView.html?idxno=112056']]},
+  {m:8,d:4,date:'8월 중하순',st:'est',cat:'auto',title:'한국타이어 브랜드데이 & 가을 페스타',
+   desc:'가을 시즌 브랜드데이와 한 달 반짜리 페스타 프로모션.',
+   where:'티스테이션·네이버',
+   last:'2026.08.12 브랜드데이 / 08.21~09.30 페스타',
+   src:[['한국타이어 프로모션','https://www.hankooktire.com/kr/ko/promotion.html']]},
+  {m:8,d:5,date:'8월 말~9월',st:'est',cat:'food',title:'추석 선물세트 사전예약 시작',
+   desc:'추석(9.15) 1~2개월 전부터 마트·SSG·쿠팡 사전예약이 시작돼요.',
+   where:'이마트·롯데마트·SSG·쿠팡',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+
+  /* ── 9월 ── */
+  {m:9,d:1,date:'9월 초중순',st:'est',cat:'major',title:'네이버 추석+세일',
+   desc:'추석 맞이 네이버플러스 스토어 할인전.',
+   where:'네이버플러스 스토어',
+   last:'2026.09.07~09.22',
+   src:[['세일모닝 네이버 기록','https://salemorning.com/sale/naver']]},
+  {m:9,d:2,date:'9.14–9.16',st:'conf',cat:'major',title:'추석 연휴 (추석 9.15)',
+   desc:'추석 연휴 사흘. 연휴 전 2주가 택배 마감이에요.',
+   where:'전국',
+   tip:'선물세트는 9월 첫째 주 안에 주문해야 추석 전 도착.',
+   src:[['2027 월력요항 (아주경제 2026.12.24)','https://www.ajunews.com/view/20261223112635025']],
+   start:'2027-09-14', end:'2027-09-16'},
+  {m:9,d:3,date:'9.23–9.26',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 수원컨벤션',
+   desc:'수원컨벤션센터 가을 베이비페어.',
+   where:'수원컨벤션센터',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-09-23', end:'2027-09-26'},
+  {m:9,d:4,date:'9월',st:'est',cat:'food',title:'추석 선물세트·명절 장보기',
+   desc:'한우·굴비·과일·건강기능식품 선물세트 할인과 명절 장보기 특가.',
+   where:'이마트·SSG·쿠팡',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+  {m:9,d:5,date:'9월',st:'est',cat:'baby',sub:'clothes',title:'환절기 아기 옷·체온계 준비',
+   desc:'가을 신상 아기 옷·내복, 환절기 체온계 할인.',
+   where:'네이버·쿠팡·브랜드몰',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+
+  /* ── 10월 ── */
+  {m:10,d:1,date:'10.1–10.4',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 부산 벡스코 (가을)',
+   desc:'벡스코 가을 베이비페어.',
+   where:'부산 벡스코',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-10-01', end:'2027-10-04'},
+  {m:10,d:2,date:'10.7–10.10',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 대구 (가을)',
+   desc:'대구 엑스코 가을 베이비&키즈페어.',
+   where:'대구 엑스코',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-10-07', end:'2027-10-10'},
+  {m:10,d:3,date:'10.14–10.17',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 일산 킨텍스 (가을)',
+   desc:'가을 최대 베이비페어. 꿈비 등 주요 브랜드가 현장 단독 최대 52% 할인을 걸어요.',
+   where:'킨텍스',
+   tip:'현장 단독 특가 + 구매 사은품(매트→클리너, 범퍼침대→수유등)이 가장 커요.',
+   src:[['코베 2027 일정','https://cobe.co.kr/'],['베이비뉴스 2026.10.23','https://www.ibabynews.com/news/articleView.html?idxno=156033']],
+   start:'2027-10-14', end:'2027-10-17'},
+  {m:10,d:4,date:'10월 말~11월 초',st:'est',cat:'major',title:'네이버 넾다세일 (하반기)',
+   desc:'하반기 최대 쇼핑 축제 2주. 하기스·브라이텍스·레고 등 키즈·육아 릴레이 특가.',
+   where:'네이버플러스 스토어',
+   tip:'첫날 "멤버십데이"에 20만원 이상 구매 시 3% 추가 적립.',
+   last:'2026.10.26~11.08',
+   src:[['네이버 보도자료 2026.10.26','https://www.navercorp.com/media/pressReleasesDetail?seq=10034785']]},
+  {m:10,d:5,date:'10월 말~11월 초',st:'est',cat:'major',title:'K-세일페스타 · 코리아그랜드페스티벌',
+   desc:'정부 통합 소비축제 (18일). 유통·마트·온라인·숙박이 함께 할인.',
+   where:'전국 유통·온라인',
+   last:'2026.10.29~11.15',
+   src:[['비즈니스코리아 2026.09.04','https://www.businesskorea.co.kr/news/articleView.html?idxno=276144']]},
+  {m:10,d:6,date:'10월 말~11월 초',st:'est',cat:'furniture',title:'SSG 쓱데이 (신세계그룹)',
+   desc:'10일간 그룹 19개 계열사 동시 세일. 최대 12% 무제한 쿠폰, 이마트도 10일 내내 특가.',
+   where:'SSG.COM·이마트·트레이더스',
+   tip:'리빙·유아동용품 카테고리DAY는 2일차(11/1~2) — 2026년 기준.',
+   last:'2026.10.30~11.08',
+   src:[['SSG.COM 2026 쓱데이','https://www.ssg.com/hub/ssgday-2026-info'],['SSG 쓱데이 카테고리DAY','https://www.ssg.com/hub/ssgday-2026-category-day']]},
+  {m:10,d:7,date:'10월 말',st:'est',cat:'auto',title:'한국타이어 브랜드데이 (가을)',
+   desc:'가을 타이어 교체 시즌 네이버 브랜드데이.',
+   where:'네이버 브랜드스토어',
+   last:'2026.10.30',
+   src:[['한국타이어 프로모션','https://www.hankooktire.com/kr/ko/promotion.html']]},
+  {m:10,d:8,date:'10월 말',st:'est',cat:'baby',sub:'gear',title:'꿈비 코베 베이비페어 참가 특가',
+   desc:'베이비페어 현장 최대 52% 할인 + 신제품(이지폴딩하이체어·올스텐 소독세척기) 전시.',
+   where:'베이비페어 꿈비 부스',
+   last:'2026.10.29~11.01 서울 코엑스',
+   src:[['베이비뉴스 2026.10.23','https://www.ibabynews.com/news/articleView.html?idxno=156033']]},
+
+  /* ── 11월 ── */
+  {m:11,d:1,date:'11월 초',st:'est',cat:'major',title:'쿠팡 와우 멤버스데이 (11월)',
+   desc:'연중 최대 할인전 2회차. 16개 카테고리 최대 70% + 매일 1만원·3만원 선착순 쿠폰.',
+   where:'쿠팡 (와우회원)',
+   tip:'로보락·다이슨·삼성·LG가 참여 — 가전 큰 구매는 이 주에.',
+   last:'2026.11.02~11.08',
+   src:[['쿠팡 뉴스룸 2026.10.28','https://news.coupang.com/archives/67931/']]},
+  {m:11,d:2,date:'11월 초',st:'est',cat:'major',title:'G마켓·옥션 빅스마일데이 (하반기)',
+   desc:'연중 최대 행사 2회차 (12일). 할인쿠폰 비용 G마켓 전액 부담, 특가딜 3,000개.',
+   where:'G마켓·옥션',
+   tip:'로보락 S10 등 로봇청소기 최대 16% 할인 (2026년).',
+   last:'2026.11.02~11.13',
+   src:[['연합뉴스 2026.10.22','https://www.yna.co.kr/view/AKR20261022028700030']]},
+  {m:11,d:3,date:'11.1–11.11',st:'est',cat:'major',title:'11번가 그랜드십일절',
+   desc:'11일간 연중 최대 행사. 매일 오전 10시·11시·오후 6시 타임딜.',
+   where:'11번가',
+   tip:'사전 행사(10월 말)에서 1만원 장바구니 쿠폰을 먼저 받아두기 — 11.11 하루만 사용.',
+   last:'2026.11.01~11.11 (사전 10.26~31)',
+   src:[['연합뉴스 2026.10.29','https://www.yna.co.kr/view/AKR20261029041100030']]},
+  {m:11,d:4,date:'11.11',st:'conf',cat:'major',title:'광군제 (11.11) · 알리·테무 특가',
+   desc:'매년 11월 11일 고정. 알리익스프레스는 11월 1일~18일 18일간 (2026년 기준).',
+   where:'알리익스프레스·테무',
+   tip:'직구는 합산과세·면세 한도(150달러) 확인.',
+   src:[['알리 발표 (ZDNet 2026.10.29)','https://colaydle.com/black-friday-2026/']],
+   start:'2027-11-11', end:'2027-11-11'},
+  {m:11,d:5,date:'11.26',st:'conf',cat:'major',title:'블랙프라이데이 (미국 현지 기준)',
+   desc:'추수감사절(11.25) 다음 날. 사이버먼데이는 11.29(월).',
+   where:'미국 몰·국내 브랜드',
+   tip:'한국 몰들은 보통 11월 중순부터 미리 시작해요.',
+   src:[['2027 추수감사절 계산 (deeprootkit 2026.10.11)','https://deeprootkit.com/guides/direct-purchase-2026/']],
+   start:'2027-11-26', end:'2027-11-29'},
+  {m:11,d:6,date:'11월 셋째~넷째 주',st:'est',cat:'fashion',title:'무신사 무진장 겨울 블랙프라이데이',
+   desc:'연중 최대 패션 할인전. 약 4,800개 브랜드·80만 상품 최대 80% 할인.',
+   where:'무신사',
+   tip:'패딩·아우터를 정가 대비 80%까지 — 티징 쿠폰부터 챙기기.',
+   last:'2026.11.22~12.02',
+   src:[['무신사 2026.11.20','https://www.musinsa.com/content/1569521073297955688']]},
+  {m:11,d:7,date:'11월 말~12월 초',st:'est',cat:'fashion',title:'유니클로 감사제',
+   desc:'히트텍·퍼프테크·후리스 등 겨울 인기 아이템 특가. 1탄·2탄으로 나눠 진행.',
+   where:'유니클로 매장·온라인',
+   last:'2026.11.27~12.10',
+   src:[['유니클로 보도자료 2026.11.24','https://www.uniqlo.com/kr/corp/pressrelease/2026/11/_uniqlo_kanshasai_26FW.html']]},
+  {m:11,d:8,date:'11월 중',st:'est',cat:'furniture',title:'한샘 쌤위크 (블랙프라이데이)',
+   desc:'소파·식탁·침대 최대 50% 특가, 60만원 이상 구매 시 3% 추가 쿠폰.',
+   where:'한샘몰',
+   last:'2026.11.09~11.23',
+   src:[['연합뉴스 2026.11.09','https://www.yna.co.kr/view/AKR20261109040300030']]},
+  {m:11,d:9,date:'11월',st:'est',cat:'furniture',title:'시몬스 블랙 시몬스 데이',
+   desc:'뷰티레스트 블랙·뷰티레스트 전 모델 할인 + 매트리스·프레임 동시 구매 추가 할인.',
+   where:'전국 시몬스 스토어',
+   tip:'최대 60개월 무이자 "시몬스 페이", 구매 금액별 구스이불·베개 사은품.',
+   last:'2026.11월 진행',
+   src:[['아시아타임즈 2026.11.11','https://www.asiatime.co.kr/article/20261111500089']]},
+  {m:11,d:10,date:'11월',st:'est',cat:'baby',sub:'diaper',title:'하기스 브랜드데이 · 쇼핑라이브 릴레이',
+   desc:'네이버 쇼핑LIVE에서 선착순 할인 + 최대 16% 적립. 넾다세일·신상 오픈런·블랙 브랜드데이.',
+   where:'네이버 하기스 브랜드스토어',
+   tip:'2027 신상 "네이처메이드"가 나오면 구형 라인이 더 저렴해져요.',
+   last:'2026.11.02 / 11.16 / 11.29 (3회)',
+   src:[['네이버 쇼핑LIVE 기록 2026.11','https://live.ecomm-data.com/report/labang/fad9e5ae3e1a73ed3e21cfdd875065d2']]},
+  {m:11,d:11,date:'11월',st:'est',cat:'baby',sub:'play',title:'전집 2+2 대전 (아람북스·그레이트북스)',
+   desc:'11월 한 달간 전집 구매 사은품 2+2·3+3 이벤트. 12월 가격 인상 전 마지막 기회.',
+   where:'아람북스·그레이트북스 공식·어린이서점',
+   tip:'첫만남 이용권·교육지원금·동백전 결제 가능. 11월이 사은품 최대.',
+   last:'2026.11.01~11.30',
+   src:[['책읽는아이들 2026.11.02','https://blog.naver.com/PostView.naver?blogId=like_book&logNo=224462700914']]},
+  {m:11,d:12,date:'11~12월',st:'est',cat:'auto',title:'한국타이어 제휴카드 프로모션 · 겨울 대비',
+   desc:'제휴 카드 최대 5만원 할인 + 한파 전 배터리·타이어·와이퍼 점검.',
+   where:'티스테이션',
+   last:'2026.11.01~12.31',
+   src:[['한국타이어 프로모션','https://www.hankooktire.com/kr/ko/promotion.html']]},
+  {m:11,d:13,date:'11.4–11.7 / 11.25–11.28',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 청주 · 수원메쎄 (가을)',
+   desc:'11월 첫 주 청주 오스코, 마지막 주 수원메쎄 베이비페어.',
+   where:'청주 오스코 / 수원메쎄',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-11-04', end:'2027-11-28'},
+  {m:11,d:14,date:'11월 초',st:'est',cat:'furniture',title:'쓱데이 리빙·유아동용품 카테고리DAY',
+   desc:'쓱데이 기간 중 리빙·가전·유아동용품·스포츠용품이 한꺼번에 할인하는 이틀.',
+   where:'SSG.COM',
+   last:'2026.11.01~11.02',
+   src:[['SSG 쓱데이 카테고리DAY','https://www.ssg.com/hub/ssgday-2026-category-day']]},
+
+  /* ── 12월 ── */
+  {m:12,d:1,date:'12.2–12.5 / 12.9–12.12',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 대구 · 대전',
+   desc:'12월 첫 주 대구 엑스코, 둘째 주 대전컨벤션센터 — 2027년 마지막 베이비페어.',
+   where:'대구 엑스코 / 대전컨벤션센터',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-12-02', end:'2027-12-12'},
+  {m:12,d:2,date:'12월 중순~말',st:'est',cat:'baby',sub:'gear',title:'꿈비 연말 혜택 (GOODBYE COUPON)',
+   desc:'12%+13% 쿠폰 중복 + 신규 3,000원. 하이가드 범퍼침대 대형 370,000→최종 274,500원.',
+   where:'꿈비 공식몰',
+   tip:'12월 중순 시작해 연말까지 — 연중 가장 낮은 가격이 나오는 회차.',
+   last:'2026.12.14~12.31 (최대 25%)',
+   src:[['꿈비 공식몰 2026.12','https://ggumbi.com/promotion/2026/12/261214_goodbye_2026_mat_intro.html']]},
+  {m:12,d:3,date:'12월 중순',st:'est',cat:'baby',sub:'diaper',title:'하기스 연말 결산 빅세일 (톡딜)',
+   desc:'2+2팩 구성 톡딜 + 13,000원 할인쿠폰 + 카카오페이 5,000원 즉시할인.',
+   where:'카카오 톡딜 (유한킴벌리)',
+   tip:'정가 140,800원 구성이 최대혜택가 82,900원까지 내려갔어요 (2026년).',
+   last:'2026.12.16~12.19',
+   src:[['톡딜 정리 2026.12.17','https://vxoo.tistory.com/26']]},
+  {m:12,d:4,date:'12월 말',st:'est',cat:'appliance',title:'다이슨 연말 스페셜 딜 (TOO GOOD TO MISS)',
+   desc:'에어랩·청소기·공기청정기 연말 한정 할인. 최대 40만원 혜택.',
+   where:'다이슨 공식몰 dyson.co.kr',
+   tip:'에어랩 i.d. 549,000원, V12 디텍트 슬림 630,000원 (2026.12 기준).',
+   last:'2026.12.24~12.31',
+   src:[['다이슨 공식몰 2026.12','https://www.dyson.co.kr/promotions/too-good-to-miss']]},
+  {m:12,d:5,date:'12월',st:'est',cat:'furniture',title:'시몬스 연말 프로모션',
+   desc:'뷰티레스트 매트리스 + 신제품 프레임 추가 할인, 구스 이불·베개 등 사은품.',
+   where:'전국 시몬스 스토어',
+   last:'2026.12.26 진행 확인',
+   src:[['NBNTV 2026.12.26','https://www.nbntv.co.kr/en/news/articleView.html?idxno=4029742']]},
+  {m:12,d:6,date:'12월 중순',st:'est',cat:'food',title:'다음 설 선물세트 사전예약 시작',
+   desc:'설 6~7주 전부터 마트 사전예약 시작 — 1차 기간 혜택이 가장 커요.',
+   where:'이마트·롯데마트·SSG',
+   tip:'2027년 설은 12월 17일 시작해 1월 27일까지였어요.',
+   last:'2026.12.17~2027.01.27',
+   src:[['신세계그룹 뉴스룸 2026.12.15','https://www.shinsegaegroupnewsroom.com/e-mart-pre-orders-for-lunar-new-year-gift-sets/']]},
+  {m:12,d:7,date:'12월',st:'est',cat:'appliance',title:'연말 가전 총결산 공동구매',
+   desc:'하이마트 매장 공동구매·연말 결산 특가 (로보락·다이슨·에코백스·쿠쿠·쿠첸 등).',
+   where:'롯데하이마트 매장',
+   last:'2026.12 하이마트 잠실점',
+   src:[['뽐뿌 2026.12.12','https://www.ppomppu.co.kr/zboard/view.php?id=ehimart&no=205']]},
+
+  /* ── 여행·숙소·항공 ── */
+  {m:1,d:12,date:'11.16–1.24',st:'conf',cat:'travel',sub:['stay','flight','free'],title:'트립닷컴 "요즘은 다 트립이야" 겨울 캠페인',
+   desc:'매일 오전 11시 항공권·호텔 최대 50% 선착순 쿠폰(최대 10만원). 항공+호텔은 개별 예약보다 평균 11% 저렴해요.',
+   where:'트립닷컴 앱·웹',
+   tip:'쿠폰은 매일 오전 11시 — 알림을 켜둬야 해요. 항공권을 예약한 뒤 90일 안 숙소를 잡으면 최대 25% 전용 할인.',
+   src:[['트립닷컴 할인 일정 2026.12.28','https://kr.trip.com/hot/promotions/Trip.com+할인.html'],['뉴스1 2026.12.28','https://www.fnnews.com/news/202612280854158072']],
+   start:'2026-11-16', end:'2027-01-24'},
+  {m:1,d:13,date:'~1.3',st:'conf',cat:'travel',sub:['stay','free'],title:'NOL(야놀자) 겨울 NOLDAY 마지막 주차',
+   desc:'12.28~1.3 7주차 "호캉스 특가". 매일 오전 10시 해외항공 70%·해외숙소 15% 쿠폰, 국내숙소 10만원 쿠폰팩.',
+   where:'NOL 앱',
+   tip:'국내숙소 미리예약 쿠폰(30일 전 8%·15일 전 6%)은 1월 3일까지.',
+   src:[['NOL 뉴스룸 2026.11.16','https://nol-universe.com/ko/newsroom/pressRelease/detail?prNo=2561']],
+   start:'2026-11-16', end:'2027-01-03'},
+  {m:1,d:14,date:'~1.10',st:'conf',cat:'travel',sub:['stay','free'],title:'여기어때 버킷팩 11 (겨울방학 특가)',
+   desc:'여기어때 버킷팩 11(2026.12.15~2027.01.10)과 해외패키지 겨울방학 출발확정 특가가 진행 중이에요.',
+   where:'여기어때 앱',
+   tip:'국내·해외 쿠폰팩은 매달 새로 나와요 — 쓰기 전에 꼭 받기.',
+   src:[['여기어때 이벤트 2026.12','https://www.yeogi.com/event/6026']],
+   start:'2026-12-15', end:'2027-01-10'},
+  {m:1,d:15,date:'1월 말',st:'est',cat:'travel',sub:'flight',title:'진에어 상반기 진마켓 (최대 96% 할인)',
+   desc:'연 2회(1월 말·7월 중순) 최대 특가. 15kg 무료 위탁 수하물 포함, 4일간 판매.',
+   where:'진에어 홈페이지·앱',
+   tip:'권역별 오픈 시간이 달라요 — 오전 10시 동남아·괌·국내 / 오후 2시 일본·중화권. 티저에서 결제수단 미리 등록.',
+   last:'2026.01.26~01.29 (최대 96%)',
+   src:[['세일모닝 진에어 기록','https://salemorning.com/sale/jinair'],['파이낸셜뉴스 2026.07.13','https://www.fnnews.com/news/202607131342173219']]},
+  {m:1,d:16,date:'1~2월',st:'est',cat:'travel',sub:'flight',title:'티웨이(트리니티)항공 메가얼리버드 (상반기)',
+   desc:'플러스 회원은 하루 먼저 오픈. 하반기(8월) 회차가 매년 확실하고, 상반기 회차는 1~2월에 들쭉날쭉 열려요.',
+   where:'티웨이항공 홈페이지·앱',
+   tip:'2026년 하반기는 "해외노선 얼리버드"로 이름이 바뀌고 할인코드 입력 방식(최대 16%)이었어요.',
+   last:'2024.01.15~01.21 (상반기) · 2026.08.10~08.20 (하반기)',
+   src:[['세일모닝 티웨이 기록','https://salemorning.com/sale/tway']]},
+  {m:1,d:17,date:'1월',st:'est',cat:'travel',sub:['stay','free'],title:'야놀자·여기어때 1월 국내·해외 쿠폰팩',
+   desc:'매달 1일 새 쿠폰팩이 열려요. 겨울방학·설 연휴 숙소는 1월 초에 미리 잡아야 해요.',
+   where:'NOL·여기어때',
+   last:'2026.12 국내여행 쿠폰팩 12.01~12.31 / 해외여행 쿠폰팩 12.01~12.31',
+   src:[['여기어때 이벤트 목록','https://www.yeogi.com/event/6026']]},
+  {m:1,d:18,date:'1월 초',st:'est',cat:'travel',sub:['flight','stay'],title:'설 연휴(2.6~2.9) 항공권·숙소 — 1월 초가 마지막 저점',
+   desc:'설 연휴는 1월 중순부터 항공·숙소가 급격히 오르니 1월 초에 예약을 마쳐요.',
+   where:'항공사·OTA',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+
+  {m:2,d:4,date:'2월 초',st:'est',cat:'travel',sub:'flight',title:'제주항공 찜(JJIM) 특가 (연초 회차)',
+   desc:'연 2회(연초·여름) 8일간. 국내선 29,800원~, 일본 68,900원~ (유류할증료·공항세 포함 편도).',
+   where:'제주항공 홈페이지·앱',
+   tip:'국내선 첫날·국제선 다음날 오전 10시 오픈. 베이직은 위탁 수하물 없음 — 5kg 사전 추가 최대 70% 할인.',
+   last:'2026.02.03~02.10',
+   src:[['오늘자 제주항공 기록','https://oneulja.com/events/series/jjim-teukga'],['M포스트 2026.07.07','https://www.mobilitypost.co.kr/news/articleView.html?idxno=3916']]},
+  {m:2,d:5,date:'2월',st:'est',cat:'travel',sub:['stay','family'],title:'겨울방학 가족 여행 — 키즈 호텔·호캉스',
+   desc:'겨울방학 시즌 키즈 패키지·워터파크·호캉스 할인. 비수기 주중이 30~40% 저렴.',
+   where:'NOL·여기어때·마이리얼트립',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+
+  {m:3,d:3,date:'3~4월',st:'est',cat:'travel',sub:['tour','family'],title:'벚꽃·봄 여행 — 일본 투어·시티패스 특가',
+   desc:'클룩·KKday·마이리얼트립이 일본 벚꽃 명소 투어와 시티패스를 집중 할인.',
+   where:'클룩·KKday·마이리얼트립',
+   tip:'벚꽃 시즌 인기 투어는 2~3개월 전에 마감돼요.',
+   src:[['클룩 세일 캘린더','https://www.klok-promocode.co.kr/blog/klook-sale-calendar']]},
+  {m:3,d:4,date:'3월',st:'est',cat:'travel',sub:'flight',title:'봄꽃 시즌 국내선 항공권 (제주·지방)',
+   desc:'봄 성수기 직전 국내선 저가 운임과 여기어때·트립닷컴 국내항공 프로모션.',
+   where:'국내 항공사·OTA',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+
+  {m:4,d:4,date:'4월',st:'est',cat:'travel',sub:'stay',title:'대한민국 숙박세일 페스타 (봄)',
+   desc:'문체부·한국관광공사 숙박 할인권 — 비수도권 1박 3만원·2박 이상 최대 7만원. 매일 오전 10시 선착순.',
+   where:'마이리얼트립·NOL·11번가·G마켓·여기어때 등',
+   tip:'1인 1매, 받은 당일 사용. 오전 10시 정각에 앱에서 발급해야 해요. 대실은 불가.',
+   last:'2026.04.08~04.30 (약 10만 장)',
+   src:[['정책브리핑 2026.03.26','https://www.korea.kr/multi/visualNewsView.do?newsId=148961503']]},
+  {m:4,d:5,date:'4~5월',st:'est',cat:'travel',sub:['family','stay'],title:'가정의 달 가족 여행 — 키즈·리조트 패키지',
+   desc:'어린이날 연휴 가족 숙소·테마파크 패키지 특가.',
+   where:'NOL·여기어때·마이리얼트립',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+
+  {m:5,d:4,date:'5월 초~중순',st:'est',cat:'travel',sub:'stay',title:'아고다 창립기념 생일 세일',
+   desc:'아고다 창립일(5.19) 전후 2주간 연중 최대 숙소 할인 — 2026년은 최대 70%.',
+   where:'아고다 앱·웹',
+   tip:'이벤트 기간에 상시 할인코드(신규 12%·기존 8%)도 함께 적용되는지 확인.',
+   last:'2026.05.03~05.21 (최대 70%)',
+   src:[['세일모닝 아고다 기록','https://salemorning.com/sale/agoda']]},
+  {m:5,d:5,date:'5~6월',st:'est',cat:'travel',sub:['flight','stay'],title:'여름휴가 항공권·숙소 얼리버드 (7~8월 출발)',
+   desc:'여름 여행 항공권은 2~3개월 전이 저렴. 여기어때·트립닷컴 항공 쿠폰과 항공사 얼리버드가 같이 열려요.',
+   where:'대한항공·아시아나·LCC·OTA',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+
+  {m:6,d:5,date:'6월 중순~8월 중순',st:'est',cat:'travel',sub:['stay','free'],title:'NOLDAY 여름 (9주간)',
+   desc:'연중 최대 캠페인 — 매주 새 테마와 쿠폰. 국내 최대 81%, 해외 최대 69만원 쿠폰팩.',
+   where:'NOL 앱',
+   tip:'매일 오전 10시 해외항공 70%·해외숙소 15% 선착순 쿠폰.',
+   last:'2026.06.15~08.17',
+   src:[['NOL 트렌드 2026.07.01','https://trends.yanolja.com/trends/숙소-싸게-잡는-법-숙소-할인/']]},
+  {m:6,d:6,date:'7월 한 달',st:'est',cat:'travel',sub:'stay',title:'여기어때 할인대장정 (여름)',
+   desc:'국내 숙소 15% 쿠폰팩 + 매일 오전 10시 3만원 추가 쿠폰, 해외 숙소 12%, 해외항공 최대 7만원 즉시 할인.',
+   where:'여기어때',
+   last:'2026.07.01~07.31',
+   src:[['연합뉴스 2026.07.01','https://www.yna.co.kr/view/AKR20260701051000030']]},
+  {m:6,d:7,date:'6~8월',st:'est',cat:'travel',sub:'tour',title:'클룩·KKday 여름 성수기 특가',
+   desc:'입장권·교통패스·테마파크 여름 특가와 매달 갱신되는 상시 할인코드.',
+   where:'클룩·KKday',
+   tip:'인기 입장권은 성수기에 매진 — 무료 취소 상품이면 먼저 잡아두기.',
+   src:[['클룩 세일 캘린더','https://www.klok-promocode.co.kr/blog/klook-sale-calendar']]},
+
+  {m:7,d:7,date:'7월 중순',st:'est',cat:'travel',sub:'flight',title:'진에어 하반기 진마켓',
+   desc:'연 2회 최대 특가 — 4일간, 최대 96% 할인. 15kg 무료 위탁 수하물.',
+   where:'진에어 홈페이지·앱',
+   tip:'3~4일차에는 진에어페이 Visa카드 20만원 이상 결제 시 5만원 즉시 할인.',
+   last:'2026.07.13~07.16',
+   src:[['파이낸셜뉴스 2026.07.13','https://www.fnnews.com/news/202607131342173219']]},
+  {m:7,d:8,date:'7월 초',st:'est',cat:'travel',sub:'flight',title:'제주항공 찜(JJIM) 특가 (여름 회차)',
+   desc:'동계 스케줄 판매 오픈에 맞춘 8일간 특가 — 국내 29,800원~, 일본 68,900원~.',
+   where:'제주항공 홈페이지·앱',
+   last:'2026.07.07~07.14',
+   src:[['오늘자 제주항공 기록','https://oneulja.com/events/series/jjim-teukga']]},
+  {m:7,d:9,date:'7~8월',st:'est',cat:'travel',sub:'family',title:'여름방학 가족 여행 — 워터파크·풀빌라·키즈 패키지',
+   desc:'여름 성수기 가족 숙소·워터파크·키즈 패키지 특가.',
+   where:'NOL·여기어때·마이리얼트립',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+
+  {m:8,d:6,date:'8월 둘째 주',st:'est',cat:'travel',sub:'flight',title:'티웨이(트리니티)항공 메가얼리버드 (하반기)',
+   desc:'2023년부터 4년 연속 8월 월요일 시작. 2026년은 "해외노선 얼리버드"로 최대 16% 할인코드.',
+   where:'티웨이항공 홈페이지·앱',
+   tip:'플러스 회원은 하루 먼저 오픈. 할인코드와 회원 쿠폰(최대 4만원) 중복 가능.',
+   last:'2026.08.10~08.20 · 2025.08.11~08.17 · 2024.08.19~08.25',
+   src:[['파이낸셜뉴스 2026.08.10','https://www.fnnews.com/news/202608100848560553'],['세일예보 티웨이항공','https://saleyebo.com/brand/twayair']]},
+  {m:8,d:7,date:'8월',st:'est',cat:'travel',sub:['stay','flight'],title:'추석 연휴(9.14~16) 숙소·항공 예약 시작',
+   desc:'추석 연휴 여행은 8월에 미리 잡아야 가격이 낮아요.',
+   where:'항공사·OTA',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+
+  {m:9,d:6,date:'9월 중하순~11월 초',st:'est',cat:'travel',sub:'stay',title:'대한민국 숙박세일 페스타 (가을)',
+   desc:'본편(비수도권) 1박 2~3만원·2박 이상 최대 7만원, 섬 지역편 최대 5만원. 매일 오전 10시 선착순.',
+   where:'마이리얼트립·NOL·11번가·G마켓·여기어때(섬편)',
+   tip:'1인 1매 — 본편과 섬 지역편 중 여행 지역에 맞는 쪽 하나만.',
+   last:'2026.09.22~11.08 (약 8만 장)',
+   src:[['카카오페이 2026.09.21','https://contents.kakaopay.com/contents/1122'],['토스뱅크 2026.09.22','https://www.tossbank.com/articles/fall-hotel-festa']]},
+  {m:9,d:7,date:'9월 말',st:'est',cat:'travel',sub:'stay',title:'아고다 세계 관광의 날 메가 세일',
+   desc:'세계 관광의 날(9.27) 맞이 숙소 대규모 할인.',
+   where:'아고다',
+   last:'2025.09.24~10.08 (최대 70%)',
+   src:[['세일모닝 아고다 기록','https://salemorning.com/sale/agoda']]},
+  {m:9,d:8,date:'9~11월',st:'est',cat:'travel',sub:'flight',title:'아시아나·대한항공 얼리버드 + 마일리지 특별기',
+   desc:'겨울·다음 해 봄 여행 얼리버드(출발 12~3월). 마일리지 특별기는 정해진 편에 마일리지 좌석을 최대로 개방.',
+   where:'대한항공·아시아나 홈페이지',
+   tip:'2026.12.17부터 아시아나가 대한항공 편명으로 통합 — 이후 이벤트는 대한항공에서 확인.',
+   last:'아시아나 얼리버드 2026.10.01~11.06 · 마일리지 특별기 2026.11.03~12.10',
+   src:[['PRIVIA 2026.09.30','https://www.priviatravel.com/promotion/sectionEvent/9104/'],['서울경제 2026.10.01','https://www.sedaily.com/article/20096818']]},
+
+  {m:10,d:9,date:'10월 말',st:'est',cat:'travel',sub:['package','free'],title:'하나투어 창립기념 위크',
+   desc:'1주간 패키지·에어텔·골프 상품 얼리버드 할인 + 마일리지. (2025년 32주년 위크 10.27~11.02)',
+   where:'하나투어',
+   tip:'얼리버드 예약 최대 10만원 할인 + 5만 마일리지 적립.',
+   last:'2025.10.27~11.02',
+   src:[['하나투어 32주년 위크 2025','https://story.kakao.com/ch/hana114/99Wr6UqSSl0']]},
+
+  {m:11,d:15,date:'11월 초',st:'est',cat:'travel',sub:'stay',title:'부킹닷컴 11.11 슈퍼 세일',
+   desc:'아태·중동 지역 숙소 최소 30% 할인. 2026년에 첫 회차가 11.09~11.16에 열렸고, 2027.12.31 체크아웃까지 적용.',
+   where:'부킹닷컴',
+   tip:'"11.11" 라벨 붙은 숙소만 대상. 무료 취소·선예약 후결제 옵션 활용.',
+   last:'2026.11.09~11.16 (최소 30%)',
+   src:[['부킹닷컴 뉴스룸 2026.11.05','https://news.booking.com/ko-ko/부킹닷컴-첫-11-.11-슈퍼-세일-진행-…-숙소-예약-시-최소-30-%25-할인-혜택-제공-KR/']]},
+  {m:11,d:16,date:'11월 중순~말',st:'est',cat:'travel',sub:'stay',title:'아고다 메가 세일',
+   desc:'연중 최대 숙소 할인 — 예약 후 120일 안 체크인하는 상품 대상, 2026년은 최대 60%.',
+   where:'아고다',
+   last:'2026.11.16~11.30 (숙소 최대 60%)',
+   src:[['세일모닝 아고다 기록','https://salemorning.com/sale/agoda']]},
+  {m:11,d:17,date:'11월 중순~1월 말',st:'est',cat:'travel',sub:['stay','flight','free'],title:'트립닷컴 겨울 캠페인 ("요즘은 다 트립이야")',
+   desc:'매일 오전 11시 항공권·호텔 최대 50% 선착순 쿠폰. 이번 회차는 2027.01.24까지 진행 중(확정).',
+   where:'트립닷컴',
+   tip:'호텔 전 세계 10% 쿠폰(최대 3만원)도 함께. 항공+호텔 묶으면 평균 11% 절약.',
+   last:'2026.11.16~2027.01.24',
+   src:[['트립닷컴 할인 일정','https://kr.trip.com/hot/promotions/Trip.com+할인.html']]},
+  {m:11,d:18,date:'11월 중순~1월 초',st:'est',cat:'travel',sub:['stay','free'],title:'NOL 겨울 NOLDAY',
+   desc:'연중 최대 캠페인 — 해외항공 70%·해외숙소 15% 쿠폰, 국내숙소 10만원 쿠폰팩.',
+   where:'NOL',
+   last:'2026.11.16~2027.01.03 (7주)',
+   src:[['NOL 뉴스룸 2026.11.16','https://nol-universe.com/ko/newsroom/pressRelease/detail?prNo=2561']]},
+  {m:11,d:19,date:'11월 중순~12월 말',st:'est',cat:'travel',sub:'package',title:'모두투어 메가세일 (39일)',
+   desc:'총 1억원 랜덤 쿠폰 + 100만원 이상 1%·500만원 이상 2% 마일리지 페이백. 유럽 전용 상품 최대 52%.',
+   where:'모두투어',
+   tip:'마일리지 페이백은 예약 후 별도 응모 필수. 라이브M 특별방송 전용 혜택도 있어요.',
+   last:'2026.11.16~12.24',
+   src:[['모두투어 보도자료 2026.11.16','https://www.modetournetwork.com/promotion/read/3281/4']]},
+  {m:11,d:20,date:'11월 둘째 주',st:'est',cat:'travel',sub:['free','package'],title:'하나투어 자유여행 올인위크',
+   desc:'매달 한 주 — 항공권 최대 4만원, 호텔 최대 13%, 에어텔 5만원, 현지투어 선착순 최대 50% 할인.',
+   where:'하나투어',
+   tip:'첫날 오전 10시 "올인딜" 특가.',
+   last:'2026.11.09~11.15',
+   src:[['즐거운여행 2026.11.11','https://www.kin.kr/news/view.php?no=33717']]},
+  {m:11,d:21,date:'11월 넷째 주',st:'est',cat:'travel',sub:'tour',title:'클룩·KKday 블랙프라이데이',
+   desc:'전 세계 투어·액티비티·입장권·교통패스 대규모 할인 + 블랙프라이데이 할인코드.',
+   where:'클룩·KKday',
+   last:'2026.11.22~11.30 (KKday 블프 코드)',
+   src:[['프로모션코리아 KKday','https://promotionkorea.kr/kkday']]},
+
+  {m:12,d:8,date:'12월 초',st:'est',cat:'travel',sub:'stay',title:'아고다 연말 세일 · 아듀 세일',
+   desc:'연말 연속 할인 — 크리스마스·신년·봄 여행 호텔.',
+   where:'아고다',
+   last:'2026.12.05~12.18 (추가 15%) · 12.14~12.27 (추가 10%)',
+   src:[['아고다 공식 2026.12','https://www.agoda.com/ko-kr/DoubleDaySale?hl=ko-kr']]},
+  {m:12,d:9,date:'12월 초',st:'est',cat:'travel',sub:['free','stay','tour'],title:'마이리얼트립 "마리특" 연말·겨울 기획전',
+   desc:'장바구니 5% 추가 할인(최대 3만원), 매일 저녁 라이브 특가 최대 57%. 숙소·투어·패키지·렌터카·이심.',
+   where:'마이리얼트립',
+   tip:'투어·티켓·숙소를 장바구니에 모아 한 번에 결제해야 5% 추가.',
+   last:'2026.12.01~12.07',
+   src:[['마이리얼트립 뉴스룸 2026.11.30','https://about.myrealtrip.com/newsroom/2026-12-01-마리특']]},
+  {m:12,d:10,date:'12월',st:'est',cat:'travel',sub:'tour',title:'클룩 총결산 세일 · KKday 연말 코드',
+   desc:'연말 연휴 테마파크·야간 투어·교통패스 특가와 매달 갱신되는 할인코드.',
+   where:'클룩·KKday',
+   last:'2026.12.01~12.31',
+   src:[['프로모션코리아 클룩 2026.12.28','https://promotionkorea.kr/klook']]},
+  {m:12,d:11,date:'12월 말~1월 초',st:'est',cat:'travel',sub:['stay','family'],title:'연말·새해 호캉스 & 일출 특가',
+   desc:'12월 마지막 주~1월 초 호캉스·새해 일출 숙소는 12월 초에 예약해야 해요.',
+   where:'NOL·여기어때',
+   last:'NOLDAY 일출 특가 2026.12.21~27 · 호캉스 특가 12.28~1.3',
+   src:[['NOL 뉴스룸 2026.11.16','https://nol-universe.com/ko/newsroom/pressRelease/detail?prNo=2561']]}
+];
+
+const GUIDES = [
+  /* 육아 · 베이비페어 */
+  {cat:'baby', sub:'fair', emoji:'🎪', name:'베이비페어 (코베·베페·맘앤베이비엑스포)', brands:'전국 24회 · 2027 일정 확정',
+   when:'2027.01.28 수원 시작 → 12.9 대전까지 전국에서 거의 매달 열려요.',
+   where:'코베 cobe.co.kr / 베페 4.1~4.4 코엑스 / 맘앤베이비엑스포 2.25~2.28 킨텍스',
+   tip:'무료입장 사전등록은 필수. 첫날 오전이 신제품·한정수량이고, 브랜드마다 현장 단독 30~52% 할인을 걸어요.',
+   note:'확인: 코베 2027 전체 일정 · 베페 제51회 2027.04.01~04.04 · 맘앤베이비엑스포 제56회 2027.02.25~02.28 (공식)',
+   st:'conf'},
+  /* 육아 · 기저귀·간식 */
+  {cat:'baby', sub:'diaper', emoji:'🧷', name:'기저귀', brands:'하기스 · 펨퍼스 · 킨도 · 베베숲',
+   when:'매달 초·중순 네이버 브랜드데이·쇼핑라이브 → 11월 넾다세일·블랙프라이데이 → 12월 중순 연말 결산 톡딜 → 1월 설 전. 하기스는 2026년 11~12월에만 브랜드데이 4회.',
+   where:'네이버 하기스 브랜드스토어, 카카오 톡딜, 쿠팡',
+   tip:'4팩·3박스 대용량을 "장당 가격"으로 비교. 2027 신상이 나오면 구형 라인이 최저가. 쇼핑LIVE는 최대 16% 적립이 붙어요.',
+   note:'확인: 하기스 2026.11.02·11.16·11.29·12.10 라이브, 12.16~19 톡딜 (정가 140,800→최대혜택 82,900원)'},
+  {cat:'baby', sub:'diaper', emoji:'🧻', name:'물티슈', brands:'베베숲 · 브라운 · 그린핑거',
+   when:'쿠팡 와우 멤버스데이(7월·11월) 생활필수품 최대 70%, 네이버 넾다세일(6월·10월), 쓱데이 푸드DAY(11월).',
+   where:'쿠팡, 네이버, 이마트',
+   tip:'박스 단위 구매. 쿠팡 골드박스는 매일 오전 7시 오픈이에요. 아기용은 "의약외품" 표기 확인.',
+   note:'확인: 쿠팡 뉴스룸 와멤데(생활필수품 최대 70%·골드박스 오전 7시), 넾다세일'},
+  {cat:'baby', sub:'diaper', emoji:'🍘', name:'떡뻥·유아간식', brands:'아이배냇 · 베베쿡 · 퓨어잇 · 일동후디스',
+   when:'와우 멤버스데이·넾다세일 식품 카테고리, 베이비페어 시식 부스, 네이버 브랜드데이.',
+   where:'쿠팡, 네이버, 베이비페어',
+   tip:'유통기한이 짧은 편이라 2~3개월분만. 베이비페어에서 시식해 보고 사면 실패가 적어요.',
+   note:'패턴: 식품 카테고리 세일 시기(와멤데 7·11월, 넾다세일 6·10월) 기준'},
+  {cat:'baby', sub:'diaper', emoji:'🍼', name:'분유', brands:'매일유업 · 남양 · 일동후디스 · 앱솔루트',
+   when:'와우 멤버스데이, 네이버 브랜드데이, 베이비페어 현장 특가, 설·추석 전 대량구매.',
+   where:'네이버 브랜드스토어, 쿠팡, 맘큐',
+   tip:'출산 전엔 1단계 소량만. 브랜드데이에 케이스 단위로 사면 장당 최저가예요.',
+   note:'패턴: 대형 세일·베이비페어 주기 기준'},
+  /* 육아 · 수유·브레짜 */
+  {cat:'baby', sub:'feeding', emoji:'🍼', name:'젖병', brands:'헤겐 · 더블하트 · 유피스 · 피죤',
+   when:'베이비페어, 넾다세일 "키즈" 릴레이 특가, 브랜드데이.',
+   where:'네이버, 쿠팡, 베이비페어',
+   tip:'세트 구성이 단품보다 저렴. 젖꼭지 월령 교체분까지 같이 담으세요.',
+   note:'패턴: 베이비페어·넾다세일 키즈 카테고리 기준'},
+  {cat:'baby', sub:'feeding', emoji:'🤖', name:'베이비브레짜', brands:'분유제조기 · 올인원 젖병세척기 · 이유식마스터기',
+   when:'공식몰 "월의 프로모션" 상시 + 10월 초 역대최저 + 11월 빅스마일데이·넾다세일. 세트(맘마존)가 608,000원(정가 948,000원).',
+   where:'베이비브레짜 공식몰 babybrezza.kr, 카카오 톡딜, 맘큐, 하이마트',
+   tip:'세트 608,000원이 단품 2개(409,000+309,000=718,000원)보다 11만원 싸요. 톡딜·맘큐가 공식몰보다 쌀 때 있으니 가격 이력 확인.',
+   note:'확인: 2026.09 공식몰 프로모션 세트 608,000원, 2026.10.07 올인원 젖병세척기 블랙 역대최저 344,890원'},
+  {cat:'baby', sub:'feeding', emoji:'🧼', name:'유아 식기세척기·소독기', brands:'꿈비 올스텐 · 쿠쿠 · 에코백스',
+   when:'베이비페어 (꿈비 올스텐 젖병소독세척기 2026.10 코베에서 첫 공개), 넾다세일 가전, 빅스마일데이.',
+   where:'베이비페어, 브랜드 공식몰, 하이마트',
+   tip:'신제품은 베이비페어에서 먼저 공개돼요 — 현장 특가·사은품을 확인.',
+   note:'확인: 베이비뉴스 2026.10.23 (꿈비 신제품 공개)'},
+  /* 육아 · 꿈비·유모차·아기띠 */
+  {cat:'baby', sub:'gear', emoji:'🛏', name:'꿈비', brands:'범퍼침대 · 폴더매트 · 베이비룸 · 하이체어',
+   when:'연말 12월 중순~31일 최대 25% (2026.12.14~31 확인), 베이비페어 현장 최대 52% (2026.10.29~11.01), 봄·5월 기획전.',
+   where:'꿈비 공식몰 ggumbi.com, 코베 베이비페어 부스',
+   tip:'12%+13%+신규 3,000원 쿠폰 3중 적용. 범퍼침대 구매 시 교구장·수유등 사은품. 하이가드 범퍼침대 대형 659,000→370,000→최종 274,500원(2026.12).',
+   note:'확인: 꿈비 공식몰 2026.12 / 베이비뉴스 2026.10.23'},
+  {cat:'baby', sub:'gear', emoji:'👶', name:'아기띠', brands:'에르고베이비 · 포그내 · 코니 · 허그파파',
+   when:'베이비페어, 넾다세일, 쿠팡 와멤데, 시즌오프.',
+   where:'네이버, 쿠팡, 베이비페어',
+   tip:'온라인 최저가가 37~61% 할인된 구형·리미티드 컬러가 있어요 (에르고베이비 어웨이 240,000→149,000원). KC 인증·월령 확인.',
+   note:'확인: 오늘의집·CJ온스타일 2026.12 가격'},
+  {cat:'baby', sub:'gear', emoji:'🚼', name:'유모차', brands:'부가부 · 스토케 · 줄즈 · 에이블',
+   when:'부가부 프리미엄 베이비페어 연 2회 (2026 하반기 8.27~8.30), 백화점 세일, 스토케 아울렛 상시.',
+   where:'부가부 공식몰·백화점 직영점, 스토케 아울렛·공식몰',
+   tip:'새 모델 출시 직후 구모델·액세서리 아울렛이 최저. 백화점 상품권+킨더유니버스 7% 쿠폰을 겹치면 온라인보다 싸요.',
+   note:'확인: 키즈맘 2026.08.12 (부가부 베이비페어 온라인 10%·오프라인 5%)'},
+  {cat:'baby', sub:'gear', emoji:'🪑', name:'카시트', brands:'다이치 · 브라이택스 · 싸이벡스 · 페도라',
+   when:'넾다세일 키즈 릴레이 특가 (2026.10.27 브라이텍스·하기스·레고), 신세계몰 단독 세일, 베이비페어.',
+   where:'신세계몰, 네이버, 베이비페어',
+   tip:'신생아 회전형은 ISOFIX·KC 인증 확인. 단독 세일가가 정가 대비 15~20% 낮았어요 (브라이텍스 듀얼픽스).',
+   note:'확인: 신세계몰 브라이텍스 단독 세일, 네이버 보도자료 2026.10.26'},
+  /* 육아 · 옷·신발·체온계 */
+  {cat:'baby', sub:'clothes', emoji:'👕', name:'아기 옷·신발', brands:'베베드피노 · 모이몰른 · 블루독 · 나이키키즈',
+   when:'1월·7월 시즌오프, 넾다세일 키즈, 백화점 정기세일.',
+   where:'브랜드 공식몰, 네이버, 백화점',
+   tip:'성장이 빠른 아기는 한 시즌 앞 사이즈로. 시즌오프 때 1년 뒤 옷을 쟁여두면 반값.',
+   note:'패턴: 시즌오프(1월·7월)와 넾다세일 키즈 기준'},
+  {cat:'baby', sub:'clothes', emoji:'🌡️', name:'체온계·열체크기', brands:'브라운 IRT6520 · IRT6525KO · IRT6030',
+   when:'가격 변동이 완만한 편 — 쿠폰·카드 할인 때 10만원대 초반. 2026.12.28 최저 143,340원(IRT6520).',
+   where:'SSG, 쿠팡, 다나와·에누리 최저가',
+   tip:'정품(국내 A/S)·필터 포함 구성 확인. IRT6030은 75,050원, 6525KO는 98,800원 — 6520과 기능 차이를 보고 고르세요.',
+   note:'확인: 에누리·다나와 2026.12.28 가격'},
+  /* 육아 · 교구·책·인형 */
+  {cat:'baby', sub:'play', emoji:'🧸', name:'교구·장난감', brands:'레고 · 블루래빗 · 프뢰벨 · 마이리틀타이거',
+   when:'넾다세일 키즈 (레고 2026.10.27), 와우 멤버스데이, 11월 블랙프라이데이, 베이비페어.',
+   where:'네이버, 쿠팡, 브랜드몰',
+   tip:'레고는 11월 블랙프라이데이·연말이 최저. 베이비페어에서 직접 만져보고 사면 안 쓰는 장난감을 줄여요.',
+   note:'확인: 네이버 보도자료 2026.10.26 (하기스·브라이텍스·레고 릴레이)'},
+  {cat:'baby', sub:'play', emoji:'📚', name:'전집·책 세트', brands:'아람북스 · 그레이트북스 · 비룡소',
+   when:'11월 한 달 2+2·3+3 이벤트 (2026.11.01~30 확인) + 12월 가격 인상 전, 인스타 공구 상시.',
+   where:'공식·어린이서점, 인스타 공구',
+   tip:'첫만남 이용권·교육지원금·동백전 결제 가능. 11월이 사은품이 가장 많고, 12월 가격 인상 전이라 11월 구매가 유리.',
+   note:'확인: 책읽는아이들 2026.11.02 (그레이트북스 12월 가격 인상 안내)'},
+  {cat:'baby', sub:'play', emoji:'🐰', name:'애착인형', brands:'젤리캣 · 보니타베베 · 다이노',
+   when:'11월 블랙프라이데이·연말, 베이비페어.',
+   where:'네이버, 쿠팡, 베이비페어',
+   tip:'정품 인증택·세탁 가능 여부 확인. 시즌 한정판은 연말에 품절돼요.',
+   note:'패턴: 블랙프라이데이·연말 세일 기준'},
+
+  /* 가전 */
+  {cat:'appliance', emoji:'🤖', name:'로봇청소기', brands:'로보락 · 에코백스 · 드리미',
+   when:'설 빅세일 (1월 말~2월, 2026.01.26~02.12), 빅스마일데이 (11.2~13), 와우 멤버스데이 (7·11월), 넾다세일.',
+   where:'G마켓·옥션 G라이브, 쿠팡, 네이버',
+   tip:'플래그십보다 한 세대 전 모델이 100만원대 초반. 라이브 방송 구매 시 액세서리 키트 사은품. 로보락 S10 빅스마일데이 약 16% 할인(2026).',
+   note:'확인: 뉴스1 2026.11.02, G마켓 G라이브 2026.01.30'},
+  {cat:'appliance', emoji:'💨', name:'무선청소기·다이슨', brands:'다이슨 · LG 코드제로 · 삼성 비스포크',
+   when:'연말 스페셜 딜 (2026.12.24~31 최대 40만원), 11월 카카오뱅크 한달적금 콜라보, 빅스마일데이.',
+   where:'다이슨 공식몰 dyson.co.kr',
+   tip:'공식몰 연말 딜이 최저 — 에어랩 i.d. 549,000원, V12 디텍트 슬림 630,000원, 핫앤쿨 HP2 690,000원 (2026.12).',
+   note:'확인: 다이슨 공식몰 2026.12.24~31'},
+  {cat:'appliance', emoji:'🏠', name:'대형가전', brands:'LG · 삼성 냉장고·세탁기·건조기·TV',
+   when:'1월 삼성 세일 페스타(1.1~1.31)·LG 새해 맞이, 설 전, 11월 와멤데·빅스마일데이, 12월 연말 총결산.',
+   where:'삼성닷컴, LGE.COM, 롯데하이마트, 쿠팡',
+   tip:'1월 이사·혼수 성수기 — 카드 캐시백+상품권+구독클럽 포인트 3중. 500만원 이상이면 웨딩 할인(최대 60만원).',
+   note:'확인: 삼성전자 뉴스룸 2025.12.19, 서울신문 2026.01.04'},
+  {cat:'appliance', emoji:'🍚', name:'주방가전', brands:'쿠첸 · 쿠쿠 · 밥솥 · 식기세척기',
+   when:'설 전 (1월), 빅스마일데이 (11월), 하이마트 광세일 (1~2월).',
+   where:'롯데하이마트, 쿠팡',
+   tip:'하이마트는 설·새학기 시즌 주방+생활가전 동시 구매 시 최대 9만원 할인 (2026.02).',
+   note:'확인: 전자신문 2026.02.08'},
+  {cat:'appliance', emoji:'💻', name:'노트북·태블릿·애플', brands:'LG 그램 · 삼성 갤럭시북 · 아이패드 · 맥북',
+   when:'신학기 1~2월, 애플 교육 할인 시즌, 11월 블랙프라이데이.',
+   where:'롯데하이마트, 삼성닷컴, 애플 교육 스토어, 쿠팡',
+   tip:'학생 인증 할인+카드 캐시백. 하이마트는 LG 그램·ASUS 비보북 500대 한정 10만원 즉시할인 (2026.01).',
+   note:'확인: 서울신문 2026.01.04'},
+
+  /* 침대·가구·리빙 */
+  {cat:'furniture', emoji:'🛏', name:'침대·매트리스', brands:'시몬스 · 에이스 · 템퍼 · 지누스',
+   when:'11월 블랙프라이데이 (시몬스 블랙 시몬스 데이), 12월 연말 프로모션, 1월 이사·혼수.',
+   where:'시몬스 스토어, 한샘, 이케아',
+   tip:'매트리스+프레임 동시 구매 추가 할인, 최대 60개월 무이자. 사은품(구스이불·베개)은 구매 금액대별 선착순.',
+   note:'확인: 아시아타임즈 2026.11.11, NBNTV 2026.12.26'},
+  {cat:'furniture', emoji:'🪑', name:'가구', brands:'한샘 · 일룸 · 시디즈 · 데스커',
+   when:'한샘 쌤위크 (11.9~23), 12월 매장 혜택, 1월 혼수·이사, 신학기 (시디즈·데스커).',
+   where:'한샘몰·한샘 매장',
+   tip:'한샘 매장은 침대 최대 20% + 매트리스 최대 70만원, 소파 최대 50만원. 신규 입주는 구매액 3~6% 할인.',
+   note:'확인: 한샘몰 2026.12 이달의 매장혜택'},
+  {cat:'furniture', emoji:'🧺', name:'생활용품·이케아', brands:'세제 · 휴지 · 칫솔 · 이케아 가구',
+   when:'쓱데이 (10.30~11.08, 이마트 계열), 와우 멤버스데이 (7·11월), 넾다세일.',
+   where:'이마트, SSG, 쿠팡',
+   tip:'생필품은 와멤데에 최대 70% — 3~6개월분씩 쟁이기. 골드박스는 매일 오전 7시.',
+   note:'확인: 쿠팡 뉴스룸 2026.10.28, SSG 쓱데이 2026'},
+
+  /* 자동차 */
+  {cat:'auto', emoji:'🛞', name:'타이어', brands:'한국타이어 · 금호 · 넥센 · 미쉐린',
+   when:'3~4월 봄 교체 시즌 (브랜드데이 3/27, 봄격교체 4/20~22), 8~9월 가을 페스타, 10/30 브랜드데이, 11~12월 제휴카드.',
+   where:'티스테이션닷컴, 네이버 한국타이어 브랜드스토어',
+   tip:'4개 일괄 구매 시 최대 47% + 포인트. 겨울 타이어·배터리는 11월 전에 교체하세요.',
+   note:'확인: 한국타이어 2026 프로모션 일정 (3.27·4.20~22·5.29·8.12·10.30)'},
+  {cat:'auto', emoji:'🔋', name:'배터리·와이퍼·엔진오일', brands:'델코 · 아트라스 · 보쉬 · 발레오',
+   when:'배터리 11~1월 (한파 전), 와이퍼 5~6월 (장마 전), 엔진오일 봄·가을 정기 교체.',
+   where:'차량용품몰, 티스테이션, 쿠팡',
+   tip:'한파 전 배터리 무료 점검. 와이퍼는 길이·규격을 확인하고 장마 전에 교체.',
+   note:'패턴: 계절 교체 시즌 기준'},
+  {cat:'auto', emoji:'📹', name:'블랙박스·세차용품', brands:'파인뷰 · 아이나비 · 불스원 · 소낙스',
+   when:'봄 (황사·세차 시즌), 연말 신차 시즌.',
+   where:'쿠팡, 네이버',
+   tip:'블랙박스는 주차 녹화·전압 차단 기능 확인, 설치비 포함 가격으로 비교.',
+   note:'패턴: 계절 수요 기준'},
+
+  /* 식품 */
+  {cat:'food', emoji:'🎁', name:'명절 선물·건강기능식품', brands:'한우 · 굴비 · 과일 · 홍삼 · 비타민',
+   when:'설 사전예약 12/17~1/27, 명절 장보기 1/21~2/6, 추석 8월 말~9월.',
+   where:'이마트, 롯데마트, SSG, 쿠팡',
+   tip:'사전예약 1차가 행사카드 최대 50% + 상품권 최대 12%. 롯데마트 제타 카드 12%.',
+   note:'확인: 신세계그룹 뉴스룸 2026.12.15, 뉴시스 2026.12.15'},
+  {cat:'food', emoji:'🛒', name:'쌀·생수·커피·간편식', brands:'즉석밥 · 생수 · 캡슐커피 · 밀키트',
+   when:'와우 멤버스데이 (7·11월), 쓱데이 푸드DAY (11.5~6), 넾다세일, 11.11 광군제(커피·캡슐).',
+   where:'쿠팡, SSG, 네이버',
+   tip:'생수·커피는 11월에 1년치. 쓱데이 푸드DAY 이틀에 장보기를 몰아서.',
+   note:'확인: SSG 쓱데이 카테고리DAY 2026'},
+
+  /* 의류·패션 */
+  {cat:'fashion', emoji:'🧥', name:'무신사 무진장', brands:'국내 디자이너 · 스포츠 · 신발 · 뷰티',
+   when:'여름 6월 중, 겨울 11월 셋째~넷째 주 (2026.06.14~24 / 11.22~12.02).',
+   where:'무신사',
+   tip:'티징 쿠폰 최대 80%, 선착순 특가 매일 10·11·20·21시. 패딩은 이때가 최저.',
+   note:'확인: 이데일리 2026.06.12, 무신사 2026.11.20'},
+  {cat:'fashion', emoji:'👘', name:'유니클로 감사제', brands:'히트텍 · 퍼프테크 · 후리스 · 캐시미어',
+   when:'11월 말~12월 초 (2026.11.27~12.10, 1탄·2탄).',
+   where:'유니클로 매장·온라인',
+   tip:'1탄·2탄 품목이 달라서 2탄까지 확인. 10만원 이상 구매 시 사은품 증정.',
+   note:'확인: 유니클로 보도자료 2026.11.24'},
+  {cat:'fashion', emoji:'👟', name:'시즌오프·패딩·신발', brands:'나이키 · 아디다스 · 백화점 브랜드',
+   when:'1월 (겨울 시즌오프), 7월 (여름 시즌오프), 11월 블랙프라이데이.',
+   where:'브랜드몰, 백화점, 무신사',
+   tip:'패딩은 11월 블프·1월 시즌오프 두 번 기회. 다음 겨울 옷은 2~3월이 가장 싸요.',
+   note:'패턴: 시즌오프 주기 기준'},
+
+  /* 대형행사 */
+  {cat:'major', emoji:'⚡', name:'쿠팡 골드박스·로켓프레시', brands:'매일 오전 7시 오픈',
+   when:'골드박스는 매일 오전 7시. 로켓프레시는 상시 + 와우 멤버스데이에 신선식품 특가 집중.',
+   where:'쿠팡',
+   tip:'와멤데 기간에는 골드박스 특가 + 타임할인(8시간) + 선착순 쿠폰을 겹쳐 쓰세요.',
+   note:'확인: 쿠팡 뉴스룸 2026.10.28'},
+  {cat:'major', emoji:'🅱️', name:'네이버 브랜드데이', brands:'브랜드별 하루~며칠씩 순환',
+   when:'브랜드마다 매달 돌아가며 열려요 — 하기스(월 1~2회), 한국타이어(3·5·8·10월), 브랜드스토어 알림 구독.',
+   where:'네이버 브랜드스토어',
+   tip:'브랜드스토어 알림받기 + 쿠폰 미리 받기. 쇼핑LIVE 시간에 맞추면 선착순 할인이 추가.',
+   note:'확인: 하기스·한국타이어 2026 브랜드데이 기록'},
+
+  /* 여행·숙소·항공 */
+  {cat:'travel', sub:'stay', emoji:'🏨', name:'NOL(야놀자) · NOLDAY', brands:'국내 숙소 · 호캉스 · 공연·전시',
+   when:'NOLDAY가 연중 최대 캠페인 — 여름 6월 중순~8월 중순(2026.06.15~08.17), 겨울 11월 중순~1월 초(2026.11.16~2027.01.03). 그 사이엔 매달 쿠폰팩.',
+   where:'NOL 앱',
+   tip:'매일 오전 10시 선착순 쿠폰(해외항공 70%·해외숙소 15%). 국내숙소는 30일 전 8%·15일 전 6% 미리예약 쿠폰.',
+   note:'확인: NOL 뉴스룸 2026.11.16 · NOL 트렌드 2026.07.01'},
+  {cat:'travel', sub:'stay', emoji:'🧳', name:'여기어때', brands:'국내·해외 숙소 · 항공 · 패키지',
+   when:'여름 할인대장정(7월, 2026.07.01~31) + 매달 1일 국내·해외 쿠폰팩 + 버킷팩(2026.12.15~2027.01.10) + 매일 오전 10시 3만원 선착순 쿠폰.',
+   where:'여기어때 앱',
+   tip:'국내 숙소 15%, 해외 숙소 12%, 해외항공 최대 7만원 즉시 할인. 매주 오픈런 항공 특가.',
+   note:'확인: 연합뉴스 2026.07.01 · 여기어때 이벤트 목록 2026.12'},
+  {cat:'travel', sub:'stay', emoji:'🌏', name:'아고다 (Agoda)', brands:'해외 호텔 · 리조트',
+   when:'창립 생일 세일 5월(2026.05.03~05.21, 최대 70%) · 메가 세일 11월(2026.11.16~11.30, 최대 60%) · 세계 관광의 날 9~10월 · 12월 연말 세일.',
+   where:'아고다 앱·웹',
+   tip:'상시 할인코드(신규 12%·기존 8%)를 이벤트 위에 얹기. 한국에서 접속해야 코드가 적용돼요.',
+   note:'확인: 세일모닝 아고다 기록, 아고다 공식 2026.12'},
+  {cat:'travel', sub:'stay', emoji:'🏨', name:'트립닷컴 (Trip.com)', brands:'호텔 · 항공 · 항공+호텔',
+   when:'겨울 캠페인 11월 중순~1월 말(2026.11.16~2027.01.24), 매일 오전 11시 선착순 최대 50% 쿠폰, 주간 숙박 대전 상시.',
+   where:'트립닷컴 앱·웹',
+   tip:'항공+호텔이 개별보다 평균 11% 저렴. 항공권 예약 후 90일 안 숙소를 예약하면 최대 25% 전용 할인.',
+   note:'확인: 트립닷컴 할인 일정 2026.12.28, 뉴스1 2026.12.28'},
+  {cat:'travel', sub:'stay', emoji:'🔖', name:'부킹닷컴 (Booking.com)', brands:'글로벌 숙소',
+   when:'11.11 슈퍼 세일 11월 초(2026.11.09~11.16, 최소 30% 할인) — 2026년 첫 회차. 블랙프라이데이 시즌이 숙소 저점.',
+   where:'부킹닷컴',
+   tip:'"11.11" 라벨 숙소만 대상. 무료 취소·선예약 후결제 옵션을 붙여 잡으면 안전.',
+   note:'확인: 부킹닷컴 뉴스룸 2026.11.05'},
+  {cat:'travel', sub:'stay', emoji:'🇰🇷', name:'대한민국 숙박세일 페스타', brands:'문체부·한국관광공사 숙박 할인권',
+   when:'봄 4월(2026.04.08~04.30) · 가을 9월 중하순~11월 초(2026.09.22~11.08). 매일 오전 10시 선착순.',
+   where:'마이리얼트립·NOL·11번가·G마켓·여기어때(섬편) 등',
+   tip:'1인 1매, 받은 당일 사용. 비수도권 1박 3만원·2박 이상 최대 7만원, 섬 지역편 최대 5만원. 대실 불가.',
+   note:'확인: 정책브리핑 2026.03.26 · 카카오페이 2026.09.21'},
+  {cat:'travel', sub:'flight', emoji:'🛫', name:'제주항공 찜(JJIM) 특가', brands:'국내선 · 일본·동남아·사이판',
+   when:'연 2회 — 연초 2월(2026.02.03~02.10) · 여름 7월(2026.07.07~07.14), 8일간.',
+   where:'제주항공 홈페이지·앱',
+   tip:'국내선 29,800원~, 일본 68,900원~ (유류할증료·공항세 포함). 국내선 첫날·국제선 다음날 오전 10시 오픈. 베이직은 위탁 수하물 없음(5kg 사전 추가 최대 70%).',
+   note:'확인: 오늘자 제주항공 기록, M포스트 2026.07.07'},
+  {cat:'travel', sub:'flight', emoji:'🛫', name:'진에어 진마켓 (진MARKET)', brands:'국내선 · 국제선 56개 노선',
+   when:'연 2회 — 1월 말(2026.01.26~29) · 7월 중순(2026.07.13~16), 4일간, 최대 96% 할인.',
+   where:'진에어 홈페이지·앱',
+   tip:'권역별 오픈 시간 분리(오전 10시 동남아·괌·국내 / 오후 2시 일본·중화권). 15kg 무료 위탁 수하물 + 티저에서 결제수단 미리 등록.',
+   note:'확인: 파이낸셜뉴스 2026.07.13, 세일모닝 진에어 기록'},
+  {cat:'travel', sub:'flight', emoji:'🛫', name:'티웨이(트리니티)항공 메가얼리버드', brands:'일본·중화권·동남아·미주·유럽',
+   when:'하반기 8월 둘째 주(2023~2026년 4년 연속 8월 월요일 시작, 2026.08.10~20) · 상반기 1~2월(회차 불규칙).',
+   where:'티웨이항공(트리니티항공) 홈페이지·앱',
+   tip:'플러스 회원 하루 먼저 오픈. 2026년은 할인코드 입력형(최대 16%) + 회원 쿠폰(최대 4만원) 중복.',
+   note:'확인: 파이낸셜뉴스 2026.08.10, 세일예보 티웨이항공'},
+  {cat:'travel', sub:'flight', emoji:'🛫', name:'대한항공 · 아시아나 얼리버드·마일리지', brands:'국적 항공사 · 마일리지 특별기',
+   when:'얼리버드 9~11월(아시아나 2026.10.01~11.06, 출발 12~3월) · 마일리지 특별기 비정기(2026.11.03~12.10).',
+   where:'대한항공·아시아나 공식 홈페이지',
+   tip:'마일리지 특별기는 성수기 50% 추가 공제·좌석 한정. 2026.12.17부터 아시아나가 대한항공 편명으로 운항 통합 — 이후 이벤트는 대한항공에서 확인.',
+   note:'확인: PRIVIA 2026.09.30, 서울경제 2026.10.01'},
+  {cat:'travel', sub:'package', emoji:'🧭', name:'하나투어', brands:'패키지 · 에어텔 · 자유여행',
+   when:'자유여행 올인위크 매달 한 주(2026.11.09~15: 항공 최대 4만원·호텔 13%·에어텔 5만원) · 창립기념 위크 10월 말(2025.10.27~11.02).',
+   where:'하나투어 공식 홈페이지·앱',
+   tip:'"올인딜" 첫날 오전 10시 특가, 현지투어 선착순 50%.',
+   note:'확인: kin.kr 2026.11.11, 하나투어 32주년 위크 2025'},
+  {cat:'travel', sub:'package', emoji:'🧭', name:'모두투어', brands:'패키지 · 크루즈 · 유럽',
+   when:'연말 메가세일 11월 중순~12월 말(2026.11.16~12.24, 39일간).',
+   where:'모두투어 공식 홈페이지·앱',
+   tip:'총 1억원 랜덤 쿠폰 + 100만원 이상 1%·500만원 이상 2% 마일리지 페이백(별도 응모 필수). 유럽 전용 최대 52%.',
+   note:'확인: 모두투어 보도자료 2026.11.16'},
+  {cat:'travel', sub:'free', emoji:'🧳', name:'마이리얼트립', brands:'숙소 · 투어 · 패키지 · 이심(eSIM)',
+   when:'마리특 연말 기획전 12월 초(2026.12.01~07) · 매일 저녁 7시 라이브 특가 · "지금특가" 상시.',
+   where:'마이리얼트립 앱·웹',
+   tip:'투어·티켓·숙소를 장바구니에 모아 결제하면 5% 추가 할인(최대 3만원). 라이브에서만 하는 특가가 있어요.',
+   note:'확인: 마이리얼트립 뉴스룸 2026.11.30'},
+  {cat:'travel', sub:'tour', emoji:'🎟️', name:'클룩 (Klook)', brands:'교통패스 · 테마파크 · 입장권 · 유심',
+   when:'연중 상시 할인코드 + 블랙프라이데이 11월 · 연말 총결산 12월 · 여름 성수기 6~8월 · 벚꽃 3~4월에 집중. 클룩먼데이 매주 월요일.',
+   where:'클룩 앱·웹',
+   tip:'세일 기간엔 특가 상품이 코드 적용 제외인 경우가 있어 "특가 무쿠폰 vs 정가+코드"를 비교. 클릭 후 30일 안 예약이면 추적됨.',
+   note:'확인: 프로모션코리아 클룩 2026.12.28'},
+  {cat:'travel', sub:'tour', emoji:'🎟️', name:'KKday', brands:'일본·대만 현지 투어 · 입장권',
+   when:'매달 초 할인코드 갱신 · 블랙프라이데이 11월 말(2026.11.22~30) · 12월 전 상품 7,000원·후쿠오카 10% 코드.',
+   where:'KKday 앱·웹',
+   tip:'체험일 30일 전 얼리버드 할인. 앱 "오늘의 특가" 플래시 세일과 태국 등 지역별 상시 코드 확인.',
+   note:'확인: 프로모션코리아 KKday 2026.12.28'},
+  {cat:'travel', sub:'family', emoji:'👨‍👩‍👧', name:'가족·아이와 여행', brands:'키즈 호텔·워터파크·리조트 패키지',
+   when:'설·추석 연휴(2월·9월), 겨울·여름 방학(1~2월·7~8월), 가정의 달(5월).',
+   where:'NOL·여기어때·마이리얼트립',
+   tip:'비수기 주중이 30~40% 저렴. 유아 무료·아동 요금 기준과 키즈풀·워터파크 운영 기간을 확인.'}
+];
+
+/* ───────────── 렌더 ───────────── */
+const state = {cat:'all', sub:'all', q:''};
+const norm = s => String(s||'').toLowerCase().replace(/\s+/g,'');
+const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function subLabels(s){
+  if(!s) return '';
+  return (Array.isArray(s) ? s : [s]).map(x => SUB_LABEL[x] || '').filter(Boolean).join(' · ');
+}
+function subMatch(s){
+  if(state.sub === 'all') return true;
+  if(!s) return false;
+  return Array.isArray(s) ? s.includes(state.sub) : s === state.sub;
+}
+function eventHay(e){
+  return norm([e.title, e.desc, e.where, e.tip, e.last, CAT_LABEL[e.cat], subLabels(e.sub), e.date].join(' '));
+}
+function guideHay(g){
+  return norm([g.name, g.brands, g.when, g.where, g.tip, g.note, CAT_LABEL[g.cat], subLabels(g.sub)].join(' '));
+}
+function matchEvent(e){
+  if(state.cat !== 'all' && e.cat !== state.cat) return false;
+  if(!subMatch(e.sub)) return false;
+  if(state.q && !eventHay(e).includes(norm(state.q))) return false;
+  return true;
+}
+function matchGuide(g){
+  if(state.cat !== 'all' && g.cat !== state.cat) return false;
+  if(!subMatch(g.sub)) return false;
+  if(state.q && !guideHay(g).includes(norm(state.q))) return false;
+  return true;
+}
+function srcHtml(e){
+  if(typeof e.src === 'string') return '<span>' + esc(e.src) + '</span>';
+  return e.src.map(s => s[1] ? '<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>' : '<span>'+esc(s[0])+'</span>').join('');
+}
+
+EVENTS.forEach((e, i) => { e.i = i + 1; });
+
+/* 요약 */
+(function(){
+  const conf = EVENTS.filter(e=>e.st==='conf').length;
+  const est = EVENTS.length - conf;
+  document.getElementById('summary').innerHTML =
+    '<span class="sum-chip conf">확정 '+conf+'개</span>' +
+    '<span class="sum-chip est">예상 주기 '+est+'개</span>' +
+    '<span class="sum-chip">품목 가이드 '+GUIDES.length+'개</span>';
+})();
+
+/* 탭 */
+const tabsEl = document.getElementById('tabs');
+const subsEl = document.getElementById('subtabs');
+tabsEl.innerHTML = CATS.map(c =>
+  '<button type="button" class="tab" role="tab" data-cat="'+c.k+'" aria-selected="'+(c.k==='all')+'">'+c.emoji+' '+c.label+'</button>'
+).join('');
+function buildSubs(){
+  const def = SUBS_BY_CAT[state.cat];
+  if(!def){ subsEl.hidden = true; subsEl.innerHTML = ''; return; }
+  subsEl.hidden = false;
+  subsEl.innerHTML = def.map(s =>
+    '<button type="button" class="subtab" role="tab" data-sub="'+s.k+'" aria-selected="'+(s.k===state.sub)+'">'+s.label+'</button>'
+  ).join('');
+}
+
+tabsEl.addEventListener('click', ev => {
+  const b = ev.target.closest('.tab'); if(!b) return;
+  state.cat = b.dataset.cat;
+  state.sub = 'all';
+  [...tabsEl.children].forEach(x => x.setAttribute('aria-selected', x.dataset.cat === state.cat));
+  buildSubs();
+  render();
+});
+subsEl.addEventListener('click', ev => {
+  const b = ev.target.closest('.subtab'); if(!b) return;
+  state.sub = b.dataset.sub;
+  [...subsEl.children].forEach(x => x.setAttribute('aria-selected', x.dataset.sub === state.sub));
+  render();
+});
+const qEl = document.getElementById('q');
+const qClear = document.getElementById('qclear');
+qEl.addEventListener('input', () => { state.q = qEl.value.trim(); qClear.hidden = !state.q; render(); });
+qClear.addEventListener('click', () => { qEl.value=''; state.q=''; qClear.hidden = true; qEl.focus(); render(); });
+
+/* 다가오는 확정 핫딜 */
+function isoToUtc(iso){ const p = iso.split('-').map(Number); return Date.UTC(p[0], p[1]-1, p[2]); }
+function todayUtc(){ const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }
+function renderUpcoming(){
+  const today = todayUtc();
+  const list = EVENTS.filter(e => e.st==='conf' && e.start)
+    .filter(e => isoToUtc(e.end || e.start) >= today)
+    .sort((a,b) => isoToUtc(a.start) - isoToUtc(b.start))
+    .slice(0, 6);
+  const el = document.getElementById('upcoming');
+  if(!list.length){ el.innerHTML = '<div class="up"><div class="ut"><b>예정된 확정 일정이 없어요</b><span>아래 달력에서 예상 주기를 확인하세요.</span></div></div>'; return; }
+  el.innerHTML = list.map(e => {
+    const s = isoToUtc(e.start), en = isoToUtc(e.end || e.start);
+    let dd, small;
+    if(today >= s && today <= en){ dd = '진행 중'; const tail = e.date.split('–').pop().trim(); small = tail.charAt(0) === '~' ? tail : '~' + tail; }
+    else { const n = Math.round((s - today)/86400000); dd = 'D-' + n; small = e.start.slice(5).replace('-','.') + ' 시작'; }
+    return '<a class="up" href="#ev-'+e.i+'">' +
+      '<span class="dd">'+esc(dd)+'<small>'+esc(small)+'</small></span>' +
+      '<span class="ut"><b>'+esc(e.title)+'</b><span>'+esc(e.date)+' · '+esc(e.where||'')+'</span></span></a>';
+  }).join('');
+}
+
+/* 타임라인 */
+function nextMonthNum(){
+  const n = new Date();
+  const nowIdx = n.getFullYear()*12 + n.getMonth();
+  for(let m=1;m<=12;m++){ if(2027*12 + (m-1) >= nowIdx) return m; }
+  return 0;
+}
+function renderTimeline(){
+  const tl = document.getElementById('timeline');
+  const shown = EVENTS.filter(matchEvent);
+  const nm = nextMonthNum();
+  const nowY = new Date().getFullYear();
+  let html = '';
+  for(let m=1;m<=12;m++){
+    const evs = shown.filter(e => e.m === m).sort((a,b)=> a.d - b.d);
+    if(!evs.length) continue;
+    const isPast = nowY > 2027 || (nowY === 2027 && m < (new Date().getMonth()+1));
+    html += '<section class="month'+(isPast?' is-past':'')+'" id="m'+m+'" aria-label="'+m+'월">' +
+      '<div class="month-head"><span class="mnum">'+m+'월</span><span class="myear">2027</span>' +
+      (m===nm ? '<span class="mnow">지금 볼 달</span>' : '') +
+      '<span class="mcount">'+evs.length+'개</span></div><div class="ev-list">';
+    for(const e of evs){
+      html += '<article class="ev '+e.st+'" id="ev-'+e.i+'">' +
+        '<div class="ev-date"><span class="y">2027</span>'+esc(e.date)+'</div>' +
+        '<div class="ev-body">' +
+          '<div class="ev-top"><span class="badge '+e.st+'">'+(e.st==='conf'?'확정':'예상 주기')+'</span>' +
+            '<span class="cat-chip">'+CAT_EMOJI[e.cat]+' '+esc(CAT_LABEL[e.cat])+'</span>' +
+            (e.sub?'<span class="sub-chip">'+esc(subLabels(e.sub))+'</span>':'') +
+          '</div>' +
+          '<h3>'+esc(e.title)+'</h3>' +
+          '<p class="ev-desc">'+esc(e.desc)+'</p>' +
+          (e.where?'<div class="ev-meta"><b>어디서</b><span>'+esc(e.where)+'</span></div>':'') +
+          (e.tip?'<div class="ev-tip">💡 '+esc(e.tip)+'</div>':'') +
+          (e.last?'<div class="ev-last"><b>2026년 지난 회차</b> '+esc(e.last)+'</div>':'') +
+          '<div class="ev-src"><span>근거</span>'+srcHtml(e)+'</div>' +
+        '</div></article>';
+    }
+    html += '</div></section>';
+  }
+  tl.innerHTML = html;
+  return shown.length;
+}
+
+/* 가이드 */
+function renderGuides(){
+  const box = document.getElementById('guides');
+  const list = GUIDES.filter(matchGuide);
+  document.getElementById('guide-count').textContent = list.length + '개';
+  box.innerHTML = list.map(g => {
+    const blog = BLOG[g.cat];
+    return '<article class="gd">' +
+      '<div class="gd-head"><span class="gd-emoji" aria-hidden="true">'+g.emoji+'</span>' +
+      '<div class="gd-title"><h3>'+esc(g.name)+'<small>'+esc(g.brands)+'</small></h3></div>' +
+      '<span class="badge '+(g.st||'est')+'">'+((g.st||'est')==='conf'?'확정':'예상 주기')+'</span></div>' +
+      '<dl>' +
+        '<div><dt>💸 언제 싼가</dt><dd>'+esc(g.when)+'</dd></div>' +
+        '<div><dt>🛒 어디서</dt><dd>'+esc(g.where)+'</dd></div>' +
+        '<div><dt>💡 꿀팁</dt><dd>'+esc(g.tip)+'</dd></div>' +
+      '</dl>' +
+      (g.note?'<p class="gd-note">'+esc(g.note)+'</p>':'') +
+      (blog?'<a class="g-blog" href="'+blog.url+'" target="_blank" rel="noopener">📚 '+esc(blog.name)+'에서 더 보기 ›</a>':'') +
+    '</article>';
+  }).join('');
+  return list.length;
+}
+
+function render(){
+  const nEv = renderTimeline();
+  const nGd = renderGuides();
+  document.getElementById('empty').hidden = (nEv + nGd) > 0;
+}
+
+buildSubs();
+renderUpcoming();
+render();
+</script>
+</body>
+</html>

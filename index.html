@@ -69,6 +69,22 @@
   .badge{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#F4F4F5;color:var(--ink-2)}
   .badge.hot{background:var(--red-soft);color:var(--red-dark);border:1px solid var(--red-line)}
 
+  /* ── Calendar banner ── */
+  .cal-banner{
+    display:flex;align-items:center;gap:12px;margin-top:4px;
+    background:linear-gradient(135deg,#FFF1F3 0%,#FFFFFF 72%);
+    border:1.5px solid var(--red-line);border-radius:20px;padding:14px 13px;
+    box-shadow:0 6px 18px rgba(225,29,72,.10),0 1px 2px rgba(24,24,27,.04);
+    transition:transform .12s ease;
+  }
+  .cal-banner:active{transform:scale(.99)}
+  .cal-ico{flex:none;width:46px;height:46px;border-radius:14px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1}
+  .cal-txt{flex:1;min-width:0}
+  .cal-kicker{display:block;font-size:10.5px;font-weight:800;color:var(--red);letter-spacing:.02em}
+  .cal-title{display:block;font-size:16px;font-weight:800;letter-spacing:-.015em;margin-top:1px}
+  .cal-desc{display:block;font-size:11.5px;color:var(--gray);line-height:1.45;margin-top:2px}
+  .cal-banner .chev{flex:none;color:var(--red);font-size:22px;font-weight:700;line-height:1}
+
   /* ── Section ── */
   section{margin-top:26px}
   .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding:0 2px}
@@ -169,6 +185,16 @@
       <span class="badge">매일 10개 주제 새 글</span>
     </div>
   </header>
+
+  <a class="cal-banner" href="calendar.html" aria-label="분야별 핫딜 캘린더 보기">
+    <span class="cal-ico" aria-hidden="true">📅</span>
+    <span class="cal-txt">
+      <span class="cal-kicker">NEW · 2027 핫딜 일정표</span>
+      <span class="cal-title">분야별 핫딜 캘린더 보기 →</span>
+      <span class="cal-desc">육아·가전·침대·자동차·식품·패션·여행 — 언제 사야 제일 싼지 한눈에</span>
+    </span>
+    <span class="chev" aria-hidden="true">›</span>
+  </a>
 
   <main>
     <section aria-labelledby="today-title">
