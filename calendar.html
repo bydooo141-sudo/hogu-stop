@@ -85,6 +85,18 @@
   .up .ut b{display:block;font-size:13.5px;font-weight:750;letter-spacing:-.01em;line-height:1.35}
   .up .ut span{display:block;font-size:11.5px;color:var(--gray);margin-top:1px}
 
+  /* ── 내 캘린더에 넣기 (.ics) ── */
+  .ics-box{margin-top:10px;background:linear-gradient(135deg,#FFF1F3 0%,#FFFFFF 76%);border:1.5px solid var(--red-line);border-radius:16px;padding:12px 12px 11px}
+  .ics-box .ics-h{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .ics-box .ics-d{margin-top:4px;font-size:11.5px;color:var(--ink-2);line-height:1.55}
+  .ics-box .ics-d b{color:var(--red-dark);font-weight:800}
+  .ics-btn{font-family:inherit;cursor:pointer;border:0;border-radius:12px;font-weight:750;background:var(--red);color:#fff;transition:transform .12s ease,background .12s ease}
+  .ics-btn:active{transform:scale(.985);background:var(--red-dark)}
+  .ics-btn-all{display:block;width:100%;height:44px;margin-top:9px;font-size:13.5px;font-weight:800;letter-spacing:-.01em;border-radius:13px;box-shadow:0 6px 14px rgba(225,29,72,.22)}
+  .ics-btn-ev{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:7px 11px;font-size:11.5px;font-weight:700;background:#fff;color:var(--red-dark);border:1.5px solid var(--red-line);border-radius:999px}
+  .ics-btn-ev:active{background:var(--red-soft)}
+  .ics-foot{margin-top:7px;font-size:10.5px;color:var(--gray);line-height:1.5}
+
   /* ── Filter bar ── */
   .filterbar{position:sticky;top:0;z-index:20;margin:18px -16px 0;padding:10px 16px 8px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .search-wrap{position:relative;display:flex;align-items:center}
@@ -177,8 +189,14 @@
     <div class="summary" id="summary"></div>
     <div class="legend">
       <span><span class="badge conf">확정</span> 공식 발표·보도자료·공식 사이트로 확인된 날짜</span>
-      <span><span class="badge est">예상 주기</span> 전년 실제 일정으로 본 패턴 — 올해 발표 전이라 날짜가 달라질 수 있어요</span>
+      <span><span class="badge est">예상 주기</span> 전년 실제 일정으로 본 패턴 — 날짜가 확정 전이라 캘린더(.ics)에는 넣지 않아요</span>
       <span>기준일 2026.12.28 · 지난 회차는 2026년에 실제로 확인된 날짜예요.</span>
+    </div>
+    <div class="ics-box" id="ics-box">
+      <p class="ics-h">📅 내 캘린더에 넣기 (.ics)</p>
+      <p class="ics-d">공식 발표로 날짜가 확정된 <b id="ics-count">0</b>개 일정만 담았어요. 예상 주기 항목은 날짜가 확정되기 전이라 <b>.ics에 넣지 않아요</b>.</p>
+      <button type="button" class="ics-btn ics-btn-all" id="ics-all">＋ 확정 일정 한 번에 추가 (.ics)</button>
+      <p class="ics-foot">아이폰·안드로이드·구글 캘린더에서 파일을 열면 바로 일정으로 추가돼요. 각 확정 일정 카드에도 개별 추가 버튼이 있어요.</p>
     </div>
   </header>
 
@@ -686,7 +704,9 @@ const EVENTS = [
    desc:'11월 첫 주 청주 오스코, 마지막 주 수원메쎄 베이비페어.',
    where:'청주 오스코 / 수원메쎄',
    src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-11-04', end:'2027-11-28'},
+   start:'2027-11-04', end:'2027-11-28',
+   parts:[{start:'2027-11-04', end:'2027-11-07', summary:'코베 베이비페어 청주 오스코 (가을)', location:'청주 오스코'},
+          {start:'2027-11-25', end:'2027-11-28', summary:'코베 베이비페어 수원메쎄 (가을)', location:'수원메쎄'}]},
   {m:11,d:14,date:'11월 초',st:'est',cat:'furniture',title:'쓱데이 리빙·유아동용품 카테고리DAY',
    desc:'쓱데이 기간 중 리빙·가전·유아동용품·스포츠용품이 한꺼번에 할인하는 이틀.',
    where:'SSG.COM',
@@ -698,7 +718,9 @@ const EVENTS = [
    desc:'12월 첫 주 대구 엑스코, 둘째 주 대전컨벤션센터 — 2027년 마지막 베이비페어.',
    where:'대구 엑스코 / 대전컨벤션센터',
    src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-12-02', end:'2027-12-12'},
+   start:'2027-12-02', end:'2027-12-12',
+   parts:[{start:'2027-12-02', end:'2027-12-05', summary:'코베 베이비페어 대구 (12월)', location:'대구 엑스코'},
+          {start:'2027-12-09', end:'2027-12-12', summary:'코베 베이비페어 대전', location:'대전컨벤션센터'}]},
   {m:12,d:2,date:'12월 중순~말',st:'est',cat:'baby',sub:'gear',title:'꿈비 연말 혜택 (GOODBYE COUPON)',
    desc:'12%+13% 쿠폰 중복 + 신규 3,000원. 하이가드 범퍼침대 대형 370,000→최종 274,500원.',
    where:'꿈비 공식몰',
@@ -1369,6 +1391,7 @@ function renderTimeline(){
           (e.tip?'<div class="ev-tip">💡 '+esc(e.tip)+'</div>':'') +
           (e.last?'<div class="ev-last"><b>2026년 지난 회차</b> '+esc(e.last)+'</div>':'') +
           '<div class="ev-src"><span>근거</span>'+srcHtml(e)+'</div>' +
+          (e.st==='conf' && e.start ? '<button type="button" class="ics-btn ics-btn-ev" data-ics="'+e.i+'" aria-label="'+esc(e.title)+' 일정을 캘린더(.ics)에 추가">📅 캘린더에 추가 (.ics)</button>' : '') +
         '</div></article>';
     }
     html += '</div></section>';
@@ -1409,6 +1432,108 @@ function render(){
 buildSubs();
 renderUpcoming();
 render();
+
+/* ───────────── 내 캘린더에 넣기 (.ics) — 확정 일정만 ───────────── */
+const ICS_PAGE = 'https://bydooo141-sudo.github.io/hogu-stop/calendar.html';
+const ICS_DOMAIN = 'bydooo141-sudo.github.io';
+const ICS_STAMP = (function(){
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  return d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+'T'+p(d.getUTCHours())+p(d.getUTCMinutes())+p(d.getUTCSeconds())+'Z';
+})();
+const ICS_EVENTS = EVENTS.filter(e => e.st === 'conf' && e.start);
+function icsYmd(iso){ return iso.replace(/-/g,''); }
+function icsNextDay(iso){
+  const a = iso.split('-').map(Number);
+  const d = new Date(Date.UTC(a[0], a[1]-1, a[2]+1)), p = n => String(n).padStart(2,'0');
+  return '' + d.getUTCFullYear() + p(d.getUTCMonth()+1) + p(d.getUTCDate());
+}
+function icsEsc(v){
+  return String(v == null ? '' : v)
+    .replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
+}
+function icsFold(line){
+  const enc = new TextEncoder();
+  const out = []; let cur = '', bytes = 0;
+  for(const ch of line){
+    const b = enc.encode(ch).length;
+    if(bytes + b > 75){ out.push(cur); cur = ' '; bytes = 1; }
+    cur += ch; bytes += b;
+  }
+  out.push(cur);
+  return out.join('\r\n');
+}
+function icsEventLines(e){
+  const srcs = Array.isArray(e.src) ? e.src : (e.src ? [e.src] : []);
+  const srcUrl = (srcs.find(s => Array.isArray(s) && s[1]) || [])[1] || '';
+  const pageUrl = ICS_PAGE + '#ev-' + e.i;
+  const source = srcs.map(s => Array.isArray(s) ? s[0] : String(s)).filter(Boolean).join(' / ');
+  const parts = (Array.isArray(e.parts) && e.parts.length) ? e.parts
+    : [{start:e.start, end:e.end || e.start, summary:e.title, location:e.where || ''}];
+  const out = [];
+  parts.forEach((p, k) => {
+    const uid = 'hogu-stop-ev-' + e.i + (parts.length > 1 ? '-' + (k+1) : '') + '@' + ICS_DOMAIN;
+    const url = p.url || srcUrl || pageUrl;
+    const loc = p.location || e.where || '';
+    const desc = [
+      p.desc || e.desc,
+      e.tip ? '💡 ' + e.tip : '',
+      loc ? '📍 ' + loc : '',
+      '호구방지 핫딜 캘린더: ' + pageUrl,
+      source ? '근거: ' + source : '',
+      '확정 일정 · 결제 전 공식 공지 확인'
+    ].filter(Boolean).join('\n');
+    out.push('BEGIN:VEVENT');
+    out.push('UID:' + uid);
+    out.push('DTSTAMP:' + ICS_STAMP);
+    out.push('DTSTART;VALUE=DATE:' + icsYmd(p.start));
+    out.push('DTEND;VALUE=DATE:' + icsNextDay(p.end || p.start));
+    out.push('SUMMARY:' + icsEsc(p.summary || e.title));
+    out.push('LOCATION:' + icsEsc(loc));
+    out.push('DESCRIPTION:' + icsEsc(desc));
+    out.push('URL:' + encodeURI(url));
+    out.push('TRANSP:TRANSPARENT');
+    out.push('END:VEVENT');
+  });
+  return out;
+}
+function icsCalendar(events){
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//hogu-stop//HOTDEAL CALENDAR//KO',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:' + icsEsc('호구방지 확정 핫딜 일정 (2027)'),
+    'X-WR-CALDESC:' + icsEsc('호구방지(@hogu_stop) 핫딜 캘린더의 확정 일정만 모은 파일입니다. 예상 주기 항목은 날짜가 확정 전이라 넣지 않았어요.'),
+    'X-WR-TIMEZONE:Asia/Seoul'
+  ];
+  events.forEach(e => { icsEventLines(e).forEach(l => lines.push(l)); });
+  lines.push('END:VCALENDAR');
+  return lines.map(icsFold).join('\r\n') + '\r\n';
+}
+function icsDownload(filename, text){
+  const blob = new Blob([text], {type:'text/calendar;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+(function(){
+  const cnt = document.getElementById('ics-count');
+  if(cnt) cnt.textContent = ICS_EVENTS.length;
+  const all = document.getElementById('ics-all');
+  if(all) all.addEventListener('click', () => icsDownload('hogu-stop-confirmed-hotdeal-2027.ics', icsCalendar(ICS_EVENTS)));
+  document.getElementById('timeline').addEventListener('click', ev => {
+    const b = ev.target.closest('.ics-btn-ev');
+    if(!b) return;
+    const e = EVENTS.find(x => x.i === Number(b.dataset.ics));
+    if(!e) return;
+    icsDownload('hogu-stop-hotdeal-' + e.i + '.ics', icsCalendar([e]));
+  });
+})();
 </script>
 </body>
 </html>
