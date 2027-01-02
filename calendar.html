@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>📅 분야별 핫딜 캘린더 — 호구방지 (@hogu_stop)</title>
-<meta name="description" content="육아·가전·침대·자동차·식품·패션·여행 핫딜은 언제 열리나. 2027년 베이비페어 일정과 쿠팡·네이버·G마켓·11번가·SSG·무신사·유니클로·제주항공·진에어·아고다·야놀자·하나투어 등 플랫폼·브랜드별 할인 주기를 확정/예상 구분해 정리한 호구방지 핫딜 캘린더.">
+<meta name="description" content="제품별 핫딜 일정표 — 육아·가전·침대·자동차·식품·패션·여행의 브랜드×품목 핫딜은 언제 열리나. 쿠팡·네이버·G마켓·11번가·SSG·무신사·유니클로·제주항공·진에어·아고다·야놀자·하나투어 등 플랫폼·브랜드별 할인 주기를 확정/예상 구분해 정리한 호구방지 핫딜 캘린더. 베이비페어·박람회 일정은 별도 탭에서 확인.">
 <meta name="theme-color" content="#E11D48">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
@@ -257,6 +257,22 @@
   .btn.kakao{background:#FEE500;color:#191919;border:1px solid #EFD200}
   .btn.ghost{background:#F4F4F5;color:var(--ink-2)}
   .modal-note{min-height:16px;margin-top:7px;font-size:11px;color:var(--gray);text-align:center}
+  /* ── 2027-01-02 베이비페어·박람회 별도 탭 (제품 핫딜 전용 기본 화면과 분리) ── */
+  .tagline .tag-sub{display:block;margin-top:3px;font-size:12px;font-weight:600;color:var(--gray)}
+  .sum-chip.fair{background:#F5F3FF;color:#5B21B6;border:1px solid #DDD6FE}
+  .fairjump-row{display:flex;gap:6px;margin-top:9px}
+  .fairjump{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:999px;border:1.5px solid #DDD6FE;background:#F5F3FF;color:#5B21B6;font-size:12px;font-weight:800;white-space:nowrap}
+  .fairjump:active{background:#EDE9FE}
+  .tab.tab-fair{border-color:#DDD6FE;background:#F5F3FF;color:#5B21B6}
+  .tab.tab-fair[aria-selected="true"]{background:#6D28D9;border-color:#6D28D9;color:#fff}
+  .tab .tcnt{font-size:10px;font-weight:800;background:rgba(109,40,217,.12);color:#5B21B6;border-radius:999px;padding:0 5px;line-height:1.55}
+  .tab.tab-fair[aria-selected="true"] .tcnt{background:rgba(255,255,255,.24);color:#fff}
+  .fairbar{margin-top:14px;background:linear-gradient(135deg,#F5F3FF 0%,#FFFFFF 82%);border:1.5px solid #DDD6FE;border-radius:16px;padding:12px 12px 11px}
+  .fairbar .fb-h{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;letter-spacing:-.01em;color:#4C1D95}
+  .fairbar .fb-tag{font-size:10.5px;font-weight:800;color:#fff;background:#6D28D9;border-radius:999px;padding:2px 8px;line-height:1.5}
+  .fairbar .fb-d{margin-top:5px;font-size:11.5px;color:var(--ink-2);line-height:1.55}
+  .fairbar .ics-btn-fair{display:block;width:100%;height:42px;margin-top:9px;font-size:13px;font-weight:800;letter-spacing:-.01em;border-radius:13px;background:#6D28D9;box-shadow:0 6px 14px rgba(109,40,217,.2)}
+  .fairbar .ics-btn-fair:active{background:#5B21B6}
   @media (min-width:480px){ .modal-backdrop{align-items:center} }
   @media (min-width:420px){ .page-head h1{font-size:29px} }
   @media (prefers-reduced-motion:reduce){ *{transition:none !important;scroll-behavior:auto !important} }
@@ -271,11 +287,13 @@
   <header class="page-head">
     <p class="kicker">@hogu_stop · 2027 핫딜 일정표</p>
     <h1>📅 분야별 핫딜 캘린더</h1>
-    <p class="tagline">육아·가전·침대·자동차·식품·패션·여행 — <b>언제 사야 제일 싼지</b> 한눈에.</p>
+    <p class="tagline">육아·가전·침대·자동차·식품·패션·여행 — <b>언제 사야 제일 싼지</b> 한눈에.<span class="tag-sub">제품별 핫딜 전용 · 🎪 베이비페어·박람회 일정은 상단 별도 탭에서</span></p>
     <div class="summary" id="summary"></div>
+    <div class="fairjump-row"><button type="button" class="fairjump" id="fairJump">🎪 베이비페어·박람회 일정은 별도 보기 →</button></div>
     <div class="legend">
       <span><span class="badge conf">확정</span> 공식 발표·보도자료·공식 사이트로 확인된 날짜</span>
       <span><span class="badge est">예상 주기</span> 전년 실제 일정으로 본 패턴 — 날짜가 확정 전이라 캘린더(.ics)에는 넣지 않아요</span>
+      <span><b>제품 핫딜 전용</b> — 기본 목록·카운터·.ics는 제품 단위 핫딜만 담아요. 🎪 베이비페어·박람회 일정은 상단 <b>별도 탭</b>에서 따로 봐요.</span>
       <span><span class="v-badge v-good">✅ 진짜 최저가</span> 쿠팡·공식몰 실가격과 대조해 최저가로 확인된 건</span>
       <span><span class="v-badge v-warn">⚠️ 호구 주의</span> 공구가·정가가 실제 최저가보다 비쌀 수 있는 건</span>
       <span><span class="v-badge v-pending">🔍 비교 예정</span> 아직 실가격 대조 전 — 확인 없이 최저가로 단정하지 않아요</span>
@@ -283,8 +301,8 @@
     </div>
     <div class="ics-box" id="ics-box">
       <p class="ics-h">📅 내 캘린더에 넣기 (.ics)</p>
-      <p class="ics-d">공식 발표로 날짜가 확정된 <b id="ics-count">0</b>개 일정만 담았어요. 예상 주기 항목은 날짜가 확정되기 전이라 <b>.ics에 넣지 않아요</b>.</p>
-      <button type="button" class="ics-btn ics-btn-all" id="ics-all">＋ 확정 일정 한 번에 추가 (.ics)</button>
+      <p class="ics-d">공식 발표로 날짜가 확정된 <b>제품 핫딜</b> <b id="ics-count">0</b>개만 담았어요. 예상 주기 항목은 날짜가 확정되기 전이라 <b>.ics에 넣지 않아요</b>. 베이비페어·박람회 일정은 별도 탭에서 따로 받아요.</p>
+      <button type="button" class="ics-btn ics-btn-all" id="ics-all">＋ 제품 핫딜 확정 일정 한 번에 추가 (.ics)</button>
       <p class="ics-foot">아이폰·안드로이드·구글 캘린더에서 파일을 열면 바로 일정으로 추가돼요. 각 확정 일정 카드에도 개별 추가 버튼이 있어요.</p>
       <a class="kakao-alert" href="https://open.kakao.com/o/gYy8dv3i" target="_blank" rel="noopener" aria-label="카카오톡 오픈채팅으로 핫딜 D-3 알림 받기 (새 창)">
         <span class="k-ico" aria-hidden="true">TALK</span>
@@ -329,6 +347,13 @@
   </div>
 
   <div id="empty" class="empty" hidden>조건에 맞는 일정이 없어요. 검색어나 분야를 바꿔 보세요.</div>
+
+  <!-- 🎪 베이비페어·박람회 별도 보기 전용 배너 (기본 화면에서는 hidden) -->
+  <div id="fairbar" class="fairbar" hidden>
+    <div class="fb-h">🎪 베이비페어·박람회 일정 <span class="fb-tag">별도 보기</span></div>
+    <p class="fb-d">제품 핫딜과 분리된 전시·박람회 일정이에요. 기본 핫딜 목록·카운터·제품 .ics에는 포함되지 않아요. 추후 베이비페어 전용 페이지로 따로 분리할 수 있어요.</p>
+    <button type="button" class="ics-btn ics-btn-fair" id="ics-fair">＋ 베이비페어 확정 일정 캘린더에 추가 (.ics <span id="ics-fair-count">0</span>개)</button>
+  </div>
 
   <main id="timeline" aria-live="polite"></main>
 
@@ -398,7 +423,6 @@ const CAT_LABEL = {major:'대형행사', baby:'육아', appliance:'가전·디�
 const SUBS_BY_CAT = {
   baby: [
     {k:'all', label:'육아 전체'},
-    {k:'fair', label:'베이비페어'},
     {k:'diaper', label:'기저귀·간식'},
     {k:'feeding', label:'수유·브레짜'},
     {k:'gear', label:'꿈비·유모차·아기띠'},
@@ -428,6 +452,7 @@ const BLOG = {
 
 /* st: conf = 확정 / est = 예상 주기 */
 const EVENTS = [
+  /* ══ 제품 단위 핫딜 (기본 화면) — 96개. 베이비페어·박람회는 아래 FAIRS로 분리 (2027-01-02 사용자 지시) ══ */
   /* ── 1월 ── */
   {m:1,d:1,date:'12.17–1.27',st:'conf',cat:'food',title:'설 선물세트 사전예약 (이마트·롯데마트·SSG)',
    desc:'2027년 설(2/7) 선물세트 사전예약. 1차(12/17~1/15)에 신세계상품권 최대 12%·행사카드 최대 50%로 혜택이 가장 커요.',
@@ -456,12 +481,6 @@ const EVENTS = [
    where:'롯데마트 제타',
    src:[['뉴시스 2026.12.15','https://www.newsis.com/view/NISX20261214_0003908616']],
    start:'2027-01-21', end:'2027-02-06'},
-  {m:1,d:6,date:'1.28–1.31',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 수원메쎄',
-   desc:'2027년 첫 베이비페어. 기저귀·분유·유모차·범퍼침대 등 현장 단독 특가와 사은품.',
-   where:'수원메쎄',
-   tip:'무료입장 사전등록은 행사 전까지. 첫날 오전이 신제품·한정수량이에요.',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-01-28', end:'2027-01-31'},
   {m:1,d:7,date:'1월 말~2월 초',st:'est',cat:'appliance',title:'로보락 설 빅세일',
    desc:'로봇청소기 S9·S10 시리즈 설 특가 + G라이브 사은품(액세서리 키트·상품권).',
    where:'G마켓·옥션 G라이브, 네이버',
@@ -490,7 +509,6 @@ const EVENTS = [
    where:'롯데하이마트, 삼성닷컴, 애플 교육할인',
    last:'2026.01 하이마트 광세일',
    src:[['서울신문 2026.01.04','https://www.seoul.co.kr/news/economy/2026/01/04/20260104500082']]},
-
   /* ── 2월 ── */
   {m:2,d:1,date:'2.6–2.9',st:'conf',cat:'major',title:'설 연휴 (설날 2.7 · 대체공휴일 2.9)',
    desc:'연휴 전 1~2주가 택배 마감. 연휴 직전 주문은 연휴 후에나 도착해요.',
@@ -498,31 +516,15 @@ const EVENTS = [
    tip:'2월 1일 전후로 주문을 마쳐야 설 전에 받아요.',
    src:[['2027 월력요항 (아주경제 2026.12.24)','https://www.ajunews.com/view/20261223112635025']],
    start:'2027-02-06', end:'2027-02-09'},
-  {m:2,d:2,date:'2.18–2.21',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 인천 송도',
-   desc:'송도컨벤시아에서 열리는 2027 인천 베이비페어.',
-   where:'송도컨벤시아',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-02-18', end:'2027-02-21'},
-  {m:2,d:3,date:'2.25–2.28',st:'conf',cat:'baby',sub:'fair',title:'맘앤베이비엑스포 (킨텍스) & 코베 대구',
-   desc:'제56회 맘앤베이비엑스포(일산 킨텍스)와 코베 대구 베이비&키즈페어(엑스코)가 같은 주에 열려요.',
-   where:'일산 킨텍스 / 대구 엑스코',
-   src:[['맘앤베이비엑스포 공식','https://www.momnbabyexpo.co.kr/introduce'],['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-02-25', end:'2027-02-28'},
   {m:2,d:4,date:'2월',st:'est',cat:'appliance',title:'롯데하이마트 설·새학기 광세일',
    desc:'주방·생활가전 + 새학기 IT가전 최저가 수준. 에코백스 로봇청소기·안마의자 등.',
    where:'롯데하이마트',
    last:'2026.02.08~02월 말',
    src:[['전자신문 2026.02.08','https://www.etnews.com/20260208000005']]},
-  {m:2,d:5,date:'2월',st:'est',cat:'baby',sub:'diaper',title:'베이비페어 현장 기저귀·분유·간식 특가',
-   desc:'킨텍스·송도·엑스코 행사장에서 기저귀·분유·떡뻥 박스 단위 특가와 사은품.',
-   where:'킨텍스·송도컨벤시아·엑스코',
-   tip:'무료입장 사전등록하고 부스별 "장당 가격"을 비교하세요.',
-   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
   {m:2,d:6,date:'2월',st:'est',cat:'furniture',title:'봄 이사 준비 가구·침대 프로모션',
    desc:'이사 철을 앞두고 침대 패키지·소파 할인 시작.',
    where:'한샘·시몬스·에이스·일룸',
    src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
-
   /* ── 3월 ── */
   {m:3,d:1,date:'3월 말',st:'est',cat:'auto',title:'한국타이어 네이버 브랜드데이',
    desc:'하루 동안 한국타이어 브랜드스토어 특가 + 네이버페이 추가 10% 할인, 포인트 적립.',
@@ -535,11 +537,6 @@ const EVENTS = [
    where:'티스테이션·더타이어샵·티스테이션닷컴',
    last:'2026.03.13~04.11',
    src:[['한국타이어 2026.03.27','https://www.hankooktire.com/kr/ko/company/media-list/media-detail.632976.html']]},
-  {m:3,d:3,date:'3.25–3.28',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 청주 오스코',
-   desc:'충청권 베이비페어. 봄맞이 유아용품·교구 특가.',
-   where:'청주 오스코',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-03-25', end:'2027-03-28'},
   {m:3,d:4,date:'3월',st:'est',cat:'baby',sub:'gear',title:'꿈비 봄 기획전',
    desc:'봄 이사·신학기 시즌 범퍼침대·매트·베이비룸 할인 기획전.',
    where:'꿈비 공식몰',
@@ -549,58 +546,19 @@ const EVENTS = [
    desc:'봄 이사 철 가구·침대 패키지 할인. 한샘 매장은 침대 최대 20%, 매트리스 최대 70만원.',
    where:'한샘·시몬스·에이스·일룸',
    src:[['한샘몰 이달의 매장혜택','https://store.hanssem.com/plan/19929']]},
-
   /* ── 4월 ── */
-  {m:4,d:1,date:'4.1–4.4',st:'conf',cat:'baby',sub:'fair',title:'제51회 베페 베이비페어 & 코베 수원',
-   desc:'베페 베이비페어(코엑스 Hall A)와 코베 베이비페어(수원메쎄)가 같은 주에 열려요.',
-   where:'서울 코엑스 Hall A / 수원메쎄',
-   tip:'베페는 국내 최대 규모 육아용품전 — 임산부·아기용품 브랜드가 가장 많이 모여요.',
-   src:[['베페 공식','https://www.befe.co.kr/'],['코엑스 제51회 베페','https://www.coex.co.kr/exhibitions/제51회-베페-베이비페어/']],
-   start:'2027-04-01', end:'2027-04-04'},
-  {m:4,d:2,date:'4.15–4.18',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 부산 벡스코',
-   desc:'부산·영남권 베이비페어.',
-   where:'부산 벡스코 제2전시장',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-04-15', end:'2027-04-18'},
   {m:4,d:3,date:'4월 중하순',st:'est',cat:'auto',title:'한국타이어 봄격교체 프로모션',
    desc:'봄 나들이 시즌 타이어 28% 할인 쿠폰 + 라이브 방송 5만원 추가 할인.',
    where:'티스테이션닷컴',
    last:'2026.04.20~04.22',
    src:[['한국타이어 2026.04.20','https://www.hankooktire.com/kr/ko/company/media-list/media-detail.633104.html']]},
-  {m:4,d:4,date:'4.29–5.2',st:'conf',cat:'baby',sub:'fair',title:'대구 베이비&키즈페어 (봄)',
-   desc:'대구 엑스코 봄 베이비&키즈페어.',
-   where:'대구 엑스코',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-04-29', end:'2027-05-02'},
-  {m:4,d:5,date:'4~5월',st:'est',cat:'baby',sub:'gear',title:'부가부 상반기 프리미엄 베이비페어',
-   desc:'유모차·하이체어 연 2회(상·하반기) 브랜드 페어 — 온라인 10% 할인, 백화점 상품권 별도.',
-   where:'부가부 공식몰·백화점 직영점',
-   tip:'백화점 상품권 + 킨더유니버스 7% 쿠폰을 겹치면 온라인보다 더 싸요.',
-   last:'연 2회 · 2026 하반기 08.27~08.30',
-   src:[['키즈맘 2026.08.12','https://www.kizmom.com/news/articleView.html?idxno=112056']]},
-
   /* ── 5월 ── */
-  {m:5,d:1,date:'5.6–5.9',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 서울 코엑스',
-   desc:'서울 코엑스에서 열리는 봄 최대 베이비페어.',
-   where:'서울 코엑스',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-05-06', end:'2027-05-09'},
-  {m:5,d:2,date:'5.13–5.16',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 일산 킨텍스',
-   desc:'킨텍스 제2전시장 10홀.',
-   where:'킨텍스 제2전시장',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-05-13', end:'2027-05-16'},
   {m:5,d:3,date:'5월 중',st:'est',cat:'major',title:'G마켓·옥션 빅스마일데이 (상반기)',
    desc:'상반기 최대 할인전. 할인쿠폰 비용을 G마켓이 전액 부담하고 특가딜을 확대해요.',
    where:'G마켓·옥션',
    tip:'연 2회(5월·11월). 셀러 3.1만·상품 1,500만 개가 풀린 2026년 5월 규모.',
    last:'2026년 5월 진행 (2주간)',
    src:[['연합뉴스 2026.10.19','https://www.yna.co.kr/view/AKR20261019031200030']]},
-  {m:5,d:4,date:'5.27–5.30',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 수원컨벤션',
-   desc:'수원컨벤션센터 베이비페어.',
-   where:'수원컨벤션센터',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-05-27', end:'2027-05-30'},
   {m:5,d:5,date:'5월 말',st:'est',cat:'auto',title:'한국타이어 네이버 브랜드데이 (2차)',
    desc:'봄 시즌 두 번째 브랜드데이.',
    where:'네이버 브랜드스토어',
@@ -615,7 +573,6 @@ const EVENTS = [
    where:'꿈비 공식몰',
    last:'2026.05.06',
    src:[['꿈비 공식몰 2026.05','https://m.ggumbi.com/promotion/2026/05/260506_may_mat.html']]},
-
   /* ── 6월 ── */
   {m:6,d:1,date:'6월 중',st:'est',cat:'fashion',title:'무신사 무진장 여름 블랙프라이데이',
    desc:'상반기 최대 패션·뷰티 축제. 최대 80% 할인 + 티징 선착순 쿠폰.',
@@ -629,11 +586,6 @@ const EVENTS = [
    tip:'사전 혜택 기간(행사 2주 전)에 15% 쿠폰을 미리 받아둘 수 있어요.',
    last:'2026.06.22~07.05',
    src:[['네이버 보도자료 2026.06.19','https://navercorp.com/media/pressReleasesDetail?seq=10034407']]},
-  {m:6,d:3,date:'6.24–6.27',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 부산 & 헬시베이비페어',
-   desc:'벡스코에서 코베 베이비페어와 헬시베이비페어가 함께 열려요.',
-   where:'부산 벡스코',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-06-24', end:'2027-06-27'},
   {m:6,d:4,date:'6월 말',st:'est',cat:'auto',title:'한국타이어 장마철 특가 LIVE',
    desc:'장마 전 타이어·와이퍼 점검 특가 라이브.',
    where:'네이버 쇼핑라이브',
@@ -643,7 +595,6 @@ const EVENTS = [
    desc:'와이퍼·발수코팅·김서림 방지 용품 시즌 특가.',
    where:'쿠팡·차량용품몰',
    src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
-
   /* ── 7월 ── */
   {m:7,d:1,date:'7월 초',st:'est',cat:'major',title:'쿠팡 와우 멤버스데이 (와멤데)',
    desc:'쿠팡 연중 최대 할인전 (연 2회: 7월·11월). 16개 카테고리 최대 70%, 매일 2회 선착순 쿠폰.',
@@ -651,16 +602,6 @@ const EVENTS = [
    tip:'쿠폰은 오전 10시·오후 5시 선착순. 골드박스 특가는 매일 오전 7시 오픈.',
    last:'2026.07.06~07.12',
    src:[['쿠팡 뉴스룸 2026.07.01','https://news.coupang.com/archives/64020/']]},
-  {m:7,d:2,date:'7.8–7.11',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 대구',
-   desc:'대구 엑스코 여름 베이비&키즈페어.',
-   where:'대구 엑스코',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-07-08', end:'2027-07-11'},
-  {m:7,d:3,date:'7.22–7.25',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 수원메쎄',
-   desc:'수원메쎄 여름 베이비페어.',
-   where:'수원메쎄',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-07-22', end:'2027-07-25'},
   {m:7,d:4,date:'7월',st:'est',cat:'fashion',title:'여름 시즌오프',
    desc:'여름 의류·샌들·수영복 시즌오프, 최대 70%.',
    where:'무신사·브랜드몰·백화점',
@@ -670,23 +611,7 @@ const EVENTS = [
    where:'쿠팡·하이마트·삼성/LG',
    last:'2026.07 와멤데 계절가전 최대 20% 할인',
    src:[['쿠팡 뉴스룸 2026.07.06','https://news.coupang.com/archives/64159/']]},
-
   /* ── 8월 ── */
-  {m:8,d:1,date:'8.13–8.16',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 일산 킨텍스',
-   desc:'킨텍스 여름 베이비페어.',
-   where:'킨텍스',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-08-13', end:'2027-08-16'},
-  {m:8,d:2,date:'8.19–8.22',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 서울 세텍',
-   desc:'서울 세텍에서 열리는 베이비페어.',
-   where:'서울 세텍',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-08-19', end:'2027-08-22'},
-  {m:8,d:3,date:'8월 말',st:'est',cat:'baby',sub:'gear',title:'부가부 하반기 프리미엄 베이비페어',
-   desc:'유모차·하이체어 연 2회 브랜드 페어. 온라인 10% 할인, 첫날 네이버 쇼핑라이브.',
-   where:'부가부 공식몰·백화점 직영점',
-   last:'2026.08.27~08.30',
-   src:[['키즈맘 2026.08.12','https://www.kizmom.com/news/articleView.html?idxno=112056']]},
   {m:8,d:4,date:'8월 중하순',st:'est',cat:'auto',title:'한국타이어 브랜드데이 & 가을 페스타',
    desc:'가을 시즌 브랜드데이와 한 달 반짜리 페스타 프로모션.',
    where:'티스테이션·네이버',
@@ -696,7 +621,6 @@ const EVENTS = [
    desc:'추석(9.15) 1~2개월 전부터 마트·SSG·쿠팡 사전예약이 시작돼요.',
    where:'이마트·롯데마트·SSG·쿠팡',
    src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
-
   /* ── 9월 ── */
   {m:9,d:1,date:'9월 초중순',st:'est',cat:'major',title:'네이버 추석+세일',
    desc:'추석 맞이 네이버플러스 스토어 할인전.',
@@ -709,11 +633,6 @@ const EVENTS = [
    tip:'선물세트는 9월 첫째 주 안에 주문해야 추석 전 도착.',
    src:[['2027 월력요항 (아주경제 2026.12.24)','https://www.ajunews.com/view/20261223112635025']],
    start:'2027-09-14', end:'2027-09-16'},
-  {m:9,d:3,date:'9.23–9.26',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 수원컨벤션',
-   desc:'수원컨벤션센터 가을 베이비페어.',
-   where:'수원컨벤션센터',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-09-23', end:'2027-09-26'},
   {m:9,d:4,date:'9월',st:'est',cat:'food',title:'추석 선물세트·명절 장보기',
    desc:'한우·굴비·과일·건강기능식품 선물세트 할인과 명절 장보기 특가.',
    where:'이마트·SSG·쿠팡',
@@ -722,24 +641,7 @@ const EVENTS = [
    desc:'가을 신상 아기 옷·내복, 환절기 체온계 할인.',
    where:'네이버·쿠팡·브랜드몰',
    src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
-
   /* ── 10월 ── */
-  {m:10,d:1,date:'10.1–10.4',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 부산 벡스코 (가을)',
-   desc:'벡스코 가을 베이비페어.',
-   where:'부산 벡스코',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-10-01', end:'2027-10-04'},
-  {m:10,d:2,date:'10.7–10.10',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 대구 (가을)',
-   desc:'대구 엑스코 가을 베이비&키즈페어.',
-   where:'대구 엑스코',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-10-07', end:'2027-10-10'},
-  {m:10,d:3,date:'10.14–10.17',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 일산 킨텍스 (가을)',
-   desc:'가을 최대 베이비페어. 꿈비 등 주요 브랜드가 현장 단독 최대 52% 할인을 걸어요.',
-   where:'킨텍스',
-   tip:'현장 단독 특가 + 구매 사은품(매트→클리너, 범퍼침대→수유등)이 가장 커요.',
-   src:[['코베 2027 일정','https://cobe.co.kr/'],['베이비뉴스 2026.10.23','https://www.ibabynews.com/news/articleView.html?idxno=156033']],
-   start:'2027-10-14', end:'2027-10-17'},
   {m:10,d:4,date:'10월 말~11월 초',st:'est',cat:'major',title:'네이버 넾다세일 (하반기)',
    desc:'하반기 최대 쇼핑 축제 2주. 하기스·브라이텍스·레고 등 키즈·육아 릴레이 특가.',
    where:'네이버플러스 스토어',
@@ -762,12 +664,6 @@ const EVENTS = [
    where:'네이버 브랜드스토어',
    last:'2026.10.30',
    src:[['한국타이어 프로모션','https://www.hankooktire.com/kr/ko/promotion.html']]},
-  {m:10,d:8,date:'10월 말',st:'est',cat:'baby',sub:'gear',title:'꿈비 코베 베이비페어 참가 특가',
-   desc:'베이비페어 현장 최대 52% 할인 + 신제품(이지폴딩하이체어·올스텐 소독세척기) 전시.',
-   where:'베이비페어 꿈비 부스',
-   last:'2026.10.29~11.01 서울 코엑스',
-   src:[['베이비뉴스 2026.10.23','https://www.ibabynews.com/news/articleView.html?idxno=156033']]},
-
   /* ── 11월 ── */
   {m:11,d:1,date:'11월 초',st:'est',cat:'major',title:'쿠팡 와우 멤버스데이 (11월)',
    desc:'연중 최대 할인전 2회차. 16개 카테고리 최대 70% + 매일 1만원·3만원 선착순 쿠폰.',
@@ -838,27 +734,12 @@ const EVENTS = [
    where:'티스테이션',
    last:'2026.11.01~12.31',
    src:[['한국타이어 프로모션','https://www.hankooktire.com/kr/ko/promotion.html']]},
-  {m:11,d:13,date:'11.4–11.7 / 11.25–11.28',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 청주 · 수원메쎄 (가을)',
-   desc:'11월 첫 주 청주 오스코, 마지막 주 수원메쎄 베이비페어.',
-   where:'청주 오스코 / 수원메쎄',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-11-04', end:'2027-11-28',
-   parts:[{start:'2027-11-04', end:'2027-11-07', summary:'코베 베이비페어 청주 오스코 (가을)', location:'청주 오스코'},
-          {start:'2027-11-25', end:'2027-11-28', summary:'코베 베이비페어 수원메쎄 (가을)', location:'수원메쎄'}]},
   {m:11,d:14,date:'11월 초',st:'est',cat:'furniture',title:'쓱데이 리빙·유아동용품 카테고리DAY',
    desc:'쓱데이 기간 중 리빙·가전·유아동용품·스포츠용품이 한꺼번에 할인하는 이틀.',
    where:'SSG.COM',
    last:'2026.11.01~11.02',
    src:[['SSG 쓱데이 카테고리DAY','https://www.ssg.com/hub/ssgday-2026-category-day']]},
-
   /* ── 12월 ── */
-  {m:12,d:1,date:'12.2–12.5 / 12.9–12.12',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 대구 · 대전',
-   desc:'12월 첫 주 대구 엑스코, 둘째 주 대전컨벤션센터 — 2027년 마지막 베이비페어.',
-   where:'대구 엑스코 / 대전컨벤션센터',
-   src:[['코베 2027 일정','https://cobe.co.kr/']],
-   start:'2027-12-02', end:'2027-12-12',
-   parts:[{start:'2027-12-02', end:'2027-12-05', summary:'코베 베이비페어 대구 (12월)', location:'대구 엑스코'},
-          {start:'2027-12-09', end:'2027-12-12', summary:'코베 베이비페어 대전', location:'대전컨벤션센터'}]},
   {m:12,d:2,date:'12월 중순~말',st:'est',cat:'baby',sub:'gear',title:'꿈비 연말 혜택 (GOODBYE COUPON)',
    desc:'12%+13% 쿠폰 중복 + 신규 3,000원. 하이가드 범퍼침대 대형 370,000→최종 274,500원.',
    where:'꿈비 공식몰',
@@ -893,7 +774,6 @@ const EVENTS = [
    where:'롯데하이마트 매장',
    last:'2026.12 하이마트 잠실점',
    src:[['뽐뿌 2026.12.12','https://www.ppomppu.co.kr/zboard/view.php?id=ehimart&no=205']]},
-
   /* ── 여행·숙소·항공 ── */
   {m:1,d:12,date:'11.16–1.24',st:'conf',cat:'travel',sub:['stay','flight','free'],title:'트립닷컴 "요즘은 다 트립이야" 겨울 캠페인',
    desc:'매일 오전 11시 항공권·호텔 최대 50% 선착순 쿠폰(최대 10만원). 항공+호텔은 개별 예약보다 평균 11% 저렴해요.',
@@ -934,7 +814,6 @@ const EVENTS = [
    desc:'설 연휴는 1월 중순부터 항공·숙소가 급격히 오르니 1월 초에 예약을 마쳐요.',
    where:'항공사·OTA',
    src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
-
   {m:2,d:4,date:'2월 초',st:'est',cat:'travel',sub:'flight',title:'제주항공 찜(JJIM) 특가 (연초 회차)',
    desc:'연 2회(연초·여름) 8일간. 국내선 29,800원~, 일본 68,900원~ (유류할증료·공항세 포함 편도).',
    where:'제주항공 홈페이지·앱',
@@ -945,7 +824,6 @@ const EVENTS = [
    desc:'겨울방학 시즌 키즈 패키지·워터파크·호캉스 할인. 비수기 주중이 30~40% 저렴.',
    where:'NOL·여기어때·마이리얼트립',
    src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
-
   {m:3,d:3,date:'3~4월',st:'est',cat:'travel',sub:['tour','family'],title:'벚꽃·봄 여행 — 일본 투어·시티패스 특가',
    desc:'클룩·KKday·마이리얼트립이 일본 벚꽃 명소 투어와 시티패스를 집중 할인.',
    where:'클룩·KKday·마이리얼트립',
@@ -955,7 +833,6 @@ const EVENTS = [
    desc:'봄 성수기 직전 국내선 저가 운임과 여기어때·트립닷컴 국내항공 프로모션.',
    where:'국내 항공사·OTA',
    src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
-
   {m:4,d:4,date:'4월',st:'est',cat:'travel',sub:'stay',title:'대한민국 숙박세일 페스타 (봄)',
    desc:'문체부·한국관광공사 숙박 할인권 — 비수도권 1박 3만원·2박 이상 최대 7만원. 매일 오전 10시 선착순.',
    where:'마이리얼트립·NOL·11번가·G마켓·여기어때 등',
@@ -966,7 +843,6 @@ const EVENTS = [
    desc:'어린이날 연휴 가족 숙소·테마파크 패키지 특가.',
    where:'NOL·여기어때·마이리얼트립',
    src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
-
   {m:5,d:4,date:'5월 초~중순',st:'est',cat:'travel',sub:'stay',title:'아고다 창립기념 생일 세일',
    desc:'아고다 창립일(5.19) 전후 2주간 연중 최대 숙소 할인 — 2026년은 최대 70%.',
    where:'아고다 앱·웹',
@@ -977,7 +853,6 @@ const EVENTS = [
    desc:'여름 여행 항공권은 2~3개월 전이 저렴. 여기어때·트립닷컴 항공 쿠폰과 항공사 얼리버드가 같이 열려요.',
    where:'대한항공·아시아나·LCC·OTA',
    src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
-
   {m:6,d:5,date:'6월 중순~8월 중순',st:'est',cat:'travel',sub:['stay','free'],title:'NOLDAY 여름 (9주간)',
    desc:'연중 최대 캠페인 — 매주 새 테마와 쿠폰. 국내 최대 81%, 해외 최대 69만원 쿠폰팩.',
    where:'NOL 앱',
@@ -994,7 +869,6 @@ const EVENTS = [
    where:'클룩·KKday',
    tip:'인기 입장권은 성수기에 매진 — 무료 취소 상품이면 먼저 잡아두기.',
    src:[['클룩 세일 캘린더','https://www.klok-promocode.co.kr/blog/klook-sale-calendar']]},
-
   {m:7,d:7,date:'7월 중순',st:'est',cat:'travel',sub:'flight',title:'진에어 하반기 진마켓',
    desc:'연 2회 최대 특가 — 4일간, 최대 96% 할인. 15kg 무료 위탁 수하물.',
    where:'진에어 홈페이지·앱',
@@ -1010,7 +884,6 @@ const EVENTS = [
    desc:'여름 성수기 가족 숙소·워터파크·키즈 패키지 특가.',
    where:'NOL·여기어때·마이리얼트립',
    src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
-
   {m:8,d:6,date:'8월 둘째 주',st:'est',cat:'travel',sub:'flight',title:'티웨이(트리니티)항공 메가얼리버드 (하반기)',
    desc:'2023년부터 4년 연속 8월 월요일 시작. 2026년은 "해외노선 얼리버드"로 최대 16% 할인코드.',
    where:'티웨이항공 홈페이지·앱',
@@ -1021,7 +894,6 @@ const EVENTS = [
    desc:'추석 연휴 여행은 8월에 미리 잡아야 가격이 낮아요.',
    where:'항공사·OTA',
    src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
-
   {m:9,d:6,date:'9월 중하순~11월 초',st:'est',cat:'travel',sub:'stay',title:'대한민국 숙박세일 페스타 (가을)',
    desc:'본편(비수도권) 1박 2~3만원·2박 이상 최대 7만원, 섬 지역편 최대 5만원. 매일 오전 10시 선착순.',
    where:'마이리얼트립·NOL·11번가·G마켓·여기어때(섬편)',
@@ -1039,14 +911,12 @@ const EVENTS = [
    tip:'2026.12.17부터 아시아나가 대한항공 편명으로 통합 — 이후 이벤트는 대한항공에서 확인.',
    last:'아시아나 얼리버드 2026.10.01~11.06 · 마일리지 특별기 2026.11.03~12.10',
    src:[['PRIVIA 2026.09.30','https://www.priviatravel.com/promotion/sectionEvent/9104/'],['서울경제 2026.10.01','https://www.sedaily.com/article/20096818']]},
-
   {m:10,d:9,date:'10월 말',st:'est',cat:'travel',sub:['package','free'],title:'하나투어 창립기념 위크',
    desc:'1주간 패키지·에어텔·골프 상품 얼리버드 할인 + 마일리지. (2025년 32주년 위크 10.27~11.02)',
    where:'하나투어',
    tip:'얼리버드 예약 최대 10만원 할인 + 5만 마일리지 적립.',
    last:'2025.10.27~11.02',
    src:[['하나투어 32주년 위크 2025','https://story.kakao.com/ch/hana114/99Wr6UqSSl0']]},
-
   {m:11,d:15,date:'11월 초',st:'est',cat:'travel',sub:'stay',title:'부킹닷컴 11.11 슈퍼 세일',
    desc:'아태·중동 지역 숙소 최소 30% 할인. 2026년에 첫 회차가 11.09~11.16에 열렸고, 2027.12.31 체크아웃까지 적용.',
    where:'부킹닷컴',
@@ -1086,7 +956,6 @@ const EVENTS = [
    where:'클룩·KKday',
    last:'2026.11.22~11.30 (KKday 블프 코드)',
    src:[['프로모션코리아 KKday','https://promotionkorea.kr/kkday']]},
-
   {m:12,d:8,date:'12월 초',st:'est',cat:'travel',sub:'stay',title:'아고다 연말 세일 · 아듀 세일',
    desc:'연말 연속 할인 — 크리스마스·신년·봄 여행 호텔.',
    where:'아고다',
@@ -1107,12 +976,162 @@ const EVENTS = [
    desc:'12월 마지막 주~1월 초 호캉스·새해 일출 숙소는 12월 초에 예약해야 해요.',
    where:'NOL·여기어때',
    last:'NOLDAY 일출 특가 2026.12.21~27 · 호캉스 특가 12.28~1.3',
-   src:[['NOL 뉴스룸 2026.11.16','https://nol-universe.com/ko/newsroom/pressRelease/detail?prNo=2561']]}
+   src:[['NOL 뉴스룸 2026.11.16','https://nol-universe.com/ko/newsroom/pressRelease/detail?prNo=2561']]},
+];
+
+/* ══ 🎪 베이비페어·박람회 (별도 탭 '🎪 베이비페어·박람회 (별도 보기)' 전용) — 25개
+   기본 목록·상태 카운터·제품 .ics에서 전부 제외된다. 추후 베이비페어 전용 페이지로 떼어내기 쉽도록 별도 배열로 분리. ══ */
+const FAIRS = [
+  /* ── 1월 ── */
+  {m:1,d:6,date:'1.28–1.31',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 수원메쎄',
+   desc:'2027년 첫 베이비페어. 기저귀·분유·유모차·범퍼침대 등 현장 단독 특가와 사은품.',
+   where:'수원메쎄',
+   tip:'무료입장 사전등록은 행사 전까지. 첫날 오전이 신제품·한정수량이에요.',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-01-28', end:'2027-01-31'},
+  /* ── 2월 ── */
+  {m:2,d:2,date:'2.18–2.21',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 인천 송도',
+   desc:'송도컨벤시아에서 열리는 2027 인천 베이비페어.',
+   where:'송도컨벤시아',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-02-18', end:'2027-02-21'},
+  {m:2,d:3,date:'2.25–2.28',st:'conf',cat:'baby',sub:'fair',title:'맘앤베이비엑스포 (킨텍스) & 코베 대구',
+   desc:'제56회 맘앤베이비엑스포(일산 킨텍스)와 코베 대구 베이비&키즈페어(엑스코)가 같은 주에 열려요.',
+   where:'일산 킨텍스 / 대구 엑스코',
+   src:[['맘앤베이비엑스포 공식','https://www.momnbabyexpo.co.kr/introduce'],['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-02-25', end:'2027-02-28'},
+  {m:2,d:5,date:'2월',st:'est',cat:'baby',sub:'fair',title:'베이비페어 현장 기저귀·분유·간식 특가',
+   desc:'킨텍스·송도·엑스코 행사장에서 기저귀·분유·떡뻥 박스 단위 특가와 사은품.',
+   where:'킨텍스·송도컨벤시아·엑스코',
+   tip:'무료입장 사전등록하고 부스별 "장당 가격"을 비교하세요.',
+   src:'전년·통상 패턴 기반 예상 (공식 발표 전)'},
+  /* ── 3월 ── */
+  {m:3,d:3,date:'3.25–3.28',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 청주 오스코',
+   desc:'충청권 베이비페어. 봄맞이 유아용품·교구 특가.',
+   where:'청주 오스코',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-03-25', end:'2027-03-28'},
+  /* ── 4월 ── */
+  {m:4,d:1,date:'4.1–4.4',st:'conf',cat:'baby',sub:'fair',title:'제51회 베페 베이비페어 & 코베 수원',
+   desc:'베페 베이비페어(코엑스 Hall A)와 코베 베이비페어(수원메쎄)가 같은 주에 열려요.',
+   where:'서울 코엑스 Hall A / 수원메쎄',
+   tip:'베페는 국내 최대 규모 육아용품전 — 임산부·아기용품 브랜드가 가장 많이 모여요.',
+   src:[['베페 공식','https://www.befe.co.kr/'],['코엑스 제51회 베페','https://www.coex.co.kr/exhibitions/제51회-베페-베이비페어/']],
+   start:'2027-04-01', end:'2027-04-04'},
+  {m:4,d:2,date:'4.15–4.18',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 부산 벡스코',
+   desc:'부산·영남권 베이비페어.',
+   where:'부산 벡스코 제2전시장',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-04-15', end:'2027-04-18'},
+  {m:4,d:4,date:'4.29–5.2',st:'conf',cat:'baby',sub:'fair',title:'대구 베이비&키즈페어 (봄)',
+   desc:'대구 엑스코 봄 베이비&키즈페어.',
+   where:'대구 엑스코',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-04-29', end:'2027-05-02'},
+  {m:4,d:5,date:'4~5월',st:'est',cat:'baby',sub:'fair',title:'부가부 상반기 프리미엄 베이비페어',
+   desc:'유모차·하이체어 연 2회(상·하반기) 브랜드 페어 — 온라인 10% 할인, 백화점 상품권 별도.',
+   where:'부가부 공식몰·백화점 직영점',
+   tip:'백화점 상품권 + 킨더유니버스 7% 쿠폰을 겹치면 온라인보다 더 싸요.',
+   last:'연 2회 · 2026 하반기 08.27~08.30',
+   src:[['키즈맘 2026.08.12','https://www.kizmom.com/news/articleView.html?idxno=112056']]},
+  /* ── 5월 ── */
+  {m:5,d:1,date:'5.6–5.9',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 서울 코엑스',
+   desc:'서울 코엑스에서 열리는 봄 최대 베이비페어.',
+   where:'서울 코엑스',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-05-06', end:'2027-05-09'},
+  {m:5,d:2,date:'5.13–5.16',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 일산 킨텍스',
+   desc:'킨텍스 제2전시장 10홀.',
+   where:'킨텍스 제2전시장',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-05-13', end:'2027-05-16'},
+  {m:5,d:4,date:'5.27–5.30',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 수원컨벤션',
+   desc:'수원컨벤션센터 베이비페어.',
+   where:'수원컨벤션센터',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-05-27', end:'2027-05-30'},
+  /* ── 6월 ── */
+  {m:6,d:3,date:'6.24–6.27',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 부산 & 헬시베이비페어',
+   desc:'벡스코에서 코베 베이비페어와 헬시베이비페어가 함께 열려요.',
+   where:'부산 벡스코',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-06-24', end:'2027-06-27'},
+  /* ── 7월 ── */
+  {m:7,d:2,date:'7.8–7.11',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 대구',
+   desc:'대구 엑스코 여름 베이비&키즈페어.',
+   where:'대구 엑스코',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-07-08', end:'2027-07-11'},
+  {m:7,d:3,date:'7.22–7.25',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 수원메쎄',
+   desc:'수원메쎄 여름 베이비페어.',
+   where:'수원메쎄',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-07-22', end:'2027-07-25'},
+  /* ── 8월 ── */
+  {m:8,d:1,date:'8.13–8.16',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 일산 킨텍스',
+   desc:'킨텍스 여름 베이비페어.',
+   where:'킨텍스',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-08-13', end:'2027-08-16'},
+  {m:8,d:2,date:'8.19–8.22',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 서울 세텍',
+   desc:'서울 세텍에서 열리는 베이비페어.',
+   where:'서울 세텍',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-08-19', end:'2027-08-22'},
+  {m:8,d:3,date:'8월 말',st:'est',cat:'baby',sub:'fair',title:'부가부 하반기 프리미엄 베이비페어',
+   desc:'유모차·하이체어 연 2회 브랜드 페어. 온라인 10% 할인, 첫날 네이버 쇼핑라이브.',
+   where:'부가부 공식몰·백화점 직영점',
+   last:'2026.08.27~08.30',
+   src:[['키즈맘 2026.08.12','https://www.kizmom.com/news/articleView.html?idxno=112056']]},
+  /* ── 9월 ── */
+  {m:9,d:3,date:'9.23–9.26',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 수원컨벤션',
+   desc:'수원컨벤션센터 가을 베이비페어.',
+   where:'수원컨벤션센터',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-09-23', end:'2027-09-26'},
+  /* ── 10월 ── */
+  {m:10,d:1,date:'10.1–10.4',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 부산 벡스코 (가을)',
+   desc:'벡스코 가을 베이비페어.',
+   where:'부산 벡스코',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-10-01', end:'2027-10-04'},
+  {m:10,d:2,date:'10.7–10.10',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 대구 (가을)',
+   desc:'대구 엑스코 가을 베이비&키즈페어.',
+   where:'대구 엑스코',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-10-07', end:'2027-10-10'},
+  {m:10,d:3,date:'10.14–10.17',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 일산 킨텍스 (가을)',
+   desc:'가을 최대 베이비페어. 꿈비 등 주요 브랜드가 현장 단독 최대 52% 할인을 걸어요.',
+   where:'킨텍스',
+   tip:'현장 단독 특가 + 구매 사은품(매트→클리너, 범퍼침대→수유등)이 가장 커요.',
+   src:[['코베 2027 일정','https://cobe.co.kr/'],['베이비뉴스 2026.10.23','https://www.ibabynews.com/news/articleView.html?idxno=156033']],
+   start:'2027-10-14', end:'2027-10-17'},
+  {m:10,d:8,date:'10월 말',st:'est',cat:'baby',sub:'fair',title:'꿈비 코베 베이비페어 참가 특가',
+   desc:'베이비페어 현장 최대 52% 할인 + 신제품(이지폴딩하이체어·올스텐 소독세척기) 전시.',
+   where:'베이비페어 꿈비 부스',
+   last:'2026.10.29~11.01 서울 코엑스',
+   src:[['베이비뉴스 2026.10.23','https://www.ibabynews.com/news/articleView.html?idxno=156033']]},
+  /* ── 11월 ── */
+  {m:11,d:13,date:'11.4–11.7 / 11.25–11.28',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 청주 · 수원메쎄 (가을)',
+   desc:'11월 첫 주 청주 오스코, 마지막 주 수원메쎄 베이비페어.',
+   where:'청주 오스코 / 수원메쎄',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-11-04', end:'2027-11-28',
+   parts:[{start:'2027-11-04', end:'2027-11-07', summary:'코베 베이비페어 청주 오스코 (가을)', location:'청주 오스코'},
+          {start:'2027-11-25', end:'2027-11-28', summary:'코베 베이비페어 수원메쎄 (가을)', location:'수원메쎄'}]},
+  /* ── 12월 ── */
+  {m:12,d:1,date:'12.2–12.5 / 12.9–12.12',st:'conf',cat:'baby',sub:'fair',title:'코베 베이비페어 대구 · 대전',
+   desc:'12월 첫 주 대구 엑스코, 둘째 주 대전컨벤션센터 — 2027년 마지막 베이비페어.',
+   where:'대구 엑스코 / 대전컨벤션센터',
+   src:[['코베 2027 일정','https://cobe.co.kr/']],
+   start:'2027-12-02', end:'2027-12-12',
+   parts:[{start:'2027-12-02', end:'2027-12-05', summary:'코베 베이비페어 대구 (12월)', location:'대구 엑스코'},
+          {start:'2027-12-09', end:'2027-12-12', summary:'코베 베이비페어 대전', location:'대전컨벤션센터'}]},
 ];
 
 const GUIDES = [
-  /* 육아 · 베이비페어 */
-  {cat:'baby', sub:'fair', emoji:'🎪', name:'베이비페어 (코베·베페·맘앤베이비엑스포)', brands:'전국 24회 · 2027 일정 확정',
+  /* 육아 · 베이비페어 — fair:true → 기본 화면 가이드에서 제외되고 🎪 별도 탭에서만 보임 */
+  {fair:true, cat:'baby', sub:'fair', emoji:'🎪', name:'베이비페어 (코베·베페·맘앤베이비엑스포)', brands:'전국 24회 · 2027 일정 확정',
    when:'2027.01.28 수원 시작 → 12.9 대전까지 전국에서 거의 매달 열려요.',
    where:'코베 cobe.co.kr / 베페 4.1~4.4 코엑스 / 맘앤베이비엑스포 2.25~2.28 킨텍스',
    tip:'무료입장 사전등록은 필수. 첫날 오전이 신제품·한정수량이고, 브랜드마다 현장 단독 30~52% 할인을 걸어요.',
@@ -1464,18 +1483,25 @@ function budgetMatchRaw(raw){
   return false;
 }
 function baseEventMatch(e){
-  if(state.cat !== 'all' && e.cat !== state.cat) return false;
-  if(!subMatch(e.sub)) return false;
-  if(state.cat === 'baby' && !ageMatchHay(eventHay(e))) return false;
+  if(!isFairView()){
+    if(state.cat !== 'all' && e.cat !== state.cat) return false;
+    if(!subMatch(e.sub)) return false;
+    if(state.cat === 'baby' && !ageMatchHay(eventHay(e))) return false;
+  }
   if(state.budget && !budgetMatchRaw(eventRaw(e))) return false;
   if(state.q && !eventHay(e).includes(norm(state.q))) return false;
   return true;
 }
 function matchEvent(e){ return baseEventMatch(e) && statusMatch(e); }
 function matchGuide(g){
-  if(state.cat !== 'all' && g.cat !== state.cat) return false;
-  if(!subMatch(g.sub)) return false;
-  if(state.cat === 'baby' && !ageMatchHay(guideHay(g))) return false;
+  if(isFairView()){
+    if(!isFairGuide(g)) return false;
+  } else {
+    if(isFairGuide(g)) return false;
+    if(state.cat !== 'all' && g.cat !== state.cat) return false;
+    if(!subMatch(g.sub)) return false;
+    if(state.cat === 'baby' && !ageMatchHay(guideHay(g))) return false;
+  }
   if(state.budget && !budgetMatchRaw(guideRaw(g))) return false;
   if(state.q && !guideHay(g).includes(norm(state.q))) return false;
   return true;
@@ -1490,7 +1516,17 @@ function srcHtml(e){
   }).join('');
 }
 
-EVENTS.forEach((e, i) => { e.i = i + 1; });
+/* i: 카드 id·앵커(#ev-N)·.ics UID 공용 번호 — 제품 핫딜(EVENTS) 다음에 베이비페어(FAIRS)가 이어 붙는다 */
+const ALL_EVENTS = EVENTS.concat(FAIRS);
+ALL_EVENTS.forEach((e, i) => { e.i = i + 1; });
+
+/* ── 2027-01-02: 베이비페어·박람회 별도 보기(fairview) ──
+   기본 화면(state.cat !== 'fairview')은 오직 제품 단위 핫딜(EVENTS)만 본다.
+   베이비페어·박람회(FAIRS)는 이 탭에서만 보이고, 추후 전용 페이지로 떼어낼 때 이 블록과 FAIRS만 옮기면 된다. */
+const FAIR_VIEW = 'fairview';
+function isFairView(){ return state.cat === FAIR_VIEW; }
+function viewEvents(){ return isFairView() ? FAIRS : EVENTS; }
+function isFairGuide(g){ return !!(g && g.fair); }
 
 /* D-day: 방문자의 실제 오늘 날짜(new Date()) 기준으로 자동 계산 */
 function isoToUtc(iso){ const p = iso.split('-').map(Number); return Date.UTC(p[0], p[1]-1, p[2]); }
@@ -1597,10 +1633,11 @@ function cardHtml(e, flat){
   const conf = EVENTS.filter(e=>e.st==='conf').length;
   const est = EVENTS.length - conf;
   document.getElementById('summary').innerHTML =
-    '<span class="sum-chip conf">확정 '+conf+'개</span>' +
-    '<span class="sum-chip est">예상 주기 '+est+'개</span>' +
-    '<span class="sum-chip">품목 가이드 '+GUIDES.length+'개</span>' +
-    '<span class="sum-chip">일정 '+EVENTS.length+'개</span>';
+    '<span class="sum-chip">제품 핫딜 '+EVENTS.length+'개</span>' +
+    '<span class="sum-chip conf">제품 확정 '+conf+'개</span>' +
+    '<span class="sum-chip est">제품 예상 주기 '+est+'개</span>' +
+    '<span class="sum-chip fair">🎪 베이비페어 '+FAIRS.length+'개 · 별도 탭</span>' +
+    '<span class="sum-chip">품목 가이드 '+GUIDES.filter(g=>!isFairGuide(g)).length+'개</span>';
 })();
 
 /* 탭 & 필터 UI */
@@ -1617,10 +1654,11 @@ const resetChip = document.getElementById('resetChip');
 
 tabsEl.innerHTML = CATS.map(c =>
   '<button type="button" class="tab" role="tab" data-cat="'+c.k+'" aria-selected="'+(c.k==='all')+'">'+c.emoji+' '+c.label+'</button>'
-).join('');
+).join('') +
+  '<button type="button" class="tab tab-fair" role="tab" data-cat="'+FAIR_VIEW+'" aria-selected="false">🎪 베이비페어·박람회 (별도 보기) <span class="tcnt">'+FAIRS.length+'</span></button>';
 
 function computeCounts(){
-  const base = EVENTS.filter(baseEventMatch);
+  const base = viewEvents().filter(baseEventMatch);
   let open=0, closing=0, upcoming=0, cycle=0, past=0;
   base.forEach(e => {
     const d = dateInfo(e);
@@ -1699,10 +1737,22 @@ resetChip.addEventListener('click', () => {
   [...tabsEl.children].forEach(x => x.setAttribute('aria-selected', x.dataset.cat === 'all'));
   buildSubs(); buildAgeRow(); render();
 });
+/* 🎪 베이비페어·박람회 별도 보기 ↔ 제품 핫딜 전환 (헤더 바로가기 버튼) */
+document.getElementById('fairJump').addEventListener('click', () => {
+  state.cat = isFairView() ? 'all' : FAIR_VIEW;
+  state.sub = 'all'; state.age = 'all'; state.status = 'all';
+  [...tabsEl.children].forEach(x => x.setAttribute('aria-selected', x.dataset.cat === state.cat));
+  buildSubs(); buildAgeRow(); render();
+  const fb = document.getElementById('filterbar');
+  if(fb && fb.scrollIntoView){ try{ fb.scrollIntoView({behavior:'smooth', block:'start'}); }catch(err){} }
+});
 
-/* 다가오는 확정 핫딜 */
+/* 다가오는 확정 핫딜 — 기본 화면은 제품 핫딜만, 베이비페어 별도 보기에서는 베이비페어만 */
 function renderUpcoming(){
-  const list = EVENTS.filter(e => e.st==='conf' && e.start)
+  const fair = isFairView();
+  const tEl = document.getElementById('up-title');
+  if(tEl) tEl.textContent = fair ? '🎪 다가오는 베이비페어·박람회' : '⏰ 다가오는 확정 핫딜';
+  const list = viewEvents().filter(e => e.st==='conf' && e.start)
     .filter(e => isoToUtc(e.end || e.start) >= todayUtc())
     .sort((a,b) => isoToUtc(a.start) - isoToUtc(b.start))
     .slice(0, 6);
@@ -1734,7 +1784,7 @@ function nextMonthNum(){
 }
 function renderTimeline(){
   const tl = document.getElementById('timeline');
-  const shown = EVENTS.filter(matchEvent);
+  const shown = viewEvents().filter(matchEvent);
   const nm = nextMonthNum();
   const now = new Date();
   const nowY = now.getFullYear();
@@ -1772,6 +1822,9 @@ function renderTimeline(){
 /* 가이드 */
 function renderGuides(){
   const box = document.getElementById('guides');
+  const fair = isFairView();
+  const gTitle = document.getElementById('guide-title');
+  if(gTitle) gTitle.textContent = fair ? '🎪 베이비페어 가이드' : '🛒 품목별 꿀팁 가이드';
   const list = GUIDES.filter(matchGuide);
   document.getElementById('guide-count').textContent = list.length + '개';
   box.innerHTML = list.map(g => {
@@ -1793,13 +1846,21 @@ function renderGuides(){
 }
 
 function render(){
+  const fair = isFairView();
+  const fb = document.getElementById('fairbar');
+  if(fb) fb.hidden = !fair;
+  const fj = document.getElementById('fairJump');
+  if(fj) fj.textContent = fair ? '← 제품 핫딜만 보기' : '🎪 베이비페어·박람회 일정은 별도 보기 →';
+  renderUpcoming();
   renderStatusUI();
   updateUtilUI();
   const nEv = renderTimeline();
   const nGd = renderGuides();
   const emptyEl = document.getElementById('empty');
   emptyEl.hidden = nEv > 0;
-  if(nEv === 0 && nGd === 0) emptyEl.textContent = '조건에 맞는 일정과 가이드가 없어요. 검색어나 필터를 바꿔 보세요.';
+  if(fair){
+    if(nEv === 0) emptyEl.textContent = '조건에 맞는 베이비페어·박람회 일정이 없어요. 검색어나 상태를 바꿔 보세요.';
+  } else if(nEv === 0 && nGd === 0) emptyEl.textContent = '조건에 맞는 일정과 가이드가 없어요. 검색어나 필터를 바꿔 보세요.';
   else if(nEv === 0) emptyEl.textContent = '조건에 맞는 일정이 없어요. 상태·분야·검색어를 바꿔 보세요. (아래 가이드는 참고용이에요)';
   else emptyEl.textContent = '조건에 맞는 일정이 없어요. 검색어나 분야를 바꿔 보세요.';
 }
@@ -1849,7 +1910,8 @@ const ICS_STAMP = (function(){
   const d = new Date(), p = n => String(n).padStart(2,'0');
   return d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+'T'+p(d.getUTCHours())+p(d.getUTCMinutes())+p(d.getUTCSeconds())+'Z';
 })();
-const ICS_EVENTS = EVENTS.filter(e => e.st === 'conf' && e.start);
+const ICS_EVENTS = EVENTS.filter(e => e.st === 'conf' && e.start);   // 제품 핫딜 확정만 (기본 캘린더)
+const ICS_FAIRS = FAIRS.filter(e => e.st === 'conf' && e.start);     // 🎪 베이비페어·박람회 확정만 (별도 탭 전용 .ics)
 function icsYmd(iso){ return iso.replace(/-/g,''); }
 function icsNextDay(iso){
   const a = iso.split('-').map(Number);
@@ -1905,15 +1967,15 @@ function icsEventLines(e){
   });
   return out;
 }
-function icsCalendar(events){
+function icsCalendar(events, calName, calDesc){
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'PRODID:-//hogu-stop//HOTDEAL CALENDAR//KO',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'X-WR-CALNAME:' + icsEsc('호구방지 확정 핫딜 일정 (2027)'),
-    'X-WR-CALDESC:' + icsEsc('호구방지(@hogu_stop) 핫딜 캘린더의 확정 일정만 모은 파일입니다. 예상 주기 항목은 날짜가 확정 전이라 넣지 않았어요.'),
+    'X-WR-CALNAME:' + icsEsc(calName || '호구방지 제품 핫딜 확정 일정 (2027)'),
+    'X-WR-CALDESC:' + icsEsc(calDesc || '호구방지(@hogu_stop) 제품 핫딜 캘린더의 확정 일정만 모은 파일입니다. 예상 주기 항목과 베이비페어·박람회 일정은 넣지 않았어요.'),
     'X-WR-TIMEZONE:Asia/Seoul'
   ];
   events.forEach(e => { icsEventLines(e).forEach(l => lines.push(l)); });
@@ -1935,12 +1997,17 @@ function icsDownload(filename, text){
   if(cnt) cnt.textContent = ICS_EVENTS.length;
   const all = document.getElementById('ics-all');
   if(all) all.addEventListener('click', () => icsDownload('hogu-stop-confirmed-hotdeal-2027.ics', icsCalendar(ICS_EVENTS)));
+  const fcnt = document.getElementById('ics-fair-count');
+  if(fcnt) fcnt.textContent = ICS_FAIRS.length;
+  const fairAll = document.getElementById('ics-fair');
+  if(fairAll) fairAll.addEventListener('click', () => icsDownload('hogu-stop-babyfair-2027.ics', icsCalendar(ICS_FAIRS, '호구방지 베이비페어·박람회 일정 (2027)', '호구방지(@hogu_stop) 베이비페어·박람회 확정 일정만 모은 파일입니다.')));
   document.getElementById('timeline').addEventListener('click', ev => {
     const b = ev.target.closest('.ics-btn-ev');
     if(!b) return;
-    const e = EVENTS.find(x => x.i === Number(b.dataset.ics));
+    const e = ALL_EVENTS.find(x => x.i === Number(b.dataset.ics));
     if(!e) return;
-    icsDownload('hogu-stop-hotdeal-' + e.i + '.ics', icsCalendar([e]));
+    const inFair = FAIRS.indexOf(e) >= 0;
+    icsDownload('hogu-stop-' + (inFair ? 'babyfair-' : 'hotdeal-') + e.i + '.ics', inFair ? icsCalendar([e], '호구방지 베이비페어·박람회 일정 (2027)') : icsCalendar([e]));
   });
 })();
 
