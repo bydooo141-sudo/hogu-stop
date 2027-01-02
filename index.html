@@ -46,18 +46,18 @@
 
   .top-line{height:4px;background:linear-gradient(90deg,var(--red) 0%,#FB7185 55%,var(--red) 100%)}
 
-  .wrap{max-width:440px;margin:0 auto;padding:26px 16px calc(36px + env(safe-area-inset-bottom))}
+  .wrap{max-width:440px;margin:0 auto;padding:14px 16px calc(36px + env(safe-area-inset-bottom))}
 
   /* ── Header ── */
-  header{text-align:center;padding:6px 4px 22px}
+  header{text-align:center;padding:2px 4px 12px}
   .avatar{
-    width:104px;height:104px;display:block;margin:0 auto 14px;
-    border-radius:26px;background:#fff;
+    width:88px;height:88px;display:block;margin:0 auto 10px;
+    border-radius:22px;background:#fff;
     border:1px solid #F3E1E4;
     box-shadow:0 10px 26px rgba(225,29,72,.14),0 2px 6px rgba(24,24,27,.05);
   }
-  .avatar img{width:100%;height:100%;display:block;border-radius:26px;object-fit:cover}
-  h1{font-size:29px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+  .avatar img{width:100%;height:100%;display:block;border-radius:22px;object-fit:cover}
+  h1{font-size:27px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
   .handle{
     display:inline-block;margin-left:6px;font-size:14px;font-weight:600;
     color:var(--red);vertical-align:3px;letter-spacing:0;
@@ -71,14 +71,14 @@
 
   /* ── Calendar banner ── */
   .cal-banner{
-    display:flex;align-items:center;gap:12px;margin-top:4px;
+    display:flex;align-items:center;gap:11px;margin-top:4px;
     background:linear-gradient(135deg,#FFF1F3 0%,#FFFFFF 72%);
-    border:1.5px solid var(--red-line);border-radius:20px;padding:14px 13px;
+    border:1.5px solid var(--red-line);border-radius:18px;padding:12px 12px;
     box-shadow:0 6px 18px rgba(225,29,72,.10),0 1px 2px rgba(24,24,27,.04);
     transition:transform .12s ease;
   }
   .cal-banner:active{transform:scale(.99)}
-  .cal-ico{flex:none;width:46px;height:46px;border-radius:14px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1}
+  .cal-ico{flex:none;width:42px;height:42px;border-radius:13px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
   .cal-txt{flex:1;min-width:0}
   .cal-kicker{display:block;font-size:10.5px;font-weight:800;color:var(--red);letter-spacing:.02em}
   .cal-title{display:block;font-size:16px;font-weight:800;letter-spacing:-.015em;margin-top:1px}
@@ -87,14 +87,14 @@
 
   /* ── KakaoTalk open chat banner ── */
   .kakao-banner{
-    display:flex;align-items:center;gap:12px;margin-top:10px;
+    display:flex;align-items:center;gap:11px;margin-top:9px;
     background:linear-gradient(135deg,#FFEB3B 0%,#FEE500 55%,#F9D900 100%);
-    border:1.5px solid #EFD200;border-radius:20px;padding:13px 13px;
+    border:1.5px solid #EFD200;border-radius:18px;padding:12px 12px;
     box-shadow:0 6px 18px rgba(250,225,0,.30),0 1px 2px rgba(24,24,27,.04);
     transition:transform .12s ease;
   }
   .kakao-banner:active{transform:scale(.99)}
-  .kakao-banner .k-ico{flex:none;width:46px;height:46px;border-radius:14px;background:#3C1E1E;color:#FEE500;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900;letter-spacing:.03em;line-height:1}
+  .kakao-banner .k-ico{flex:none;width:42px;height:42px;border-radius:13px;background:#3C1E1E;color:#FEE500;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;letter-spacing:.03em;line-height:1}
   .kakao-banner .k-txt{flex:1;min-width:0}
   .kakao-banner .k-kicker{display:block;font-size:10.5px;font-weight:800;color:#7A5B00;letter-spacing:.01em}
   .kakao-banner .k-title{display:block;font-size:16px;font-weight:800;letter-spacing:-.015em;color:#191919;margin-top:1px}
@@ -177,8 +177,67 @@
   }
   .copy{margin-top:14px;text-align:center;font-size:11px;color:var(--gray-2);letter-spacing:.01em}
 
+  /* ── 2027-01-02 벤치마킹 업그레이드: 1초 스캔 카드·호구 판독기·판독 요청 ── */
+  .judge-strip{margin-top:12px;background:linear-gradient(135deg,#FAFAFA 0%,#FFFFFF 72%);border:1.5px solid var(--line);border-radius:18px;padding:13px 13px 12px}
+  .judge-strip h2{font-size:15px;font-weight:800;letter-spacing:-.015em}
+  .judge-strip p{margin-top:5px;font-size:12px;color:var(--ink-2);line-height:1.6}
+  .judge-strip p b{color:var(--red-dark);font-weight:800}
+  .judge-badges{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+  .judge-badges div{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--gray);line-height:1.35}
+  .v-badge{display:inline-flex;align-items:center;flex:none;font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;white-space:nowrap;line-height:1.6}
+  .v-good{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+  .v-warn{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+  .v-pending{background:#F4F4F5;color:#52525B;border:1px solid #E4E4E7}
+  .req-banner{display:flex;align-items:center;gap:11px;width:100%;margin-top:9px;text-align:left;background:linear-gradient(135deg,#18181B 0%,#3F3F46 100%);color:#fff;border:0;border-radius:18px;padding:12px 13px;box-shadow:0 6px 16px rgba(24,24,27,.16);transition:transform .12s ease}
+  .req-banner:active{transform:scale(.99)}
+  .req-banner .r-ico{flex:none;width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:19px}
+  .req-banner .r-txt{flex:1;min-width:0}
+  .req-banner .r-title{display:block;font-size:15px;font-weight:800;letter-spacing:-.015em}
+  .req-banner .r-desc{display:block;font-size:11px;color:#D4D4D8;line-height:1.4;margin-top:1px}
+  .req-banner .r-chev{flex:none;color:#A1A1AA;font-size:20px;font-weight:700;line-height:1}
+  .hl{padding:0;overflow:hidden}
+  .hl-main{display:block;padding:13px 14px 11px}
+  .hl-main:active{background:#FAFAFA}
+  .hl-top{margin-bottom:6px}
+  .hl h3{font-size:15.5px;font-weight:800;line-height:1.34;letter-spacing:-.012em}
+  .hl-compare{display:flex;align-items:center;gap:6px;margin-top:9px}
+  .hl-compare .price{flex:1;min-width:0;padding:7px 9px}
+  .hl-compare .price .shop{font-size:10px;font-weight:700;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hl-compare .price .val{font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .hl-verdict-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}
+  .verdict-pill{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .verdict-pill.win{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+  .hl-verdict-row .save{margin-top:0;font-size:12px}
+  .hl-cta{display:flex;align-items:center;justify-content:space-between;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:800;color:var(--red-dark)}
+  .hl-cta span:last-child{font-weight:600;color:var(--gray-2)}
+  .hl-more{border-top:1px solid var(--line);background:#FAFAFA}
+  .hl-more summary{list-style:none;cursor:pointer;padding:9px 14px;font-size:11.5px;font-weight:750;color:var(--ink-2);display:flex;align-items:center;justify-content:space-between}
+  .hl-more summary::-webkit-details-marker{display:none}
+  .hl-more summary::after{content:"▾";color:var(--gray-2);font-size:12px;transition:transform .15s ease}
+  .hl-more[open] summary::after{transform:rotate(180deg)}
+  .hl-more .more-body{padding:0 14px 12px;display:flex;flex-direction:column;gap:5px}
+  .hl-more .sub{font-size:11.5px;color:var(--ink-2);line-height:1.55}
+  .hl-more .note{font-size:11px;color:var(--gray);line-height:1.55}
+  .hl-more .note b{color:var(--ink-2);font-weight:700}
+  body.modal-open{overflow:hidden}
+  .modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(24,24,27,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+  .modal-backdrop[hidden]{display:none}
+  .modal{position:relative;width:100%;max-width:420px;max-height:86vh;overflow-y:auto;background:#fff;border-radius:20px;padding:18px 16px 16px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+  .modal-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border:0;border-radius:50%;background:#F4F4F5;color:var(--gray);font-size:13px}
+  .modal h3{font-size:17px;font-weight:800;letter-spacing:-.015em;padding-right:30px}
+  .modal-lead{margin-top:6px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+  .modal-lead b{color:var(--red-dark)}
+  .modal-prompt{margin-top:10px;background:#FAFAFA;border:1px dashed #D4D4D8;border-radius:12px;padding:10px 11px;font-size:12px;line-height:1.65;color:var(--ink);white-space:pre-wrap;word-break:break-word;user-select:all;-webkit-user-select:all}
+  .modal-actions{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+  .btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:12px;font-size:13px;font-weight:800;text-align:center;border:0;cursor:pointer;text-decoration:none}
+  .btn.primary{background:var(--red);color:#fff}
+  .btn.primary:active{background:var(--red-dark)}
+  .btn.kakao{background:#FEE500;color:#191919;border:1px solid #EFD200}
+  .btn.ghost{background:#F4F4F5;color:var(--ink-2)}
+  .modal-note{min-height:16px;margin-top:7px;font-size:11px;color:var(--gray);text-align:center}
+  @media (min-width:480px){ .modal-backdrop{align-items:center} }
   @media (min-width:420px){
-    h1{font-size:31px}
+    h1{font-size:29px}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important}
@@ -193,7 +252,7 @@
     <span class="avatar">
       <picture>
         <source srcset="pfp-sm.webp" type="image/webp">
-        <img src="pfp-sm.png" width="104" height="104" alt="호구방지 프로필 이미지 — 더 싼 데 찾기 @hogu_stop">
+        <img src="pfp-sm.png" width="88" height="88" alt="호구방지 프로필 이미지 — 더 싼 데 찾기 @hogu_stop">
       </picture>
     </span>
     <h1>호구방지<span class="handle">@hogu_stop</span></h1>
@@ -208,25 +267,34 @@
     </div>
   </header>
 
-  <a class="cal-banner" href="calendar.html" aria-label="분야별 핫딜 캘린더 보기">
+  <a class="cal-banner" href="calendar.html" aria-label="분야별 핫딜 캘린더 보기 — 오늘 오픈·마감 임박·검색·D-day·ics">
     <span class="cal-ico" aria-hidden="true">📅</span>
     <span class="cal-txt">
-      <span class="cal-kicker">NEW · 2027 핫딜 일정표</span>
+      <span class="cal-kicker">NEW · 2027 핫딜 일정표 121개+</span>
       <span class="cal-title">분야별 핫딜 캘린더 보기 →</span>
-      <span class="cal-desc">육아·가전·침대·자동차·식품·패션·여행 — 언제 사야 제일 싼지 한눈에</span>
+      <span class="cal-desc">오늘 오픈 · 마감 임박 · 검색 · D-day · .ics — 언제 사야 제일 싼지 한눈에</span>
     </span>
     <span class="chev" aria-hidden="true">›</span>
   </a>
 
-  <a class="kakao-banner" href="https://open.kakao.com/o/gYy8dv3i" target="_blank" rel="noopener" aria-label="카카오톡 오픈채팅 호구방지 핫딜달력 알림방 참여 (새 창)">
+  <a class="kakao-banner" href="https://open.kakao.com/o/gYy8dv3i" target="_blank" rel="noopener" aria-label="카카오톡 오픈채팅 실시간 키워드·마감 알림 & 호구 판독 요청방 참여 (새 창)">
     <span class="k-ico" aria-hidden="true">TALK</span>
     <span class="k-txt">
-      <span class="k-kicker">카카오톡 오픈채팅 · 호구방지 핫딜달력 (공식몰 vs 쿠팡)</span>
-      <span class="k-title">💬 카톡 핫딜달력 알림방 참여</span>
-      <span class="k-desc">매월 1일 다음 달 핫딜 달력 + D-3 알림 (육아·가전·가구·자동차·식품·패션·여행)</span>
+      <span class="k-kicker">카카오톡 오픈채팅 · 실시간 키워드·마감 알림 &amp; 호구 판독 요청방</span>
+      <span class="k-title">💬 카톡 실시간 키워드·마감 알림방 참여</span>
+      <span class="k-desc">매월 1일 다음 달 핫딜 달력 + D-3 알림 · 궁금한 공구는 실가격 판독 요청!</span>
     </span>
     <span class="k-chev" aria-hidden="true">↗</span>
   </a>
+
+  <button type="button" class="req-banner" id="reqOpen" aria-haspopup="dialog" aria-controls="reqModal">
+    <span class="r-ico" aria-hidden="true">🔎</span>
+    <span class="r-txt">
+      <span class="r-title">재공구 · 실가격 판독 요청</span>
+      <span class="r-desc">공구가 진짜 최저가인지 쿠팡·공식몰 실가격과 대조해 드려요</span>
+    </span>
+    <span class="r-chev" aria-hidden="true">›</span>
+  </button>
 
   <main>
     <section aria-labelledby="today-title">
@@ -237,103 +305,153 @@
       <p class="sec-sub">눈에 띄는 가격 차이만 골라봤어요. 더 싼 쪽이 공식몰이면 공식몰을 적어요. 카드를 누르면 전체 비교글로 이동해요.</p>
 
       <div class="hl-stack">
-        <a class="hl" href="https://tablepick.tistory.com/15">
-          <div class="hl-top">
-            <span class="chip">🍽 식품</span>
-            <span class="go">1/1 발행 · 글 보기 ›</span>
-          </div>
-          <h3>하림 냉장 닭가슴살 100g 10팩 (오리지널·훈제·갈릭·블랙페퍼 택 1)</h3>
-          <p class="sub">1팩 3,500원 vs 2,400원 · 정가 49,900원 → 35,000원 · 배송비 3,000원 붙어도 27,000원</p>
-          <div class="prices">
-            <div class="price">
-              <span class="shop">하림몰 692 (30,000원 이상 무료배송 · 택배 3–7일)</span>
-              <span class="val">35,000원</span>
+        <article class="hl">
+          <a class="hl-main" href="https://tablepick.tistory.com/15">
+            <div class="hl-top">
+              <span class="chip">🍽 식품</span>
+              <span class="go">1/1 발행 · 글 보기 ›</span>
             </div>
-            <span class="vs" aria-hidden="true">vs</span>
-            <div class="price win">
-              <span class="shop">쿠팡 8206975671 (로켓배송 아님 · 무료배송 표기 없음)</span>
-              <span class="val">24,000원</span>
+            <h3>하림 냉장 닭가슴살 100g 10팩 (오리지널·훈제·갈릭·블랙페퍼 택 1)</h3>
+            <div class="hl-compare">
+              <div class="price">
+                <span class="shop">하림몰</span>
+                <span class="val">35,000원</span>
+              </div>
+              <span class="vs" aria-hidden="true">vs</span>
+              <div class="price win">
+                <span class="shop">쿠팡</span>
+                <span class="val">24,000원</span>
+              </div>
             </div>
-          </div>
-          <div class="save-row">
-            <span class="win-tag">쿠팡 승</span>
-            <span class="save">▼ <b>11,000원</b> 절약 (31% · 1팩당 1,100원)</span>
-          </div>
-        </a>
+            <div class="hl-verdict-row">
+              <span class="verdict-pill win">✅ 쿠팡 승</span>
+              <span class="save">▼ <b>11,000원</b> 절약 (31% · 1팩당 1,100원)</span>
+            </div>
+            <div class="hl-cta"><span>전체 비교글 보기 ›</span><span>tablepick.tistory.com</span></div>
+          </a>
+          <details class="hl-more">
+            <summary>스펙·배송비·비교 메모 보기</summary>
+            <div class="more-body">
+              <p class="sub">1팩 3,500원 vs 2,400원 · 정가 49,900원 → 35,000원 · 배송비 3,000원 붙어도 27,000원</p>
+              <p class="note"><b>하림몰 692</b> · 30,000원 이상 무료배송 · 택배 3–7일</p>
+              <p class="note"><b>쿠팡 8206975671</b> · 로켓배송 아님 · 무료배송 표기 없음</p>
+            </div>
+          </details>
+        </article>
 
-        <a class="hl" href="https://creator44578.tistory.com/16">
-          <div class="hl-top">
-            <span class="chip">🏠 가전</span>
-            <span class="go">1/1 발행 · 글 보기 ›</span>
-          </div>
-          <h3>LG 트롬 오브제컬렉션 워시타워 25/21kg WL2521EGNR</h3>
-          <p class="sub">세탁 25kg + 건조 21kg · 1,890mm·164kg · LG닷컴 최대혜택가 3,003,900원(결제일 7% 할인)</p>
-          <div class="prices">
-            <div class="price">
-              <span class="shop">LG닷컴 (26% 할인 · 무료배송·전문기사 설치·폐가전 무료 수거)</span>
-              <span class="val">3,230,000원</span>
+        <article class="hl">
+          <a class="hl-main" href="https://creator44578.tistory.com/16">
+            <div class="hl-top">
+              <span class="chip">🏠 가전</span>
+              <span class="go">1/1 발행 · 글 보기 ›</span>
             </div>
-            <span class="vs" aria-hidden="true">vs</span>
-            <div class="price win">
-              <span class="shop">쿠팡 9867853069 (로켓배송 아님 · 무료배송 표기)</span>
-              <span class="val">3,130,000원</span>
+            <h3>LG 트롬 오브제컬렉션 워시타워 25/21kg WL2521EGNR</h3>
+            <div class="hl-compare">
+              <div class="price">
+                <span class="shop">LG닷컴</span>
+                <span class="val">3,230,000원</span>
+              </div>
+              <span class="vs" aria-hidden="true">vs</span>
+              <div class="price win">
+                <span class="shop">쿠팡</span>
+                <span class="val">3,130,000원</span>
+              </div>
             </div>
-          </div>
-          <div class="save-row">
-            <span class="win-tag">쿠팡 승</span>
-            <span class="save">▼ <b>100,000원</b> 절약 (3.1%) · 최대혜택가 기준 LG닷컴이 126,100원 낮음</span>
-          </div>
-        </a>
+            <div class="hl-verdict-row">
+              <span class="verdict-pill win">✅ 쿠팡 승</span>
+              <span class="save">▼ <b>100,000원</b> 절약 (3.1%)</span>
+            </div>
+            <div class="hl-cta"><span>전체 비교글 보기 ›</span><span>creator44578.tistory.com</span></div>
+          </a>
+          <details class="hl-more">
+            <summary>스펙·배송비·비교 메모 보기</summary>
+            <div class="more-body">
+              <p class="sub">세탁 25kg + 건조 21kg · 1,890mm·164kg · LG닷컴 최대혜택가 3,003,900원(결제일 7% 할인) · 최대혜택가 기준 LG닷컴이 126,100원 낮음</p>
+              <p class="note"><b>LG닷컴</b> · 26% 할인 · 무료배송·전문기사 설치·폐가전 무료 수거</p>
+              <p class="note"><b>쿠팡 9867853069</b> · 로켓배송 아님 · 무료배송 표기</p>
+            </div>
+          </details>
+        </article>
 
-        <a class="hl" href="https://yukanote.tistory.com/15">
-          <div class="hl-top">
-            <span class="chip">👶 육아</span>
-            <span class="go">1/1 발행 · 글 보기 ›</span>
-          </div>
-          <h3>베베로시 사계절 리버시블 낮잠이불 세트</h3>
-          <p class="sub">KC 인증·100% 국내생산 · 5중 레이어 · 디자인 9종 · 소비자가 142,000원</p>
-          <div class="prices">
-            <div class="price">
-              <span class="shop">베베로시 공식몰 (무료배송 · 배송 2~7일 · 후기 106건)</span>
-              <span class="val">89,500원</span>
+        <article class="hl">
+          <a class="hl-main" href="https://yukanote.tistory.com/15">
+            <div class="hl-top">
+              <span class="chip">👶 육아</span>
+              <span class="go">1/1 발행 · 글 보기 ›</span>
             </div>
-            <span class="vs" aria-hidden="true">vs</span>
-            <div class="price win">
-              <span class="shop">쿠팡 7371921207 (로켓배송 · 무료배송 표기 없음)</span>
-              <span class="val">85,900원</span>
+            <h3>베베로시 사계절 리버시블 낮잠이불 세트</h3>
+            <div class="hl-compare">
+              <div class="price">
+                <span class="shop">베베로시 공식몰</span>
+                <span class="val">89,500원</span>
+              </div>
+              <span class="vs" aria-hidden="true">vs</span>
+              <div class="price win">
+                <span class="shop">쿠팡</span>
+                <span class="val">85,900원</span>
+              </div>
             </div>
-          </div>
-          <div class="save-row">
-            <span class="win-tag">쿠팡 승</span>
-            <span class="save">▼ <b>3,600원</b> 절약 (4.0%) · 조회에 따라 84,900원(4,600원 차)</span>
-          </div>
-        </a>
+            <div class="hl-verdict-row">
+              <span class="verdict-pill win">✅ 쿠팡 승</span>
+              <span class="save">▼ <b>3,600원</b> 절약 (4.0%)</span>
+            </div>
+            <div class="hl-cta"><span>전체 비교글 보기 ›</span><span>yukanote.tistory.com</span></div>
+          </a>
+          <details class="hl-more">
+            <summary>스펙·배송비·비교 메모 보기</summary>
+            <div class="more-body">
+              <p class="sub">KC 인증·100% 국내생산 · 5중 레이어 · 디자인 9종 · 소비자가 142,000원 · 조회에 따라 84,900원(4,600원 차)</p>
+              <p class="note"><b>베베로시 공식몰</b> · 무료배송 · 배송 2~7일 · 후기 106건</p>
+              <p class="note"><b>쿠팡 7371921207</b> · 로켓배송 · 무료배송 표기 없음</p>
+            </div>
+          </details>
+        </article>
 
-        <a class="hl" href="https://climbgear.tistory.com/15">
-          <div class="hl-top">
-            <span class="chip">🥾 등산</span>
-            <span class="go">1/1 발행 · 글 보기 ›</span>
-          </div>
-          <h3>몽벨 메리노울 알파인 양말 JBEXXUZS591 (DARK NAVY)</h3>
-          <p class="sub">울 63%·118g·두꺼운 파일 · 공식몰 32,000원은 1켤레도 무료배송</p>
-          <div class="prices">
-            <div class="price win">
-              <span class="shop">몽벨 공식몰 (30,000원 이상 무료배송 · 상품평 10.0)</span>
-              <span class="val">32,000원</span>
+        <article class="hl">
+          <a class="hl-main" href="https://climbgear.tistory.com/15">
+            <div class="hl-top">
+              <span class="chip">🥾 등산</span>
+              <span class="go">1/1 발행 · 글 보기 ›</span>
             </div>
-            <span class="vs" aria-hidden="true">vs</span>
-            <div class="price">
-              <span class="shop">쿠팡 9864802386 (무료배송 표기 · 로켓배송 아님)</span>
-              <span class="val">35,600원</span>
+            <h3>몽벨 메리노울 알파인 양말 JBEXXUZS591 (DARK NAVY)</h3>
+            <div class="hl-compare">
+              <div class="price win">
+                <span class="shop">몽벨 공식몰</span>
+                <span class="val">32,000원</span>
+              </div>
+              <span class="vs" aria-hidden="true">vs</span>
+              <div class="price">
+                <span class="shop">쿠팡</span>
+                <span class="val">35,600원</span>
+              </div>
             </div>
-          </div>
-          <div class="save-row">
-            <span class="win-tag">공식몰 승</span>
-            <span class="save">▼ <b>3,600원</b> 절약 (10.1%) · 위크론 파일 16,800원(+배송 3,000) vs 쿠팡 22,500원</span>
-          </div>
-        </a>
+            <div class="hl-verdict-row">
+              <span class="verdict-pill win">✅ 공식몰 승</span>
+              <span class="save">▼ <b>3,600원</b> 절약 (10.1%)</span>
+            </div>
+            <div class="hl-cta"><span>전체 비교글 보기 ›</span><span>climbgear.tistory.com</span></div>
+          </a>
+          <details class="hl-more">
+            <summary>스펙·배송비·비교 메모 보기</summary>
+            <div class="more-body">
+              <p class="sub">울 63%·118g·두꺼운 파일 · 공식몰 32,000원은 1켤레도 무료배송 · 위크론 파일 16,800원(+배송 3,000) vs 쿠팡 22,500원</p>
+              <p class="note"><b>몽벨 공식몰</b> · 30,000원 이상 무료배송 · 상품평 10.0</p>
+              <p class="note"><b>쿠팡 9864802386</b> · 무료배송 표기 · 로켓배송 아님</p>
+            </div>
+          </details>
+        </article>
       </div>
       <p class="footnote">가격은 각 글 발행일(2027년 1월 1일) 조회 기준이며, 배송비·쿠폰·옵션에 따라 달라질 수 있어요. 더 싼 쪽이 공식몰이면 공식몰을 적었어요. 결제 전에 최종 금액을 꼭 확인하세요.</p>
+
+      <section class="judge-strip" aria-labelledby="judge-title">
+        <h2 id="judge-title">🔎 호구 판독기란?</h2>
+        <p>공구·핫딜이 <b>정가보다 싸 보여도</b> 쿠팡·공식몰 실가격(배송비 포함)보다 비싼 경우가 많아요. 호구방지는 결제 전에 실제 가격을 대조해 <b>진짜 최저가인지</b> 판독해요.</p>
+        <div class="judge-badges">
+          <div><span class="v-badge v-good">✅ 진짜 최저가</span><span>쿠팡·공식몰 실가격 대조 후 최저가로 확인</span></div>
+          <div><span class="v-badge v-warn">⚠️ 호구 주의</span><span>공구가·정가가 실제 최저가보다 비쌀 수 있어요</span></div>
+          <div><span class="v-badge v-pending">🔍 비교 예정</span><span>아직 대조 전 — 확인 없이 최저가로 단정하지 않아요</span></div>
+        </div>
+      </section>
     </section>
 
     <section aria-labelledby="blogs-title">
@@ -506,5 +624,87 @@
   </footer>
 
 </div>
+
+<div class="modal-backdrop" id="reqModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reqTitle">
+    <button type="button" class="modal-x" id="reqClose" aria-label="닫기">✕</button>
+    <h3 id="reqTitle">🔎 재공구 · 실가격 판독 요청</h3>
+    <p class="modal-lead">어디서 본 공구인가요? <b>상품명 + 공구가</b>를 올려 주시면 <b>쿠팡·공식몰 실가격</b> 대조해 드릴게요!</p>
+    <div class="modal-prompt" id="reqPrompt"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn primary" id="reqCopy">📋 요청 문구 복사</button>
+      <a class="btn kakao" id="reqForm" href="https://open.kakao.com/o/gYy8dv3i" target="_blank" rel="noopener">💬 카카오톡 오픈채팅으로 요청</a>
+      <button type="button" class="btn ghost" id="reqClose2">닫기</button>
+    </div>
+    <p class="modal-note" id="reqStatus" role="status"></p>
+  </div>
+</div>
+
+<script>
+/* ───────────── 설정: 재공구 · 실가격 판독 요청 ───────────── */
+/* Google Form 응답 URL을 여기에 넣으면 이 페이지와 calendar.html의 '재공구 · 실가격 판독 요청' 버튼이 카톡 대신 폼으로 바로 연결돼요. */
+const REQUEST_FORM_URL = "";
+const KAKAO_OPENCHAT_URL = "https://open.kakao.com/o/gYy8dv3i";
+
+const reqModal = document.getElementById('reqModal');
+const reqPrompt = document.getElementById('reqPrompt');
+const reqStatus = document.getElementById('reqStatus');
+const reqForm = document.getElementById('reqForm');
+let reqLastFocus = null;
+function requestPrompt(prefill){
+  return [
+    '🔎 호구 판독 요청',
+    '1) 상품명/브랜드: ' + (prefill ? prefill + ' ' : ''),
+    '2) 본 공구·핫딜가: ',
+    '3) 출처 링크(인스타/카톡/공구 페이지): ',
+    '4) 궁금한 점: 쿠팡·공식몰 실가격보다 진짜 싼가요? (배송비 포함)'
+  ].join('\n');
+}
+function openRequestModal(prefill){
+  reqLastFocus = document.activeElement;
+  reqPrompt.textContent = requestPrompt(prefill || '');
+  reqStatus.textContent = '';
+  if(REQUEST_FORM_URL){
+    reqForm.href = REQUEST_FORM_URL;
+    reqForm.textContent = '📝 실가격 판독 요청 폼 열기';
+    reqForm.className = 'btn primary';
+  } else {
+    reqForm.href = KAKAO_OPENCHAT_URL;
+    reqForm.textContent = '💬 카카오톡 오픈채팅으로 요청';
+    reqForm.className = 'btn kakao';
+  }
+  reqModal.hidden = false;
+  document.body.classList.add('modal-open');
+  const c = document.getElementById('reqClose');
+  if(c) c.focus();
+}
+function closeRequestModal(){
+  reqModal.hidden = true;
+  document.body.classList.remove('modal-open');
+  try{ if(reqLastFocus && reqLastFocus.focus) reqLastFocus.focus(); }catch(err){}
+}
+async function copyRequestPrompt(){
+  const text = reqPrompt.textContent;
+  let ok = false;
+  try{
+    if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); ok = true; }
+  }catch(err){ ok = false; }
+  if(!ok){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-999px';
+      document.body.appendChild(ta); ta.select();
+      ok = document.execCommand('copy'); ta.remove();
+    }catch(err){ ok = false; }
+  }
+  reqStatus.textContent = ok ? '복사됐어요! 카톡방에 붙여넣어 보내 주세요.' : '자동 복사가 안 됐어요. 문구를 길게 눌러 직접 복사해 주세요.';
+}
+document.getElementById('reqOpen').addEventListener('click', () => openRequestModal(''));
+document.getElementById('reqCopy').addEventListener('click', copyRequestPrompt);
+document.getElementById('reqClose').addEventListener('click', closeRequestModal);
+document.getElementById('reqClose2').addEventListener('click', closeRequestModal);
+reqModal.addEventListener('click', ev => { if(ev.target === reqModal) closeRequestModal(); });
+document.addEventListener('keydown', ev => { if(ev.key === 'Escape' && !reqModal.hidden) closeRequestModal(); });
+</script>
 </body>
 </html>
